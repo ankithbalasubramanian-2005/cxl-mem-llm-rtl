@@ -1,0 +1,3 @@
+tag,module,rtl,sha256,direction,status,phase,cells,flipflops,latches,logic_depth,seconds,peak_rss_mb,log,error
+candidate,credit_tracker,rtl/candidate/credit_tracker.sv,12a86f859688fdc0f1943c63e0983bf87dfde9e32cf2f8790905727fefea4803,0,PASS,synthesis,450,30,0,28,0.51,171.4,candidate/credit_tracker/D0/yosys.log,
+candidate,credit_tracker,rtl/candidate/credit_tracker.sv,12a86f859688fdc0f1943c63e0983bf87dfde9e32cf2f8790905727fefea4803,1,PASS,synthesis,450,30,0,28,0.76,164.7,candidate/credit_tracker/D1/yosys.log,

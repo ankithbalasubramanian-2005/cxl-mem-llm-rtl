@@ -1,0 +1,249 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="tb.tests.test_flit_packer" errors="0" failures="13" skipped="0" tests="21" time="0.022" timestamp="2026-11-14T12:58:44.846003+00:00" hostname="f2dd3950937d"><testcase classname="tb.tests.test_flit_packer" name="test_a1_m2s_req_opcodes" time="0.001"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="72" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="25.0" /><property name="sim_time_duration" value="25.0" /><property name="sim_time_ratio" value="18559.61087480943" /></properties></testcase><testcase classname="tb.tests.test_flit_packer" name="test_a2_m2s_rwd_opcodes" time="0.000"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="98" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="25.001" /><property name="sim_time_stop" value="50.001" /><property name="sim_time_duration" value="24.999999999999996" /><property name="sim_time_ratio" value="85033.14594685486" /></properties></testcase><testcase classname="tb.tests.test_flit_packer" name="test_a3_req_vs_rwd_addr_bit5" time="0.000"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="124" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="50.002" /><property name="sim_time_stop" value="75.002" /><property name="sim_time_duration" value="24.999999999999993" /><property name="sim_time_ratio" value="68134.18619139204" /></properties></testcase><testcase classname="tb.tests.test_flit_packer" name="test_a4_s2m_ndr_drs" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 8 (DIRECTION=1)&#10;  output flit_out: expected 0xa400000000000000000000000000016860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0xffff, tag=0xc0de, poison=0), 0)); (6, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0bad, poison=1), 4)); (7, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 167, in test_a4_s2m_ndr_drs
+    await env.send([fm.Msg(kind=1, opcode=fm.OP_MEMDATA, tag=0x0BAD, poison=1,
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+    await self.drain(ready_fn=ready_fn)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 8 (DIRECTION=1)
+  output flit_out: expected 0xa400000000000000000000000000016860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0xffff, tag=0xc0de, poison=0), 0)); (6, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0bad, poison=1), 4)); (7, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="149" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="75.003" /><property name="sim_time_stop" value="160.003" /><property name="sim_time_duration" value="84.99999999999999" /><property name="sim_time_ratio" value="94444.75928068697" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_a5_worked_example_memrd" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)&#10;  output flit_out: expected 0xd300000000000000000000000009016860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x9, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x00a5, poison=0), 4)); (4, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 196, in test_a5_worked_example_memrd
+    await env.send([fm.Msg(kind=1, opcode=fm.OP_MEMDATA, tag=tid, data=chunks_data(vals))])
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+    await self.drain(ready_fn=ready_fn)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)
+  output flit_out: expected 0xd300000000000000000000000009016860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x9, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x00a5, poison=0), 4)); (4, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="177" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="160.004" /><property name="sim_time_stop" value="215.004" /><property name="sim_time_duration" value="55.0" /><property name="sim_time_ratio" value="88608.77773758484" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_a6_back_to_back" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 13 (DIRECTION=1)&#10;  output flit_out: expected 0xbe1ccb8177e9e2c7fe1fdc606432362c00000000000000000000000000016860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0xa5056aa2c0584, msg_tag=0xe814, msg_poison=0x0, msg_byte_en=0x27c04f95b8c4662d, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (7, ('msg', Msg(kind=0, op=0x0, addr=0xd717c83d205bf, tag=0xdc23, poison=0), 0)); (8, ('msg', Msg(kind=0, op=0x0, addr=0x6dce8b37aff00, tag=0xe4d1, poison=0), 0)); (9, ('msg', Msg(kind=0, op=0x0, addr=0xbbdba55d1f3c4, tag=0x0d7f, poison=0), 0)); (10, ('msg', Msg(kind=0, op=0x0, addr=0xb91d3050445c, tag=0xcb73, poison=0), 0)); (11, ('msg', Msg(kind=1, op=0x0, addr=0x24a9df2cd3411, tag=0x6ecb, poison=1), 4)); (12, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 214, in test_a6_back_to_back
+    await env.drain()
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 13 (DIRECTION=1)
+  output flit_out: expected 0xbe1ccb8177e9e2c7fe1fdc606432362c00000000000000000000000000016860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0xa5056aa2c0584, msg_tag=0xe814, msg_poison=0x0, msg_byte_en=0x27c04f95b8c4662d, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (7, ('msg', Msg(kind=0, op=0x0, addr=0xd717c83d205bf, tag=0xdc23, poison=0), 0)); (8, ('msg', Msg(kind=0, op=0x0, addr=0x6dce8b37aff00, tag=0xe4d1, poison=0), 0)); (9, ('msg', Msg(kind=0, op=0x0, addr=0xbbdba55d1f3c4, tag=0x0d7f, poison=0), 0)); (10, ('msg', Msg(kind=0, op=0x0, addr=0xb91d3050445c, tag=0xcb73, poison=0), 0)); (11, ('msg', Msg(kind=1, op=0x0, addr=0x24a9df2cd3411, tag=0x6ecb, poison=1), 4)); (12, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="206" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="215.005" /><property name="sim_time_stop" value="350.005" /><property name="sim_time_duration" value="135.0" /><property name="sim_time_ratio" value="91082.91514153277" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_a7_backpressure" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 6 (DIRECTION=1)&#10;  output flit_out: expected 0x75158b9570743196519f0499073115500000000000000000000000000016860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x6684ac04f180c, msg_tag=0x1756, msg_poison=0x1, msg_byte_en=0x4e532b5be458e0bd, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x0&#10;  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0xefaf6906b0a8b, tag=0xa79c, poison=0), 4)); (5, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 229, in test_a7_backpressure
+    await env.send(msgs, ready_fn=lambda n: rng.random() &lt; 0.4)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+    await self.drain(ready_fn=ready_fn)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 6 (DIRECTION=1)
+  output flit_out: expected 0x75158b9570743196519f0499073115500000000000000000000000000016860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x6684ac04f180c, msg_tag=0x1756, msg_poison=0x1, msg_byte_en=0x4e532b5be458e0bd, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x0
+  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0xefaf6906b0a8b, tag=0xa79c, poison=0), 4)); (5, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="223" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="350.006" /><property name="sim_time_stop" value="415.006" /><property name="sim_time_duration" value="65.0" /><property name="sim_time_ratio" value="84408.89746168164" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_a8_reset_mid_traffic" time="0.001"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="235" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="415.007" /><property name="sim_time_stop" value="520.007" /><property name="sim_time_duration" value="104.99999999999994" /><property name="sim_time_ratio" value="118560.2048855181" /></properties></testcase><testcase classname="tb.tests.test_flit_packer" name="test_a9_header_fields_and_credits" time="0.002"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 23 (DIRECTION=1)&#10;  output flit_out: expected 0x1c2dbdf6850ae01b6d3d50239f7c47c00000000000000000000000004bd16860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0xb, crd_data_field=0x4, crd_rsp_field=0xd, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (9, ('msg', Msg(kind=0, op=0x0, addr=0x6bac5d0a0ad7c, tag=0xded8, poison=1), 0)); (12, ('msg', Msg(kind=0, op=0x0, addr=0x187d654815d26, tag=0x1ed1, poison=1), 0)); (15, ('msg', Msg(kind=0, op=0x0, addr=0xaef4182ce32a1, tag=0xf52f, poison=1), 0)); (18, ('msg', Msg(kind=0, op=0x0, addr=0xdf3a0e67694a5, tag=0x892a, poison=0), 0)); (21, ('msg', Msg(kind=1, op=0x0, addr=0x676680bcf9e32, tag=0x4000, poison=1), 4)); (22, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 262, in test_a9_header_fields_and_credits
+    await env.send([m])
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+    await self.drain(ready_fn=ready_fn)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 23 (DIRECTION=1)
+  output flit_out: expected 0x1c2dbdf6850ae01b6d3d50239f7c47c00000000000000000000000004bd16860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0xb, crd_data_field=0x4, crd_rsp_field=0xd, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (9, ('msg', Msg(kind=0, op=0x0, addr=0x6bac5d0a0ad7c, tag=0xded8, poison=1), 0)); (12, ('msg', Msg(kind=0, op=0x0, addr=0x187d654815d26, tag=0x1ed1, poison=1), 0)); (15, ('msg', Msg(kind=0, op=0x0, addr=0xaef4182ce32a1, tag=0xf52f, poison=1), 0)); (18, ('msg', Msg(kind=0, op=0x0, addr=0xdf3a0e67694a5, tag=0x892a, poison=0), 0)); (21, ('msg', Msg(kind=1, op=0x0, addr=0x676680bcf9e32, tag=0x4000, poison=1), 4)); (22, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="253" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="520.008" /><property name="sim_time_stop" value="755.008" /><property name="sim_time_duration" value="235.0" /><property name="sim_time_ratio" value="119515.87425378899" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_c1_rollover_0" time="0.002"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="286" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="755.009" /><property name="sim_time_stop" value="1020.009" /><property name="sim_time_duration" value="265.0" /><property name="sim_time_ratio" value="120541.88353195501" /></properties></testcase><testcase classname="tb.tests.test_flit_packer" name="test_c2_rollover_1" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)&#10;  output flit_out: expected 0x20300000000000000000000000000016860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0004, poison=0, chunks_ovr=4), 4)); (4, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 293, in test_c2_rollover_1
+    await _rollover_case(dut, [4])
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+    await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+    await self.drain(ready_fn=ready_fn)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)
+  output flit_out: expected 0x20300000000000000000000000000016860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0004, poison=0, chunks_ovr=4), 4)); (4, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="291" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1020.01" /><property name="sim_time_stop" value="1075.01" /><property name="sim_time_duration" value="55.0" /><property name="sim_time_ratio" value="96906.7369430037" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_c3_rollover_2" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)&#10;  output flit_out: expected 0x2040000000000000000000000000000020300000000000000000000000000014060  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0005, poison=0, chunks_ovr=5), 5)); (4, ('rollover_flit', 2))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 298, in test_c3_rollover_2
+    await _rollover_case(dut, [5])
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+    await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+    await self.drain(ready_fn=ready_fn)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)
+  output flit_out: expected 0x2040000000000000000000000000000020300000000000000000000000000014060  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0005, poison=0, chunks_ovr=5), 5)); (4, ('rollover_flit', 2))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="296" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1075.011" /><property name="sim_time_stop" value="1130.011" /><property name="sim_time_duration" value="55.0" /><property name="sim_time_ratio" value="97418.92973270752" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_c4_rollover_3" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)&#10;  output flit_out: expected 0x205000000000000000000000000000002040000000000000000000000000000020300000000000000000000000000000060  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0006, poison=0, chunks_ovr=6), 6)); (4, ('rollover_flit', 3))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 303, in test_c4_rollover_3
+    await _rollover_case(dut, [6])
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+    await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+    await self.drain(ready_fn=ready_fn)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)
+  output flit_out: expected 0x205000000000000000000000000000002040000000000000000000000000000020300000000000000000000000000000060  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0006, poison=0, chunks_ovr=6), 6)); (4, ('rollover_flit', 3))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="301" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1130.012" /><property name="sim_time_stop" value="1185.012" /><property name="sim_time_duration" value="55.0" /><property name="sim_time_ratio" value="100392.99293285835" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_c5_rollover_gt3" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 14 (DIRECTION=1)&#10;  output flit_out: expected 0x20700000000000000000000000000016860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (4, ('alldata', None)); (7, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0007, poison=0, chunks_ovr=7), 7)); (8, ('alldata', None)); (11, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0008, poison=0, chunks_ovr=8), 8)); (12, ('alldata', None)); (13, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 308, in test_c5_rollover_gt3
+    await _rollover_case(dut, [7, 8])
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+    await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+    await self.drain(ready_fn=ready_fn)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 14 (DIRECTION=1)
+  output flit_out: expected 0x20700000000000000000000000000016860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (4, ('alldata', None)); (7, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0007, poison=0, chunks_ovr=7), 7)); (8, ('alldata', None)); (11, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0008, poison=0, chunks_ovr=8), 8)); (12, ('alldata', None)); (13, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="306" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1185.013" /><property name="sim_time_stop" value="1330.013" /><property name="sim_time_duration" value="145.0" /><property name="sim_time_ratio" value="109093.59025300843" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_c6_chunks_sweep" time="0.002"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 29 (DIRECTION=1)&#10;  output flit_out: expected 0x20300000000000000000000000000016860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (15, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0002, poison=0, chunks_ovr=2), 2)); (18, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0002, poison=0, chunks_ovr=2), 2)); (21, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0003, poison=0, chunks_ovr=3), 3)); (24, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0003, poison=0, chunks_ovr=3), 3)); (27, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0004, poison=0, chunks_ovr=4), 4)); (28, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 313, in test_c6_chunks_sweep
+    await _rollover_case(dut, list(range(0, fm.MAX_CHUNKS + 1)))
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+    await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+    await self.drain(ready_fn=ready_fn)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 29 (DIRECTION=1)
+  output flit_out: expected 0x20300000000000000000000000000016860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (15, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0002, poison=0, chunks_ovr=2), 2)); (18, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0002, poison=0, chunks_ovr=2), 2)); (21, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0003, poison=0, chunks_ovr=3), 3)); (24, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0003, poison=0, chunks_ovr=3), 3)); (27, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0004, poison=0, chunks_ovr=4), 4)); (28, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="311" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1330.014" /><property name="sim_time_stop" value="1625.014" /><property name="sim_time_duration" value="295.0" /><property name="sim_time_ratio" value="121453.50615033363" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_d1_llcrd_idle_format" time="0.000"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="331" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1625.015" /><property name="sim_time_stop" value="1680.015" /><property name="sim_time_duration" value="55.0" /><property name="sim_time_ratio" value="112541.87065489436" /></properties></testcase><testcase classname="tb.tests.test_flit_packer" name="test_d2_llcrd_not_mid_rollover" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 6 (DIRECTION=1)&#10;  output flit_out: expected 0x800000000000000000000000000016860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0, chunks_ovr=8), 8)); (4, ('alldata', None)); (5, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 351, in test_d2_llcrd_not_mid_rollover
+    await env.drain()
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 6 (DIRECTION=1)
+  output flit_out: expected 0x800000000000000000000000000016860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0, chunks_ovr=8), 8)); (4, ('alldata', None)); (5, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="342" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1680.016" /><property name="sim_time_stop" value="1745.016" /><property name="sim_time_duration" value="65.0" /><property name="sim_time_ratio" value="102621.42482549412" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_d3_llcrd_priority_over_msg" time="0.001"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 9 (DIRECTION=1)&#10;  output flit_out: expected 0x400000000000000000000000000016860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x44, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (1, 'reset'); (2, 'reset'); (3, ('llcrd', None)); (4, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0033, poison=0), 0)); (7, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0), 4)); (8, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 374, in test_d3_llcrd_priority_over_msg
+    await env.drain()
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+    await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 9 (DIRECTION=1)
+  output flit_out: expected 0x400000000000000000000000000016860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x44, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (1, 'reset'); (2, 'reset'); (3, ('llcrd', None)); (4, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0033, poison=0), 0)); (7, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0), 4)); (8, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="356" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1745.017" /><property name="sim_time_stop" value="1840.017" /><property name="sim_time_duration" value="95.0" /><property name="sim_time_ratio" value="109013.21240952396" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_d4_llcrd_latched_under_backpressure" time="0.001"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="379" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1840.018" /><property name="sim_time_stop" value="1925.018" /><property name="sim_time_duration" value="85.0" /><property name="sim_time_ratio" value="126846.55000359647" /></properties></testcase><testcase classname="tb.tests.test_flit_packer" name="test_e1_packer_random" time="0.003"><failure message="[flit_packer[D1]] FIRST MISMATCH at cycle 39 (DIRECTION=1)&#10;  output flit_out: expected 0xf105054f8b7ef44c0fe6176872ee271e000000000000000000000000f3916860  got X&#10;  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0xc, crd_data_field=0x9, crd_rsp_field=0x3, force_llcrd=0x0, flit_ready=0x1&#10;  recent model events: (22, ('msg', Msg(kind=0, op=0x0, addr=0x831983a5dd46e, tag=0x6222, poison=0, chunks_ovr=2), 2)); (25, ('msg', Msg(kind=0, op=0x0, addr=0x80a972a339fc6, tag=0x035e, poison=0), 0)); (31, ('llcrd', None)); (35, ('msg', Msg(kind=0, op=0x0, addr=0x7a591ea43d388, tag=0xf7cc, poison=0), 0)); (37, ('msg', Msg(kind=0, op=0x0, addr=0x3b5ec1f9d1fa0, tag=0xbf68, poison=0, chunks_ovr=4), 4)); (38, ('rollover_flit', 1))" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 411, in test_e1_packer_random
+    await env.cycle(force_llcrd=int(r.random() &lt; 0.04),
+  File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+    out = await self.bench.cycle(inp)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 39 (DIRECTION=1)
+  output flit_out: expected 0xf105054f8b7ef44c0fe6176872ee271e000000000000000000000000f3916860  got X
+  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0xc, crd_data_field=0x9, crd_rsp_field=0x3, force_llcrd=0x0, flit_ready=0x1
+  recent model events: (22, ('msg', Msg(kind=0, op=0x0, addr=0x831983a5dd46e, tag=0x6222, poison=0, chunks_ovr=2), 2)); (25, ('msg', Msg(kind=0, op=0x0, addr=0x80a972a339fc6, tag=0x035e, poison=0), 0)); (31, ('llcrd', None)); (35, ('msg', Msg(kind=0, op=0x0, addr=0x7a591ea43d388, tag=0xf7cc, poison=0), 0)); (37, ('msg', Msg(kind=0, op=0x0, addr=0x3b5ec1f9d1fa0, tag=0xbf68, poison=0, chunks_ovr=4), 4)); (38, ('rollover_flit', 1))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="396" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1925.019" /><property name="sim_time_stop" value="2320.019" /><property name="sim_time_duration" value="394.9999999999998" /><property name="sim_time_ratio" value="129817.24689644085" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_flit_packer" name="test_zz_coverage" time="0.000"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_flit_packer.py" /><property name="line" value="416" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="2320.02" /><property name="sim_time_stop" value="2345.02" /><property name="sim_time_duration" value="25.0" /><property name="sim_time_ratio" value="85590.05788741972" /></properties></testcase></testsuite></testsuites>

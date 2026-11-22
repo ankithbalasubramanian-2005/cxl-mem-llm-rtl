@@ -1,0 +1,43 @@
+label,module,direction,mutant,status,returncode,evidence,detail
+s1_v32_run1,flit_packer,0,False,ASSERTION_FAIL,1,s1_v32_run1_flit_packer_D0.log,FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:48: A_FLIT_VALID
+s1_v32_run1,flit_packer,1,False,ASSERTION_FAIL,1,s1_v32_run1_flit_packer_D1.log,FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:48: A_FLIT_VALID
+s1_v32_run1,credit_tracker,0,False,PASS,0,s1_v32_run1_credit_tracker_D0.log,"PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s1_v32_run1,credit_tracker,1,False,PASS,0,s1_v32_run1_credit_tracker_D1.log,"PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s1_final_run2,flit_packer,0,False,ASSERTION_FAIL,1,s1_final_run2_flit_packer_D0.log,FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:57: A_ROLLOVER_LLCRD_PRIORITY
+s1_final_run2,flit_packer,1,False,ASSERTION_FAIL,1,s1_final_run2_flit_packer_D1.log,FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:57: A_ROLLOVER_LLCRD_PRIORITY
+s1_final_run2,credit_tracker,0,False,PASS,0,s1_final_run2_credit_tracker_D0.log,"PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s1_final_run2,credit_tracker,1,False,PASS,0,s1_final_run2_credit_tracker_D1.log,"PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s1_final_run3,flit_packer,0,False,PASS,0,s1_final_run3_flit_packer_D0.log,"PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s1_final_run3,flit_packer,1,False,PASS,0,s1_final_run3_flit_packer_D1.log,"PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s1_final_run3,credit_tracker,0,False,PASS,0,s1_final_run3_credit_tracker_D0.log,"PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s1_final_run3,credit_tracker,1,False,PASS,0,s1_final_run3_credit_tracker_D1.log,"PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s2_final_run1,flit_packer,0,False,PASS,0,s2_final_run1_flit_packer_D0.log,"PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s2_final_run1,flit_packer,1,False,PASS,0,s2_final_run1_flit_packer_D1.log,"PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s2_final_run1,credit_tracker,0,False,PASS,0,s2_final_run1_credit_tracker_D0.log,"PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s2_final_run1,credit_tracker,1,False,PASS,0,s2_final_run1_credit_tracker_D1.log,"PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s2_final_run2,flit_packer,0,False,PASS,0,s2_final_run2_flit_packer_D0.log,"PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s2_final_run2,flit_packer,1,False,PASS,0,s2_final_run2_flit_packer_D1.log,"PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s2_final_run2,credit_tracker,0,False,ASSERTION_FAIL,1,s2_final_run2_credit_tracker_D0.log,"FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:34: A_CREDIT_PENDING expected=192,192 observed=191,191"
+s2_final_run2,credit_tracker,1,False,ASSERTION_FAIL,1,s2_final_run2_credit_tracker_D1.log,"FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:34: A_CREDIT_PENDING expected=192,192 observed=191,191"
+s2_final_run3,flit_packer,0,False,ASSERTION_FAIL,1,s2_final_run3_flit_packer_D0.log,FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:61: A_HEADER_CREDIT_CAPTURE
+s2_final_run3,flit_packer,1,False,ASSERTION_FAIL,1,s2_final_run3_flit_packer_D1.log,FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:61: A_HEADER_CREDIT_CAPTURE
+s2_final_run3,credit_tracker,0,False,PASS,0,s2_final_run3_credit_tracker_D0.log,"PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s2_final_run3,credit_tracker,1,False,PASS,0,s2_final_run3_credit_tracker_D1.log,"PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s3_final_run1,flit_packer,0,False,PASS,0,s3_final_run1_flit_packer_D0.log,"PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s3_final_run1,flit_packer,1,False,PASS,0,s3_final_run1_flit_packer_D1.log,"PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s3_final_run1,credit_tracker,0,False,ASSERTION_FAIL,1,s3_final_run1_credit_tracker_D0.log,FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:37: A_DATA_ENCODING
+s3_final_run1,credit_tracker,1,False,ASSERTION_FAIL,1,s3_final_run1_credit_tracker_D1.log,FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:37: A_DATA_ENCODING
+s3_final_run2,flit_packer,0,False,TIMEOUT,,s3_final_run2_flit_packer_D0.log,Wall-clock timeout after 12 seconds; possible delta-cycle nonconvergence.
+s3_final_run2,flit_packer,1,False,TIMEOUT,,s3_final_run2_flit_packer_D1.log,Wall-clock timeout after 12 seconds; possible delta-cycle nonconvergence.
+s3_final_run2,credit_tracker,0,False,PASS,0,s3_final_run2_credit_tracker_D0.log,"PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s3_final_run2,credit_tracker,1,False,PASS,0,s3_final_run2_credit_tracker_D1.log,"PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s3_final_run3,flit_packer,0,False,PASS,0,s3_final_run3_flit_packer_D0.log,"PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s3_final_run3,flit_packer,1,False,PASS,0,s3_final_run3_flit_packer_D1.log,"PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+s3_final_run3,credit_tracker,0,False,PASS,0,s3_final_run3_credit_tracker_D0.log,"PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+s3_final_run3,credit_tracker,1,False,PASS,0,s3_final_run3_credit_tracker_D1.log,"PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+M1_reserved_credit,credit_tracker,0,True,ASSERTION_FAIL,1,M1_reserved_credit_credit_tracker_D0.log,FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:39: A_RESERVED_REQ_FIELD
+M2_send_decrement,credit_tracker,0,True,ASSERTION_FAIL,1,M2_send_decrement_credit_tracker_D0.log,"FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:32: A_CREDIT_SENDER expected=63,63 observed=62,63"
+M3_pending_saturation,credit_tracker,0,True,ASSERTION_FAIL,1,M3_pending_saturation_credit_tracker_D0.log,"FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:34: A_CREDIT_PENDING expected=255,255 observed=254,255"
+M4_credit_taken,flit_packer,0,True,ASSERTION_FAIL,1,M4_credit_taken_flit_packer_D0.log,FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:23: A_CREDIT_TAKEN
+M5_ready,flit_packer,0,True,ASSERTION_FAIL,1,M5_ready_flit_packer_D0.log,FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:22: A_MSG_READY
+M6_stall_stability,flit_packer,0,True,ASSERTION_FAIL,1,M6_stall_stability_flit_packer_D0.log,FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:48: A_FLIT_VALID

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="tb.tests.test_credit_tracker" errors="0" failures="6" skipped="0" tests="10" time="0.005" timestamp="2026-11-14T12:58:45.214837+00:00" hostname="f2dd3950937d"><testcase classname="tb.tests.test_credit_tracker" name="test_b1_reset_values" time="0.001"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="74" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="35.0" /><property name="sim_time_duration" value="35.0" /><property name="sim_time_ratio" value="45686.180321651525" /></properties></testcase><testcase classname="tb.tests.test_credit_tracker" name="test_b2_return_and_consume" time="0.001"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="88" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="35.001" /><property name="sim_time_stop" value="130.001" /><property name="sim_time_duration" value="95.0" /><property name="sim_time_ratio" value="149340.54360537502" /></properties></testcase><testcase classname="tb.tests.test_credit_tracker" name="test_b3_exhaustion_no_underflow" time="0.001"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="105" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="130.002" /><property name="sim_time_stop" value="235.002" /><property name="sim_time_duration" value="105.0" /><property name="sim_time_ratio" value="166990.57537960177" /></properties></testcase><testcase classname="tb.tests.test_credit_tracker" name="test_b4_saturation_no_overflow" time="0.001"><failure message="[credit_tracker[D0]] FIRST MISMATCH at cycle 5 (DIRECTION=0)&#10;  output tx_credits_0: expected 0x40  got 0x0&#10;  output can_send: expected 0x3  got 0x2&#10;  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x1, rx_reqcrd=0xf, rx_datacrd=0xe, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x0" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 125, in test_b4_saturation_no_overflow
+    await env.cycle(rx_crd_valid=1, **{env.rx0: 0b1111, env.rx1: 0b1110})  # +64, +32
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+    return await self.bench.cycle(dict(IDLE, **kw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [credit_tracker[D0]] FIRST MISMATCH at cycle 5 (DIRECTION=0)
+  output tx_credits_0: expected 0x40  got 0x0
+  output can_send: expected 0x3  got 0x2
+  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x1, rx_reqcrd=0xf, rx_datacrd=0xe, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x0
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="120" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="235.003" /><property name="sim_time_stop" value="290.003" /><property name="sim_time_duration" value="55.0" /><property name="sim_time_ratio" value="107497.03894683723" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_credit_tracker" name="test_b5_greedy_drain" time="0.000"><failure message="[credit_tracker[D0]] FIRST MISMATCH at cycle 4 (DIRECTION=0)&#10;  output crd_data_field: expected 0x8  got 0x0&#10;  output crd_rsp_field: expected 0x8  got 0x0&#10;  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x3, crd_taken=0x0" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 142, in test_b5_greedy_drain
+    await env.cycle(buf_free=0b11 if i &lt; 3 else 0b10)
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+    return await self.bench.cycle(dict(IDLE, **kw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [credit_tracker[D0]] FIRST MISMATCH at cycle 4 (DIRECTION=0)
+  output crd_data_field: expected 0x8  got 0x0
+  output crd_rsp_field: expected 0x8  got 0x0
+  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x3, crd_taken=0x0
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="134" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="290.004" /><property name="sim_time_stop" value="335.004" /><property name="sim_time_duration" value="45.0" /><property name="sim_time_ratio" value="113593.90930012273" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_credit_tracker" name="test_b6_channel_mapping" time="0.001"><failure message="[credit_tracker[D0]] FIRST MISMATCH at cycle 14 (DIRECTION=0)&#10;  output crd_data_field: expected 0x8  got 0x0&#10;  output crd_rsp_field: expected 0x8  got 0x0&#10;  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x1, crd_taken=0x0" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 174, in test_b6_channel_mapping
+    await env.cycle(buf_free=0b01)
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+    return await self.bench.cycle(dict(IDLE, **kw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [credit_tracker[D0]] FIRST MISMATCH at cycle 14 (DIRECTION=0)
+  output crd_data_field: expected 0x8  got 0x0
+  output crd_rsp_field: expected 0x8  got 0x0
+  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x1, crd_taken=0x0
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="157" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="335.005" /><property name="sim_time_stop" value="480.005" /><property name="sim_time_duration" value="145.0" /><property name="sim_time_ratio" value="174049.36041101714" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_credit_tracker" name="test_b7_ignore_cache_and_reserved" time="0.000"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="179" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="480.006" /><property name="sim_time_stop" value="545.006" /><property name="sim_time_duration" value="65.0" /><property name="sim_time_ratio" value="149285.61095442687" /></properties></testcase><testcase classname="tb.tests.test_credit_tracker" name="test_b8_select_bit" time="0.000"><failure message="[credit_tracker[D0]] FIRST MISMATCH at cycle 4 (DIRECTION=0)&#10;  output crd_data_field: expected 0x8  got 0x0&#10;  output crd_rsp_field: expected 0x8  got 0x0&#10;  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x1" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 196, in test_b8_select_bit
+    o = await env.cycle(crd_taken=1)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+    return await self.bench.cycle(dict(IDLE, **kw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [credit_tracker[D0]] FIRST MISMATCH at cycle 4 (DIRECTION=0)
+  output crd_data_field: expected 0x8  got 0x0
+  output crd_rsp_field: expected 0x8  got 0x0
+  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x1
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="191" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="545.007" /><property name="sim_time_stop" value="590.007" /><property name="sim_time_duration" value="45.0" /><property name="sim_time_ratio" value="147807.5216839" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_credit_tracker" name="test_e2_tracker_random" time="0.000"><failure message="[credit_tracker[D0]] FIRST MISMATCH at cycle 4 (DIRECTION=0)&#10;  output crd_data_field: expected 0x8  got 0x0&#10;  output crd_rsp_field: expected 0x8  got 0x0&#10;  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0xe, rx_datacrd=0xb, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x1" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 212, in test_e2_tracker_random
+    await env.cycle(
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+    return await self.bench.cycle(dict(IDLE, **kw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [credit_tracker[D0]] FIRST MISMATCH at cycle 4 (DIRECTION=0)
+  output crd_data_field: expected 0x8  got 0x0
+  output crd_rsp_field: expected 0x8  got 0x0
+  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0xe, rx_datacrd=0xb, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x1
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="201" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="590.008" /><property name="sim_time_stop" value="635.008" /><property name="sim_time_duration" value="45.0" /><property name="sim_time_ratio" value="114383.32139452871" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase><testcase classname="tb.tests.test_credit_tracker" name="test_zz_coverage" time="0.000"><failure message="coverage holes: [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ('greedy_code', '4'), ('greedy_code', '6'), ('greedy_code', '7')]&#10;assert not [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ...]&#10; +  where [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ...] = missing()&#10; +    where missing = &lt;tb.harness.coverage.Coverage object at 0x7fc1417bfd10&gt;.missing" type="AssertionError">Traceback (most recent call last):
+  File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 227, in test_zz_coverage
+    assert not COV.missing(), f"coverage holes: {COV.missing()}"
+AssertionError: coverage holes: [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ('greedy_code', '4'), ('greedy_code', '6'), ('greedy_code', '7')]
+assert not [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ...]
+ +  where [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ...] = missing()
+ +    where missing = &lt;tb.harness.coverage.Coverage object at 0x7fc1417bfd10&gt;.missing
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py" /><property name="line" value="222" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="635.009" /><property name="sim_time_stop" value="660.009" /><property name="sim_time_duration" value="25.0" /><property name="sim_time_ratio" value="73578.75281911969" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase></testsuite></testsuites>

@@ -1,0 +1,422 @@
+[
+  {
+    "label": "s1_v32_run1",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s1_v32_run1_flit_packer_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:48: A_FLIT_VALID"
+  },
+  {
+    "label": "s1_v32_run1",
+    "module": "flit_packer",
+    "direction": 1,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s1_v32_run1_flit_packer_D1.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:48: A_FLIT_VALID"
+  },
+  {
+    "label": "s1_v32_run1",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s1_v32_run1_credit_tracker_D0.log",
+    "detail": "PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s1_v32_run1",
+    "module": "credit_tracker",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s1_v32_run1_credit_tracker_D1.log",
+    "detail": "PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s1_final_run2",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s1_final_run2_flit_packer_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:57: A_ROLLOVER_LLCRD_PRIORITY"
+  },
+  {
+    "label": "s1_final_run2",
+    "module": "flit_packer",
+    "direction": 1,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s1_final_run2_flit_packer_D1.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:57: A_ROLLOVER_LLCRD_PRIORITY"
+  },
+  {
+    "label": "s1_final_run2",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s1_final_run2_credit_tracker_D0.log",
+    "detail": "PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s1_final_run2",
+    "module": "credit_tracker",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s1_final_run2_credit_tracker_D1.log",
+    "detail": "PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s1_final_run3",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s1_final_run3_flit_packer_D0.log",
+    "detail": "PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s1_final_run3",
+    "module": "flit_packer",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s1_final_run3_flit_packer_D1.log",
+    "detail": "PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s1_final_run3",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s1_final_run3_credit_tracker_D0.log",
+    "detail": "PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s1_final_run3",
+    "module": "credit_tracker",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s1_final_run3_credit_tracker_D1.log",
+    "detail": "PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s2_final_run1",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s2_final_run1_flit_packer_D0.log",
+    "detail": "PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s2_final_run1",
+    "module": "flit_packer",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s2_final_run1_flit_packer_D1.log",
+    "detail": "PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s2_final_run1",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s2_final_run1_credit_tracker_D0.log",
+    "detail": "PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s2_final_run1",
+    "module": "credit_tracker",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s2_final_run1_credit_tracker_D1.log",
+    "detail": "PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s2_final_run2",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s2_final_run2_flit_packer_D0.log",
+    "detail": "PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s2_final_run2",
+    "module": "flit_packer",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s2_final_run2_flit_packer_D1.log",
+    "detail": "PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s2_final_run2",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s2_final_run2_credit_tracker_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/credit_tracker_assertions.sv:34: A_CREDIT_PENDING expected=192,192 observed=191,191"
+  },
+  {
+    "label": "s2_final_run2",
+    "module": "credit_tracker",
+    "direction": 1,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s2_final_run2_credit_tracker_D1.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/credit_tracker_assertions.sv:34: A_CREDIT_PENDING expected=192,192 observed=191,191"
+  },
+  {
+    "label": "s2_final_run3",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s2_final_run3_flit_packer_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:61: A_HEADER_CREDIT_CAPTURE"
+  },
+  {
+    "label": "s2_final_run3",
+    "module": "flit_packer",
+    "direction": 1,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s2_final_run3_flit_packer_D1.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:61: A_HEADER_CREDIT_CAPTURE"
+  },
+  {
+    "label": "s2_final_run3",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s2_final_run3_credit_tracker_D0.log",
+    "detail": "PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s2_final_run3",
+    "module": "credit_tracker",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s2_final_run3_credit_tracker_D1.log",
+    "detail": "PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s3_final_run1",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s3_final_run1_flit_packer_D0.log",
+    "detail": "PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s3_final_run1",
+    "module": "flit_packer",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s3_final_run1_flit_packer_D1.log",
+    "detail": "PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s3_final_run1",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s3_final_run1_credit_tracker_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/credit_tracker_assertions.sv:37: A_DATA_ENCODING"
+  },
+  {
+    "label": "s3_final_run1",
+    "module": "credit_tracker",
+    "direction": 1,
+    "mutant": false,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "s3_final_run1_credit_tracker_D1.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/credit_tracker_assertions.sv:37: A_DATA_ENCODING"
+  },
+  {
+    "label": "s3_final_run2",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": false,
+    "status": "TIMEOUT",
+    "returncode": null,
+    "evidence": "s3_final_run2_flit_packer_D0.log",
+    "detail": "Wall-clock timeout after 12 seconds; possible delta-cycle nonconvergence."
+  },
+  {
+    "label": "s3_final_run2",
+    "module": "flit_packer",
+    "direction": 1,
+    "mutant": false,
+    "status": "TIMEOUT",
+    "returncode": null,
+    "evidence": "s3_final_run2_flit_packer_D1.log",
+    "detail": "Wall-clock timeout after 12 seconds; possible delta-cycle nonconvergence."
+  },
+  {
+    "label": "s3_final_run2",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s3_final_run2_credit_tracker_D0.log",
+    "detail": "PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s3_final_run2",
+    "module": "credit_tracker",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s3_final_run2_credit_tracker_D1.log",
+    "detail": "PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s3_final_run3",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s3_final_run3_flit_packer_D0.log",
+    "detail": "PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s3_final_run3",
+    "module": "flit_packer",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s3_final_run3_flit_packer_D1.log",
+    "detail": "PASS packer assertions D1: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s3_final_run3",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s3_final_run3_credit_tracker_D0.log",
+    "detail": "PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "s3_final_run3",
+    "module": "credit_tracker",
+    "direction": 1,
+    "mutant": false,
+    "status": "PASS",
+    "returncode": 0,
+    "evidence": "s3_final_run3_credit_tracker_D1.log",
+    "detail": "PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles"
+  },
+  {
+    "label": "M1_reserved_credit",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": true,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "M1_reserved_credit_credit_tracker_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/credit_tracker_assertions.sv:39: A_RESERVED_REQ_FIELD"
+  },
+  {
+    "label": "M2_send_decrement",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": true,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "M2_send_decrement_credit_tracker_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/credit_tracker_assertions.sv:32: A_CREDIT_SENDER expected=63,63 observed=62,63"
+  },
+  {
+    "label": "M3_pending_saturation",
+    "module": "credit_tracker",
+    "direction": 0,
+    "mutant": true,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "M3_pending_saturation_credit_tracker_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/credit_tracker_assertions.sv:34: A_CREDIT_PENDING expected=255,255 observed=254,255"
+  },
+  {
+    "label": "M4_credit_taken",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": true,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "M4_credit_taken_flit_packer_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:23: A_CREDIT_TAKEN"
+  },
+  {
+    "label": "M5_ready",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": true,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "M5_ready_flit_packer_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:22: A_MSG_READY"
+  },
+  {
+    "label": "M6_stall_stability",
+    "module": "flit_packer",
+    "direction": 0,
+    "mutant": true,
+    "status": "ASSERTION_FAIL",
+    "returncode": 1,
+    "evidence": "M6_stall_stability_flit_packer_D0.log",
+    "detail": "FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:48: A_FLIT_VALID"
+  }
+]

@@ -1,0 +1,361 @@
+\documentclass[journal,letterpaper,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,array,tabularx,cite}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\hyphenation{CXL System-Verilog Open-Router}
+\begin{document}
+\title{Verification-Guided Evaluation of LLM-Generated CXL.mem Link-Layer RTL}
+\author{Ankith, Jaigan S, and Uday Balaji\\[2pt]\small SASTRA Deemed to be University\\\small ECE416---AI for Chip Design}
+\markboth{ECE416---AI for Chip Design, Project Report}{CXL.mem RTL Evaluation}
+\maketitle
+\begin{abstract}
+Large language models can generate register-transfer-level descriptions from natural-language specifications, but compilation and simulation do not establish complete hardware correctness. This project evaluates three prompting strategies for a simplified CXL.mem link layer comprising a flit packer and a credit tracker. Specification-only, state-machine-guided, and example-based prompts use the same main model settings, interfaces, frozen reference judge, and fifteen-attempt budget. Three official runs per strategy yield convergence counts of one, two, and one, respectively. The small sample supports an observed trend rather than a statistically reliable ranking. Four converged designs pass 2,480 test executions across ten replay seeds. Supplemental SystemVerilog assertions and a uniform synthesis flow provide additional acceptance checks. Among thirty-six original module and direction configurations, twenty-seven synthesize successfully, while structural errors, frontend errors, and tool-runtime failures remain separately classified. A targeted simultaneous credit-return and buffer-release test exposes a pending-counter defect in a simulation-passing design: the original returns 191 where the contract requires 192. A separately corrected copy passes 620 regression tests, the supplemental checks, and four synthesis configurations. A supplied reference baseline passes matching validation and enables hardware comparison. The strongest observed state-machine-guided packer uses 12.13 percent fewer generic cells in one direction and 4.16 percent fewer in the other, with longer topological paths. An optional stronger repair loop is implemented and tested through offline fixture replay, without new live model generation. The results demonstrate complementary roles for simulation, assertions, synthesis, and source provenance in this protocol-focused study, while limiting claims about prompting superiority, protocol compliance, physical area, or timing.
+\end{abstract}
+\begin{IEEEkeywords}
+Credit-based flow control; CXL.mem; hardware verification; large language models; logic synthesis; prompt engineering; RTL generation; SystemVerilog assertions.
+\end{IEEEkeywords}
+\section{Introduction}\label{introduction}
+
+Large language models (LLMs) can produce register-transfer-level (RTL) descriptions from natural-language requirements, but a plausible description is not sufficient evidence of a usable circuit. VerilogEval evaluates generated Verilog against reference behavior {[}1{]}, while RTLLM distinguishes syntax, functionality, and design quality {[}2{]}. These distinctions become important when a design combines bit-level packet construction, stateful scheduling, and bounded arithmetic. A circuit can pass its current simulation suite while retaining an untested boundary error or a structure rejected by the synthesis flow.
+
+This project examines that problem through two blocks from a simplified Compute Express Link memory protocol (CXL.mem) link layer: a flit packer and a credit tracker. The packer must preserve message fields and data order while handling rollover and downstream stalls. The tracker must update credits correctly when several events occur on the same edge. Both blocks use a direction parameter, allowing the same interface to represent the host and device sides. The task is sufficiently constrained to support a deterministic reference model, yet contains interactions that are difficult to capture with examples alone.
+
+The study asks three questions. First, how do specification-only, state-machine-guided, and example-based prompts behave under the same main model settings and frozen judge? Second, how much confidence should be placed in convergence against that judge? Third, what implementation tradeoffs remain after generated candidates have passed additional checks and are compared with a supplied reference baseline?
+
+The investigation has two distinct parts. The original experiment contains nine generation-and-repair runs, with three runs per prompting strategy. A later assessment replays the uploaded tests, adds executable assertions and synthesis checks, and investigates defects through directed tests. A separately edited copy is used to demonstrate a repair. That copy is not added to the original generation sample. The later feedback-loop extension is evaluated through stored responses rather than new model requests.
+
+The contribution is an application-specific evaluation with traceable evidence: a preserved judge and source history; a comparison of nine runs; a credit-accounting counterexample missed by the original regression; and a uniform synthesis comparison that retains failures and tool limitations. The work also provides a validated reference baseline and an optional loop that accepts a module only after all enabled checks pass. It does not propose a new language model, claim the first use of LLMs for protocol RTL, or establish statistically superior prompting from three observations per strategy.
+
+\section{Related Works}\label{related-works}
+
+VeriGen studies domain-specific training for Verilog generation {[}3{]}. AutoChip instead uses simulator feedback to iteratively improve generated HDL {[}4{]}, and RTLFixer targets compilation errors with a debugging framework {[}5{]}. These works support treating generation, compilation, and functional repair as separate activities. The present project follows that general direction, but holds a small protocol contract and its judge fixed while comparing prompt additions.
+
+RTLCoder investigates a customized RTL-generation model and supporting data {[}6{]}. ChipNeMo explores domain adaptation for industrial chip-design assistance, including engineering questions, scripts, and bug analysis {[}7{]}. BetterV combines domain-specific tuning with discriminative guidance for controlled generation {[}8{]}. This project does not train or adapt model parameters. Its intervention is limited to prompt structure and the feedback presented to an existing model, so its results should not be interpreted as a comparison with those training approaches.
+
+RTL-Repo broadens evaluation toward repository-scale context {[}9{]}. VerilogCoder combines planning and tool-assisted waveform analysis in an agentic workflow {[}10{]}. The two-block task here is narrower than repository-scale development. Its advantage is that a precise cycle-level contract can be checked in both directions, and individual failures can be followed from stored RTL to a compact counterexample.
+
+Assertion generation is another relevant research direction. AssertLLM processes specification information to generate verification assertions {[}11{]}, while AssertionBench evaluates the quality of generated assertions {[}12{]}. OpenLLM-RTL brings together datasets and benchmarks for RTL generation and related verification tasks {[}13{]}. In this project, supplemental monitors are written from the existing contract and executed against all selected designs. The monitors are not themselves evaluated as LLM-generated outputs, and their successful execution is not a formal proof.
+
+MEIC considers iterative RTL debugging {[}14{]}. Revisiting VerilogEval extends the evaluation infrastructure, including failure analysis and specification-to-RTL tasks {[}15{]}. ChatEDA examines LLM-mediated orchestration of EDA tools {[}16{]}. These studies make it inappropriate to claim that feedback-driven hardware repair is new by itself. The distinctive evidence in this project is the behavior of a CXL.mem case study under a frozen judge, additional boundary checks, and a common synthesis flow.
+
+Comparisons with these works are methodological. Their datasets, models, task sizes, budgets, and acceptance criteria differ from the present experiment. A pass rate on HDLBits-style or repository-completion tasks is not directly comparable with a two-module CXL.mem run that may use fifteen repair attempts. No published benchmark was rerun here, and no superiority claim is based on unrelated reported percentages.
+
+\section{Preliminaries}\label{preliminaries}
+
+\subsection{Protocol scope and interfaces}\label{protocol-scope-and-interfaces}
+
+CXL.mem supports host access to device memory. The protocol authority for this implementation is the CXL Specification, Revision 2.0, Version 1.0 {[}17{]}. The project uses a deliberately restricted link-layer contract rather than a complete CXL controller. In-scope message types include M2S requests and writes and S2M responses and data. The supported opcodes are MemRd, MemRdData, MemWr, MemWrPtl, Cmp, and MemData. The write-completion response is Cmp; the project does not introduce a MemWrCmp opcode.
+
+The flit interface contains 528 bits: four 128-bit slots and a 16-bit CRC field. The informal 68-byte name also counts a two-byte Protocol ID outside the DUT interface. CRC generation is excluded, and the CRC field is driven to zero. Other exclusions include link training, retry, CXL.cache, CXL.io, coherence-state management, and multiple virtual channels. Metadata and several scheduling choices are fixed to keep the expected output deterministic.
+
+Both modules have DIRECTION=0 for the host/M2S side and DIRECTION=1 for the device/S2M side. The packer uses MAX\_CHUNKS=8. The tracker uses RX\_DEPTH=16, CREDIT\_MAX=64, and PEND\_MAX=255. These defaults are retained for all reported synthesis comparisons. Testing both direction values does not amount to a sweep over every possible parameter combination.
+
+\subsection{Packing, rollover, and flow control}\label{packing-rollover-and-flow-control}
+
+The packing policy starts at most one new message in Slot 0 of a flit. Slots 1--3 hold 128-bit data chunks or empty slots. MemWrPtl contributes four data chunks followed by a byte-enable chunk. If data remains, the packer stores it for later flits. More than three remaining chunks require an all-data flit containing the next four chunks; up to three remaining chunks occupy Slots 1--3 of a protocol rollover flit. The project starts no new message while rollover is active.
+
+A forced LLCRD request is latched. Rollover has priority, followed by the effective LLCRD request, followed by a new message. LLCRD timing is requested by an external input; its timer is not implemented inside the DUT. An all-data flit has no protocol header and therefore cannot carry piggybacked credit fields. Artificial chunk-count overrides allow the testbench to exercise rollover lengths that are uncommon or unreachable with the ordinary project messages.
+
+The cycle contract is equally important. An output register is available when its current flit is invalid or the downstream receiver is ready. The packer must retain a valid flit's payload and flags during a stall. The crd\_taken indication accompanies the selection of a new header-bearing output flit; it is not simply a copy of the downstream valid-and-ready handshake. Once credit fields are captured into a buffered flit, the corresponding pending amount must be accounted for exactly once.
+
+\subsection{Credit arithmetic}\label{credit-arithmetic}
+
+A sender credit represents permission to use a receiver buffer. The tracker also maintains pending-return counts for the opposite-direction traffic. The two concepts are distinct: sender credits govern transmission permission, while pending counts represent credits waiting to be advertised back. The field mapping depends on direction, and a field with the CXL.mem select bit cleared is ignored by the sender-credit update.
+
+For channel \(i\), let \(C_i\) be the current sender count, \(A_i\) the decoded received credit amount, and \(d_i\) a consumption of one when tx\_send is asserted and the old count is nonzero. The contract is
+
+\begin{equation}C_i^{+}=\min(C_i-d_i+A_i,64).\end{equation}
+
+Let \(P_i\) be the current pending-return count, \(F_i\) a freed-buffer pulse, and \(T_i\) the amount represented by the outgoing field when consumed. The pending update is
+
+\begin{equation}P_i^{+}=\min(P_i-T_i+F_i,255).\end{equation}
+
+The outgoing credit code is selected greedily from the old pending count. Representable values are 0, 1, 2, 4, 8, 16, 32, and 64. The next-state arithmetic must be wider than the stored counters. In particular, an eight-bit pending state needs a wider intermediate to represent the temporary value 256 before final saturation. Separate correct handling of saturation and draining does not ensure correct behavior when they occur together.
+
+\section{Proposed Methodology}\label{proposed-methodology}
+
+\subsection{Frozen judge and prompting strategies}\label{frozen-judge-and-prompting-strategies}
+
+The original judge contains pure-Python golden models and cocotb tests. It compares DUT outputs with the model on every cycle, so matching the final transaction result alone is insufficient. Per direction, the suite contains 21 packer tests and 10 tracker tests. Directed cases cover fields, opcodes, address slices, byte enables, rollover, LLCRD scheduling, backpressure, reset, credit mapping, and saturation. Random traffic supplements those cases.
+
+All strategies share a role description, the full design specification, interface contract, exact module declarations, and output rules. Strategy 1 adds no extra material. Strategy 2 adds a state-machine view of the cycle contract. Strategy 3 adds worked examples. The guide makes state, priority, and update ordering explicit; it is not a change to the required functionality. Examples illustrate behavior but do not replace the specification.
+
+The recorded model route is \texttt{nvidia/nemotron-3-ultra-550b-a55b:free} through OpenRouter, with temperature 0.2 and an output cap of 60,000 tokens. Reasoning is disabled for the first response and set to low effort for repairs. The official judge seed is 1234, and the budget is fifteen iterations. The original wrapper applies a 180-second limit per block invocation and may stop after repeated identical feedback. Each strategy has three official runs.
+
+The archived settings contain historical edits, including an earlier ten-iteration entry. The later fifteen-iteration setting is supported by the official run histories. S1 run 1 is identified by the tag s1\_v32\_run1. Pilot runs and an interrupted third-run attempt are excluded. S1 run 1 lost two attempts to provider cut-offs, and retry handling was subsequently improved. Thus the main model and judge settings are controlled, but service interruptions remain an operational confound.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{assets/workflow.pdf}
+\caption{Original generation-and-repair workflow. Each prompting strategy shares the same contract and judge; the optional stronger acceptance path is evaluated separately.}
+\end{figure}
+
+\subsection{Original automatic repair loop}\label{original-automatic-repair-loop}
+
+The loop extracts the two requested modules, checks syntax and interface compatibility, and invokes the frozen judge. Feedback reports observed symptoms, including differing fields and selected mismatch examples. It does not supply the golden RTL. Passing modules are retained as repair bases, and repairs are requested with minimal changes. Stored prompts, replies, source files, and per-iteration results provide the experimental trace.
+
+Convergence means that the original judge reports both modules passing. It does not mean that every possible input sequence has been proved correct or that synthesis has succeeded. The reported attempt count includes unsuccessful runs that reach the budget; such capped runs cannot be described as having converged in fifteen attempts. LLM minutes are summed recorded request durations, not total engineering time or end-to-end wall-clock time.
+
+The numeric module score also requires care. For completed simulations, it counts failed test names across both directions. The original orchestrator assigns penalty 30 to a block timeout and 100 to a build/run failure. In particular, S3 run 2's best packer score of 30 is a timeout penalty, not an observed count of thirty failing tests. Success/failure and explicit failure categories are therefore more reliable comparison endpoints than treating every nonzero score as a common error count.
+
+\subsection{Source selection and preservation}\label{source-selection-and-preservation}
+
+For synthesis, the lowest recorded score is selected independently for each module, with ties resolved by the earliest iteration. All eighteen selected module files match the original uploaded sources by SHA-256 hash. The score minima and selected indices were checked against the run histories. In the four converged runs, the selected files also match the final passing iteration byte-for-byte.
+
+Failed runs can have best packer and tracker files from different iterations. Those selections support block-level analysis; they do not establish that the pair passed together. A later assisted repair is stored under a new candidate directory. The supplied reference baseline is also kept separately and is not treated as an additional generated sample. Original RTL, uploaded judge sources, original orchestrator sources, and the nine-run outcomes are preserved.
+
+\subsection{Additional verification}\label{additional-verification}
+
+The four converged designs were replayed using seeds 1234--1243. Each design has two modules, two directions, and ten seeds: forty configuration/seed groups and 620 test executions. The uploaded tests and Python models were unchanged. Since the original test runner was not supplied, a new driver invoked them through cocotb's Python runner. The replay environment used Python 3.12.12, cocotb 2.1.0, and Icarus Verilog 13.0. This repeats the uploaded suite, not an identical reconstruction of every original tool binary.
+
+Supplemental simulation-only monitors add twenty SystemVerilog immediate assertion sites. The tracker monitor checks independent shadow-counter equations, greedy encoding, direction-reserved fields, and output flags. The packer monitor checks readiness, credit capture, stalls, rollover state, LLCRD priority, reset, and selected header properties. It does not duplicate the entire flit-data scoreboard. Each passing configuration completes directed cases and 2,000 deterministic-random cycles. Failures stop at the first violated condition; wall-clock timeouts retain a separate status.
+
+Six injected defects validate the monitors: an incorrect reserved credit field, wrong sender decrement, premature pending saturation, missing crd\_taken, incorrect msg\_ready, and output changes during a stall. These are new monitor-validation mutants. The historical work log describes an earlier sixteen-mutant judge validation, but those original mutant files were not supplied and are not claimed as rerun evidence here.
+
+\subsection{Uniform synthesis and reference baseline}\label{uniform-synthesis-and-reference-baseline}
+
+All nine selected pairs are evaluated as separate modules with DIRECTION=0 and 1, giving 36 configurations. The pinned environment uses YoWASP Yosys 0.71, package version 0.71.0.0.post1285, with its slang frontend. The flow performs process lowering, optimization, structural checking with check -assert, flattened synthesis without automatic ABC invocation, one explicit generic ABC mapping step, and a final structural check. Statistics and ltp -noff provide the recorded counts and depth.
+
+The frontend runs with one thread and an unroll limit of 4,000. Each configuration has a 120-second limit and a sampled process-group RSS limit of 3,072 MiB. Mapping uses the same AND, NAND, OR, NOR, XOR, XNOR, and MUX gate set throughout. Flip-flops and latches are counted separately, while total generic cells include sequential cells. Failed measurements remain blank rather than being encoded as zero.
+
+The user subsequently supplied the two reference RTL files. They are attributed as the user-provided baseline; authorship is not independently inferred from their comments. Their bytes are preserved and their parameters, tests, monitors, synthesis build, mapping, and direction settings match the generated-candidate comparison. A separately edited S2 run 2 copy is assessed under the same checks. Neither additional design changes the denominator of the original prompting experiment.
+
+\subsection{Optional stronger feedback path}\label{optional-stronger-feedback-path}
+
+A separate loop accepts a module only after functional tests, assertions, and synthesis pass in both directions, following syntax/interface validation. A module freezes only after all enabled gates pass. A later response that tries to replace it is recorded but the previously passing bytes are restored. Hash-identical frozen modules reuse their recorded checks within the same run and settings. Best-so-far failing versions use the count of failed gate checks, without labeling that number as failed testcases.
+
+The feedback contains candidate mismatches, assertion labels, and synthesis diagnostics. Monitor source, Python model source, and a suggested reference implementation are excluded. Missing or incomplete result XML, infrastructure failures, runtime errors, and timeouts prevent acceptance. Inconclusive tool results stop the loop instead of being converted into speculative RTL-repair instructions.
+
+This extension is validated with stored faulty and separately repaired responses. It has not been evaluated as a new live-model experiment. Its purpose in this report is to demonstrate correct orchestration and stronger acceptance, not to claim an increase in model repair success.
+
+\section{Results and Discussion}\label{results-and-discussion}
+
+\subsection{Original nine-run comparison}\label{original-nine-run-comparison}
+
+Table 1 presents the recorded runs. P/T denotes the best packer/tracker score. The asterisk marks the timeout penalty discussed above. A zero score indicates a pass under the original judge, not universal correctness.
+
+\begin{table}[!t]
+\caption{Official run histories and original judge outcomes.}
+\label{tab:1}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Run & Attempts & Best P/T & LLM min & Converged \\
+\midrule
+S1 R1 & 15 & 20 / 0 & 116.02 & No \\
+S1 R2 & 15 & 36 / 0 & 51.88 & No \\
+S1 R3 & 11 & 0 / 0 & 29.91 & Yes \\
+S2 R1 & 6 & 0 / 0 & 18.11 & Yes \\
+S2 R2 & 13 & 0 / 0 & 59.89 & Yes \\
+S2 R3 & 15 & 38 / 0 & 39.07 & No \\
+S3 R1 & 15 & 26 / 12 & 96.12 & No \\
+S3 R2 & 15 & 30* / 0 & 56.48 & No \\
+S3 R3 & 14 & 0 / 0 & 56.26 & Yes \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Strategy 2 converged in two of three runs; Strategies 1 and 3 each converged once. Median consumed attempts were 15, 13, and 15, respectively. Median recorded LLM minutes were 51.88, 39.07, and 56.48. The corresponding ranges were 29.91--116.02, 18.11--59.89, and 56.26--96.12 minutes. The shortest observed successful run was S2 R1, with six attempts. Every strategy also failed at least once.
+
+The state-machine guide therefore had the best observed outcome in this sample, but its advantage is one run. The results do not establish a statistically reliable strategy ranking or show that examples generally harm RTL generation. The packer remained a bottleneck: every non-converged run retained a nonzero packer score, including a timeout. Tracker behavior was often easier to satisfy under the original suite, although the later counterexample shows why a passing score is not a correctness guarantee.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{assets/outcomes.pdf}
+\caption{Prompting outcomes and cumulative validation of the original nine designs. The repaired copy and reference baseline are excluded from these denominators.}
+\end{figure}
+
+\subsection{Replay, assertions, and cumulative acceptance}\label{replay-assertions-and-cumulative-acceptance}
+
+All four originally converged designs passed the ten-seed frozen-suite replay: 160 passing configuration/seed groups and 2,480 test executions. Replaying all nine selected pairs at seed 1234 reproduced the completed best-score counts. The S3 R2 packer timed out in both directions, after entering the second packer test, consistent with the archived timeout-related score. A new driver and simulator build are disclosed because replay success should not be confused with exact toolchain reconstruction.
+
+Across all 36 original module/direction configurations, the supplemental monitors recorded 24 passes, ten assertion failures, and two timeouts. The two timeouts were again the S3 R2 packer. All six injected monitor-validation defects were detected, and the unmodified S2 R1 control passed. Detection of a stall mutant occurred at its first violated output-valid check; a mutation need not reach a particular named stability assertion to count as detected.
+
+A packer can pass these monitors while failing the frozen judge's detailed bit or data checks. S3 R1 demonstrates this limitation. Consequently, the 24/36 monitor pass count is not an end-to-end correctness rate. The monitors and full scoreboard have complementary coverage.
+
+The cumulative design-level result is four of nine passing the original judge, three also passing the supplemental assertions, and two also completing synthesis for both modules and directions. The final two original candidates are S1 R3 and S2 R1. An unsuccessful tool run prevents acceptance under this flow, but does not by itself prove that the design is illegal or unsynthesizable in every environment.
+
+\subsection{Synthesis outcomes and failure interpretation}\label{synthesis-outcomes-and-failure-interpretation}
+
+The fresh uniform synthesis run completed all 36 configurations: 27 passed, five had structural errors, two had frontend errors, and two had tool-runtime failures. All eighteen tracker configurations synthesized, while nine of eighteen packer configurations did. No configuration reached the recorded time or RSS limits. Statuses, mapped cell counts, flip-flop counts, latch counts, and depths matched the earlier supplied synthesis CSV.
+
+Table 2 retains the failures alongside cell counts. S denotes a structural error, F a frontend error, and R a runtime failure. None is a zero-area design. A synthesizable but functionally failing implementation is retained as evidence but excluded from the validated hardware-quality ranking.
+
+\begin{table}[!t]
+\caption{Original selected designs: generic cell counts, D0 / D1.}
+\label{tab:2}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Run & Packer cells & Tracker cells \\
+\midrule
+S1 R1 & S / S & 553 / 553 \\
+S1 R2 & 2111 / 1763 & 510 / 510 \\
+S1 R3 & 9674 / 9319 & 547 / 547 \\
+S2 R1 & 8538 / 8508 & 617 / 617 \\
+S2 R2 & S / 12432 & 390 / 390 \\
+S2 R3 & S / S & 607 / 607 \\
+S3 R1 & F / F & 306 / 306 \\
+S3 R2 & 7927 / 8035 & 527 / 527 \\
+S3 R3 & R / R & 531 / 531 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+S1 R1's packer produced logic-loop structural errors. S2 R2's D0 packer had one reported loop, while D1 passed. S2 R3 had conflicting drivers on flit\_is\_control and flit\_is\_alldata. S3 R1 encountered a nonconstant declaration initializer rejected by the frontend. These diagnoses are more informative than a single synthesis-failure label because they identify different classes of problem.
+
+The uniform S3 R3 packer run exhausted the WebAssembly call stack. Raising the default-runtime unroll limit to 8,000 did not remove that trap. A separate larger-stack diagnostic exposed an unroll-limit failure at a runtime-dependent chunk-buffer loop with limit 4,000. These diagnostics support a frontend-lowering obstacle; they do not establish a valid cell/depth result or prove rejection by every synthesis tool. The earlier WSL termination was not diagnosed from these cloud measurements, so an out-of-memory cause is not asserted.
+
+\subsection{Credit counterexample and separately edited repair}\label{credit-counterexample-and-separately-edited-repair}
+
+S2 R2 passes the frozen suite at all ten replay seeds, yet fails a combined boundary case. Starting from the default pending count of sixteen, 239 free-buffer pulses reach 255. At the next edge, a field returns 64 credits and one more buffer is freed. The contract requires
+
+\begin{equation}\min(255-64+1,255)=192.\end{equation}
+
+The original tracker first clamps the addition and then subtracts the returned amount:
+
+\begin{equation}\min(255+1,255)-64=191.\end{equation}
+
+The newly freed credit is lost before the subtraction can make room. This is a pending-return accounting defect, not a claim that the experiment observed corrupted memory data. It occurs in both channels and both direction settings. The original tests exercised saturation and draining, but did not expose this particular interaction at the replayed seeds.
+
+The mismatch was confirmed by a standalone SystemVerilog test and a supplemental cocotb test using the unchanged Python golden model. Side-by-side simulation then drove identical inputs into original and repaired copies. The recorded VCD shows 191 versus the expected and repaired 192 at 2405 ns. Figure 3 zooms the post-edge values; the pre-edge count of 255 is indicated explicitly.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{assets/credit_waveform.pdf}
+\caption{Measured credit-counter corner case in D0. At the marked edge, returning 64 credits while freeing one buffer should leave 192. Both directions and both channels were checked.}
+\end{figure}
+
+The separate correction retains a wide pending intermediate, subtracts the amount encoded from the old state, adds the freed buffer, and clamps once. The packer also receives a default zero assignment for is\_memwrptl before its combinational branches. This defines the temporary on the M2S Req path and removes the observed D0 structural failure. The edits are stored as a patch; the original selected files are unchanged.
+
+The corrected pair passed 620 frozen-test executions over ten seeds, all four module/direction assertion groups, both supplemental golden-model corner tests, and all four synthesis configurations. These are post-experiment assisted corrections, not extra successes of the original model. S2's original convergence count remains two of three. The repaired tracker grows from 390 to 450 generic cells and from depth 23 to 28, making the correctness cost visible rather than claiming a free optimization.
+
+\subsection{Reference baseline and hardware tradeoffs}\label{reference-baseline-and-hardware-tradeoffs}
+
+The supplied baseline passed its interface check, 620 frozen-test executions, all four assertion groups, both corner tests, and all four synthesis configurations. Its packer uses 9,717 cells in D0 and 8,877 in D1, with depth 14 and 11. Its tracker uses 539 cells and depth 36 in both directions. All four baseline configurations have zero counted latches. The baseline is a reference implementation supplied by the user, not an independently authenticated statement about authorship or complete protocol compliance.
+
+Tables 3 and 4 compare candidates that pass the completed checks. Ref denotes the supplied baseline; Edit denotes the separately corrected S2 R2 pair. Original failed low-cell-count designs are excluded because omitted behavior can make an incorrect circuit appear efficient.
+
+\begin{table}[!t]
+\caption{Validated packer implementations under identical generic mapping.}
+\label{tab:3}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Design & Dir & Cells & FF & Depth \\
+\midrule
+Ref & 0 & 9717 & 1547 & 14 \\
+Ref & 1 & 8877 & 1547 & 11 \\
+S1 R3 & 0 & 9674 & 1547 & 20 \\
+S1 R3 & 1 & 9319 & 1547 & 17 \\
+S2 R1 & 0 & 8538 & 1547 & 15 \\
+S2 R1 & 1 & 8508 & 1547 & 16 \\
+Edit & 0 & 13499 & 1544 & 25 \\
+Edit & 1 & 12430 & 1544 & 25 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!t]
+\caption{Validated tracker implementations under identical generic mapping.}
+\label{tab:4}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Design & Dir & Cells & FF & Depth \\
+\midrule
+Ref & 0 & 539 & 30 & 36 \\
+Ref & 1 & 539 & 30 & 36 \\
+S1 R3 & 0 & 547 & 30 & 35 \\
+S1 R3 & 1 & 547 & 30 & 35 \\
+S2 R1 & 0 & 617 & 30 & 31 \\
+S2 R1 & 1 & 617 & 30 & 31 \\
+Edit & 0 & 450 & 30 & 28 \\
+Edit & 1 & 450 & 30 & 28 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Relative to the baseline, the S2 R1 packer uses 12.13\% fewer generic cells in D0 and 4.16\% fewer in D1. Its depth is longer in both directions: 15 versus 14 and 16 versus 11. The tracker uses 14.47\% more cells but has lower depth, 31 versus 36. S1 R3 is close to the baseline's D0 packer cell count, while its D1 packer is larger and both packer depths are greater.
+
+The edited S2 R2 tracker is smaller and shallower than the reference in this flow, but its packer is substantially larger and deeper. It is therefore useful as a repair demonstration rather than evidence of a universally better implementation. Figure 4 illustrates the block-specific tradeoff. Separately synthesized cell counts and topological paths are not physical silicon area, integrated-controller delay, or an Fmax estimate. No technology library, placement, power analysis, or timing constraint set was supplied.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{assets/baseline_tradeoff.pdf}
+\caption{Packer tradeoffs for the reference, S2 R1, and the separately corrected pair. Fewer generic cells do not imply a shorter combinational path.}
+\end{figure}
+
+\subsection{Comparison with existing work}\label{comparison-with-existing-work}
+
+Table 5 positions the study against recent work without mixing incompatible performance metrics. Generation benchmarks, fine-tuned models, agentic debuggers, and assertion generators address related but different problems. The present results add a narrow protocol-specific failure analysis; they do not replace those benchmarks or demonstrate a stronger general model.
+
+\begin{table*}[!t]
+\caption{Qualitative comparison of evaluation emphasis.}
+\label{tab:5}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}p{.23\textwidth}XX@{}}
+\toprule
+Work & Main emphasis & Relation to this study \\
+\midrule
+VerilogEval \cite{r1}, \cite{r15} & Functional benchmarking and failure analysis & Fixed project judge; no shared score comparison \\
+RTLLM \cite{r2}, OpenLLM-RTL \cite{r13} & Generation benchmarks and design-quality evaluation & Separate syntax, behavior, and mapped quality \\
+VeriGen \cite{r3}, RTLCoder \cite{r6}, BetterV \cite{r8} & Domain-specific generation methods & No model training performed here \\
+AutoChip \cite{r4}, RTLFixer \cite{r5}, MEIC \cite{r14} & Feedback or debugging workflows & Protocol case study; original and stronger gates separated \\
+VerilogCoder \cite{r10}, ChatEDA \cite{r16} & Tool-assisted or agentic workflows & Optional orchestration tested only by replay \\
+AssertLLM \cite{r11}, AssertionBench \cite{r12} & Assertion generation and evaluation & Contract-derived monitors executed and mutation-checked \\
+This project & Nine CXL.mem runs; directed defect analysis; common synthesis and reference comparison & Application-specific evidence, not benchmark superiority \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The clearest practical difference is the counterexample chain. A frozen-judge pass was followed by ten-seed replay success, then a targeted property/input combination exposed an error; the corrected behavior was confirmed against the same golden model and recorded as a waveform. This connects a high-level acceptance decision to a concrete arithmetic cause. It does not make saturation-order bugs a new class of defect, nor does it make multi-stage validation itself novel.
+
+\subsection{Stronger loop and validity limits}\label{stronger-loop-and-validity-limits}
+
+Two accepting offline replays exercise the optional path. The first rejects the original S2 R2 despite its functional pass, then accepts a stored corrected response only after every gate passes. The second starts with a passing packer and a faulty tracker; a later fixture attempts to replace the frozen packer. The loop preserves the passing packer hash and evaluates the corrected tracker. An injected missing compiler stops as BLOCKED\_BY\_TOOL, with no accepted RTL output. Six guard tests cover missing or incomplete result XML, real test failures, infrastructure failure, output preservation, and model-callback accounting.
+
+These observations validate control flow and evidence handling. The corrected responses were supplied as fixtures. They do not show that the experimental model generated the corrections or that an assertion/synthesis-aware live loop improves convergence. A fair follow-up would compare feedback variants with the same model, independent runs, and equal budgets under a new experimental tag.
+
+Several limits remain. Three runs per strategy provide little statistical power, and one provider interruption affected attempt availability. The judge is finite and derived from the same project contract as other collateral, allowing common specification misunderstandings to escape several checks. Supplemental assertions observe only exercised traces and cover selected properties. The baseline and generated designs use the same default parameters, but arbitrary legal parameter values were not exhaustively verified. Synthesis failures can depend on frontend and runtime behavior. The protocol scope excludes substantial CXL functionality, and no formal equivalence or full compliance certification was performed.
+
+Reproducibility is supported by source hashes, archived initial prompts, all official run histories, per-configuration scripts, test XML, complete logs, selected netlists, and versioned document-generation files. The original sample, supplied reference, edited pair, and orchestration fixtures remain separately labeled. This separation is necessary to keep a successful post-experiment correction from silently improving the reported original model results.
+
+\section{Conclusion}\label{conclusion}
+
+Three prompting strategies were evaluated on a simplified CXL.mem flit packer and credit tracker using a common model configuration and frozen judge. The state-machine-guided strategy converged in two of three runs; specification-only and example-based strategies each converged once. This is a preliminary observation rather than a statistically established ranking. Four original designs passed the frozen judge, three also passed supplemental assertions, and two also completed the uniform synthesis flow in both directions.
+
+A targeted simultaneous credit-return and buffer-release case exposed a pending-count defect that ten replay seeds had missed. A separate assisted correction fixed that arithmetic ordering and a packer structural issue, then passed the completed regression, assertion, corner-case, and synthesis checks. The supplied reference baseline enabled a fair generic hardware comparison. The observed S2 R1 packer saved cells relative to that reference but had longer logic paths, while its tracker showed the opposite cell/depth tradeoff.
+
+The project supports a verification-guided development process with explicit acceptance stages and preserved experimental provenance. Its demonstrated value is the evidence connecting generation outcomes, missed corner cases, repairs, and mapped implementation tradeoffs. Larger live-model studies, technology-mapped timing and power analysis, and broader protocol verification remain future work.
+
+\begin{thebibliography}{17}
+\bibitem{r1} M. Liu, N. Pinckney, B. Khailany, and H. Ren, “VerilogEval: Evaluating Large Language Models for Verilog Code Generation,” arXiv:2309.07544, 2023.  [Online]. Available: \url{https://arxiv.org/abs/2309.07544}
+\bibitem{r2} Y. Lu, S. Liu, Q. Zhang, and Z. Xie, “RTLLM: An Open-Source Benchmark for Design RTL Generation with Large Language Model,” arXiv:2308.05345, 2023.  [Online]. Available: \url{https://arxiv.org/abs/2308.05345}
+\bibitem{r3} S. Thakur et al., “VeriGen: A Large Language Model for Verilog Code Generation,” arXiv:2308.00708, 2023.  [Online]. Available: \url{https://arxiv.org/abs/2308.00708}
+\bibitem{r4} S. Thakur, J. Blocklove, H. Pearce, B. Tan, S. Garg, and R. Karri, “AutoChip: Automating HDL Generation Using LLM Feedback,” arXiv:2311.04887, 2023.  [Online]. Available: \url{https://arxiv.org/abs/2311.04887}
+\bibitem{r5} Y.-D. Tsai, M. Liu, and H. Ren, “RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Models,” arXiv:2311.16543, 2023.  [Online]. Available: \url{https://arxiv.org/abs/2311.16543}
+\bibitem{r6} S. Liu, W. Fang, Y. Lu, Q. Zhang, H. Zhang, and Z. Xie, “RTLCoder: Outperforming GPT-3.5 in Design RTL Generation with Our Open-Source Dataset and Lightweight Solution,” arXiv:2312.08617, 2023.  [Online]. Available: \url{https://arxiv.org/abs/2312.08617}
+\bibitem{r7} M. Liu et al., “ChipNeMo: Domain-Adapted LLMs for Chip Design,” arXiv:2311.00176, 2023.  [Online]. Available: \url{https://arxiv.org/abs/2311.00176}
+\bibitem{r8} Z. Pei, H.-L. Zhen, M. Yuan, Y. Huang, and B. Yu, “BetterV: Controlled Verilog Generation with Discriminative Guidance,” arXiv:2402.03375, 2024.  [Online]. Available: \url{https://arxiv.org/abs/2402.03375}
+\bibitem{r9} A. Allam, and M. Shalan, “RTL-Repo: A Benchmark for Evaluating LLMs on Large-Scale RTL Design Projects,” arXiv:2405.17378, 2024.  [Online]. Available: \url{https://arxiv.org/abs/2405.17378}
+\bibitem{r10} C.-T. Ho, H. Ren, and B. Khailany, “VerilogCoder: Autonomous Verilog Coding Agents with Graph-based Planning and Abstract Syntax Tree (AST)-based Waveform Tracing Tool,” arXiv:2408.08927, 2024.  [Online]. Available: \url{https://arxiv.org/abs/2408.08927}
+\bibitem{r11} W. Fang et al., “AssertLLM: Generating and Evaluating Hardware Verification Assertions from Design Specifications via Multi-LLMs,” arXiv:2402.00386, 2024.  [Online]. Available: \url{https://arxiv.org/abs/2402.00386}
+\bibitem{r12} V. Pulavarthi, D. Nandal, S. Dan, and D. Pal, “AssertionBench: A Benchmark to Evaluate Large-Language Models for Assertion Generation,” arXiv:2406.18627, 2024.  [Online]. Available: \url{https://arxiv.org/abs/2406.18627}
+\bibitem{r13} S. Liu, Y. Lu, W. Fang, M. Li, and Z. Xie, “OpenLLM-RTL: Open Dataset and Benchmark for LLM-Aided Design RTL Generation,” arXiv:2503.15112, 2025.  [Online]. Available: \url{https://arxiv.org/abs/2503.15112}
+\bibitem{r14} K. Xu et al., “MEIC: Re-thinking RTL Debug Automation using LLMs,” arXiv:2405.06840, 2024.  [Online]. Available: \url{https://arxiv.org/abs/2405.06840}
+\bibitem{r15} N. Pinckney, C. Batten, M. Liu, H. Ren, and B. Khailany, “Revisiting VerilogEval: A Year of Improvements in Large-Language Models for Hardware Code Generation,” arXiv:2408.11053, 2024.  [Online]. Available: \url{https://arxiv.org/abs/2408.11053}
+\bibitem{r16} Z. He et al., “ChatEDA: A Large Language Model Powered Autonomous Agent for EDA,” arXiv:2308.10204, 2023.  [Online]. Available: \url{https://arxiv.org/abs/2308.10204}
+\bibitem{r17} Compute Express Link Consortium, Compute Express Link Specification, Revision 2.0, Version 1.0, Oct. 26, 2020.  [Online]. Available: \url{https://computeexpresslink.org/wp-content/uploads/2024/02/CXL-2.0-Specification.pdf}
+\end{thebibliography}
+\end{document}

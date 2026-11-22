@@ -1,0 +1,1530 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `synth.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    flit_packer
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\flit_packer.$287'.
+Found and cleaned up 2 empty switches in `\flit_packer.$11'.
+Cleaned up 5 empty switches.
+<suppressed ~86 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $287 in module flit_packer.
+Marked 24 switch rules as full_case in process $11 in module flit_packer.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 30 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~50 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\flit_packer.$287'.
+     1/27: $rem$341
+     2/27: $flit_is_alldata$340
+     3/27: $flit_is_control$339
+     4/27: $flit_out$338
+     5/27: $flit_valid$337
+     6/27: $lat$347
+     7/27: $rem$346
+     8/27: $flit_is_alldata$345
+     9/27: $flit_is_control$344
+    10/27: $flit_out$343
+    11/27: $flit_valid$342
+    12/27: $334
+    13/27: $331
+    14/27: $328
+    15/27: $325
+    16/27: $322
+    17/27: $319
+    18/27: $316
+    19/27: $313
+    20/27: $310
+    21/27: $307
+    22/27: $304
+    23/27: $301
+    24/27: $298
+    25/27: $295
+    26/27: $292
+    27/27: $289
+Creating decoders for process `\flit_packer.$11'.
+     1/185: $next_flit[511:20]$221 [491:12]
+     2/185: $$72.s3$191
+     3/185: $$72.f2[2]$189
+     4/185: $$72.s2$188
+     5/185: $$72.f1[2]$186
+     6/185: $$72.s1$185
+     7/185: $$72.s0fmt$183
+     8/185: $$72.s0$182
+     9/185: $next_chunk_reg$173 [1023:896]
+    10/185: $next_chunk_reg$173 [767:0]
+    11/185: $$72.$21.i[0]$144
+    12/185: $147
+    13/185: $$72.$21.i[1:0]$146
+    14/185: $149
+    15/185: $$72.$21.i[1:0]$148
+    16/185: $151
+    17/185: $$72.$21.i[2:0]$150
+    18/185: $153
+    19/185: $$72.$21.i[2:0]$152
+    20/185: $155
+    21/185: $$72.$21.i[2:0]$154
+    22/185: $$72.$21.i[2:0]$156
+    23/185: $$72.$21.i[3:0]$158
+    24/185: $next_chunk_reg[127:0]$157
+    25/185: $$72.$21.i[3:0]$160
+    26/185: $next_chunk_reg[255:0]$159
+    27/185: $$72.$21.i[3:0]$162
+    28/185: $next_chunk_reg[383:0]$161
+    29/185: $$72.$21.i[3:0]$164
+    30/185: $next_chunk_reg[511:0]$163
+    31/185: $$72.$21.i[3:0]$166
+    32/185: $next_chunk_reg[639:0]$165
+    33/185: $$72.$21.i[3:0]$168
+    34/185: $next_chunk_reg[767:0]$167
+    35/185: $$72.$21.i[3:0]$170
+    36/185: $next_chunk_reg[895:0]$169
+    37/185: $$72.$21.i[3:0]$172
+    38/185: $next_chunk_reg$171
+    39/185: $next_chunk_reg$173 [895:832]
+    40/185: $next_chunk_reg$173 [831:768]
+    41/185: $$72.be_chunk$174
+    42/185: $145
+    43/185: $$72.is_memwrptl$74
+    44/185: $$72.total_chunks$73
+    45/185: $$72.total_chunks$75
+    46/185: $$72.is_memwrptl$76
+    47/185: $$72.is_memwrptl$78
+    48/185: $$72.total_chunks$77
+    49/185: $$72.is_memwrptl$215
+    50/185: $$72.be_chunk$214
+    51/185: $$72.first_flit_chunks$213
+    52/185: $$72.total_chunks$212
+    53/185: $$72.be$211
+    54/185: $$72.sz$210
+    55/185: $$72.s0fmt$209
+    56/185: $$72.f3$208
+    57/185: $$72.f2$207
+    58/185: $$72.f1$206
+    59/185: $$72.s3$205
+    60/185: $$72.s2$204
+    61/185: $$72.s1$203
+    62/185: $$72.s0$202
+    63/185: $next_chunk_reg$201
+    64/185: $next_rem$200
+    65/185: $next_crd_taken$199
+    66/185: $next_flit_valid$198
+    67/185: $next_flit[511:20]$197
+    68/185: $next_flit[16]$196
+    69/185: $next_flit[13]$195
+    70/185: $next_flit[10]$194
+    71/185: $next_flit[7:3]$193
+    72/185: $next_crd_taken$224
+    73/185: $next_flit_valid$222
+    74/185: $$72.f3[2]$192
+    75/185: $$72.is_memwrptl$241
+    76/185: $$72.be_chunk$240
+    77/185: $$72.first_flit_chunks$239
+    78/185: $$72.total_chunks$238
+    79/185: $$72.be$237
+    80/185: $$72.sz$236
+    81/185: $$72.s0fmt$235
+    82/185: $$72.f3$234
+    83/185: $$72.f2$233
+    84/185: $$72.f1$232
+    85/185: $$72.s3$231
+    86/185: $$72.s2$230
+    87/185: $$72.s1$229
+    88/185: $$72.s0$228
+    89/185: $next_chunk_reg$227
+    90/185: $next_lat$226
+    91/185: $next_rem$225
+    92/185: $next_flit_is_control$223
+    93/185: $next_flit[511:20]$221 [11:0]
+    94/185: $next_flit[16]$220
+    95/185: $next_flit[13]$219
+    96/185: $next_flit[10]$218
+    97/185: $next_flit[7:3]$217
+    98/185: $next_flit[0]$216
+    99/185: $$72.s0fmt$257
+   100/185: $$72.f3$256
+   101/185: $$72.f2$255
+   102/185: $$72.f1$254
+   103/185: $$72.s3$253
+   104/185: $$72.s2$252
+   105/185: $$72.s1$251
+   106/185: $$72.s0$250
+   107/185: $next_chunk_reg$249
+   108/185: $next_rem$247
+   109/185: $next_crd_taken$246
+   110/185: $next_flit_valid$243
+   111/185: $next_flit[511:0]$242 [511:20]
+   112/185: $next_flit[511:0]$242 [19:17]
+   113/185: $next_flit[511:0]$242 [16]
+   114/185: $next_flit[511:0]$242 [15:14]
+   115/185: $next_flit[511:0]$242 [13]
+   116/185: $next_flit[511:0]$242 [12:11]
+   117/185: $next_flit[511:0]$242 [10]
+   118/185: $next_flit[511:0]$242 [9:8]
+   119/185: $next_flit[511:0]$242 [7:3]
+   120/185: $next_flit[511:0]$242 [2:1]
+   121/185: $$72.f3[2]$56
+   122/185: $$72.s3$55
+   123/185: $$72.f2[2]$53
+   124/185: $$72.s2$52
+   125/185: $$72.f1[2]$50
+   126/185: $$72.s1$49
+   127/185: $next_chunk_reg$62
+   128/185: $next_rem$61
+   129/185: $next_flit_valid$58
+   130/185: $next_flit[511:0]$57 [511:128]
+   131/185: $next_flit[511:0]$57 [127:32]
+   132/185: $next_flit[511:0]$57 [31:20]
+   133/185: $next_flit[511:0]$57 [19:17]
+   134/185: $next_flit[511:0]$57 [16]
+   135/185: $next_flit[511:0]$57 [15:14]
+   136/185: $next_flit[511:0]$57 [13]
+   137/185: $next_flit[511:0]$57 [12:11]
+   138/185: $next_flit[511:0]$57 [10]
+   139/185: $next_flit[511:0]$57 [9:8]
+   140/185: $next_flit[511:0]$57 [7]
+   141/185: $next_flit[511:0]$57 [6]
+   142/185: $next_flit[511:0]$57 [5]
+   143/185: $next_flit[511:0]$57 [4:0]
+   144/185: $$72.f3$69
+   145/185: $$72.f2$68
+   146/185: $$72.f1$67
+   147/185: $$72.s3$66
+   148/185: $$72.s2$65
+   149/185: $$72.s1$64
+   150/185: $$72.s0$63
+   151/185: $next_crd_taken$60
+   152/185: $next_flit_is_alldata$59
+   153/185: $$72.s0fmt$70
+   154/185: $$72.is_memwrptl$263
+   155/185: $$72.be_chunk$262
+   156/185: $$72.first_flit_chunks$261
+   157/185: $$72.total_chunks$260
+   158/185: $$72.be$259
+   159/185: $$72.sz$258
+   160/185: $next_lat$248
+   161/185: $next_flit_is_alldata$245
+   162/185: $next_flit_is_control$244
+   163/185: $next_flit[511:0]$242 [0]
+   164/185: $$72.is_memwrptl$285
+   165/185: $$72.be_chunk$284
+   166/185: $$72.first_flit_chunks$283
+   167/185: $$72.total_chunks$282
+   168/185: $$72.be$281
+   169/185: $$72.sz$280
+   170/185: $$72.s0fmt$279
+   171/185: $$72.f3$278
+   172/185: $$72.f2$277
+   173/185: $$72.f1$276
+   174/185: $$72.s3$275
+   175/185: $$72.s2$274
+   176/185: $$72.s1$273
+   177/185: $$72.s0$272
+   178/185: $next_chunk_reg$271
+   179/185: $next_lat$270
+   180/185: $next_rem$269
+   181/185: $next_crd_taken$268
+   182/185: $next_flit_is_alldata$267
+   183/185: $next_flit_is_control$266
+   184/185: $next_flit_valid$265
+   185/185: $next_flit[511:0]$264
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\flit_packer.$287'.
+Removing empty process `flit_packer.$287'.
+Found and cleaned up 47 empty switches in `\flit_packer.$11'.
+Removing empty process `flit_packer.$11'.
+Cleaned up 50 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+<suppressed ~48 debug messages>
+
+2. Executing PROC pass (convert processes to netlists).
+
+2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+<suppressed ~31 debug messages>
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 1015 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 1003 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$1645: \llcrd_eff -> 1'0
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$2197.
+    dead port 2/2 on $mux $procmux$2191.
+    dead port 2/2 on $mux $procmux$2185.
+    dead port 2/2 on $mux $procmux$2179.
+    dead port 2/2 on $mux $procmux$2173.
+    dead port 2/2 on $mux $procmux$2167.
+    dead port 2/2 on $mux $procmux$2165.
+    dead port 2/2 on $mux $procmux$2158.
+    dead port 2/2 on $mux $procmux$2156.
+    dead port 2/2 on $mux $procmux$2150.
+    dead port 2/2 on $mux $procmux$2148.
+    dead port 2/2 on $mux $procmux$2141.
+    dead port 2/2 on $mux $procmux$2139.
+    dead port 2/2 on $mux $procmux$2132.
+    dead port 2/2 on $mux $procmux$2130.
+    dead port 2/2 on $mux $procmux$2123.
+    dead port 2/2 on $mux $procmux$2121.
+    dead port 2/2 on $mux $procmux$2114.
+    dead port 2/2 on $mux $procmux$2112.
+    dead port 2/2 on $mux $procmux$2105.
+    dead port 2/2 on $mux $procmux$2103.
+    dead port 2/2 on $mux $procmux$2096.
+    dead port 2/2 on $mux $procmux$2094.
+    dead port 2/2 on $mux $procmux$2087.
+    dead port 2/2 on $mux $procmux$2085.
+    dead port 2/2 on $mux $procmux$2078.
+    dead port 2/2 on $mux $procmux$2076.
+    dead port 2/2 on $mux $procmux$2070.
+    dead port 2/2 on $mux $procmux$2068.
+    dead port 2/2 on $mux $procmux$2061.
+    dead port 2/2 on $mux $procmux$2059.
+    dead port 2/2 on $mux $procmux$2053.
+    dead port 2/2 on $mux $procmux$2051.
+    dead port 2/2 on $mux $procmux$2044.
+    dead port 2/2 on $mux $procmux$2042.
+    dead port 2/2 on $mux $procmux$2036.
+    dead port 2/2 on $mux $procmux$2034.
+    dead port 2/2 on $mux $procmux$2027.
+    dead port 2/2 on $mux $procmux$2025.
+    dead port 2/2 on $mux $procmux$2019.
+    dead port 2/2 on $mux $procmux$2017.
+    dead port 2/2 on $mux $procmux$2010.
+    dead port 2/2 on $mux $procmux$2008.
+    dead port 2/2 on $mux $procmux$2002.
+    dead port 2/2 on $mux $procmux$2000.
+    dead port 2/2 on $mux $procmux$1993.
+    dead port 2/2 on $mux $procmux$1991.
+    dead port 2/2 on $mux $procmux$1985.
+    dead port 2/2 on $mux $procmux$1983.
+    dead port 2/2 on $mux $procmux$1976.
+    dead port 2/2 on $mux $procmux$1974.
+    dead port 2/2 on $mux $procmux$1968.
+    dead port 2/2 on $mux $procmux$1966.
+    dead port 2/2 on $mux $procmux$1959.
+    dead port 2/2 on $mux $procmux$1957.
+    dead port 2/2 on $mux $procmux$1951.
+    dead port 2/2 on $mux $procmux$1949.
+    dead port 2/2 on $mux $procmux$1942.
+    dead port 2/2 on $mux $procmux$1940.
+    dead port 2/2 on $mux $procmux$1933.
+    dead port 2/2 on $mux $procmux$1931.
+    dead port 1/2 on $mux $procmux$1929.
+    dead port 2/2 on $mux $procmux$1923.
+    dead port 2/2 on $mux $procmux$1921.
+    dead port 1/2 on $mux $procmux$1919.
+    dead port 2/2 on $mux $procmux$1913.
+    dead port 2/2 on $mux $procmux$1911.
+    dead port 1/2 on $mux $procmux$1909.
+    dead port 2/2 on $mux $procmux$1902.
+    dead port 2/2 on $mux $procmux$1900.
+    dead port 1/2 on $mux $procmux$1898.
+    dead port 2/2 on $mux $procmux$1891.
+    dead port 2/2 on $mux $procmux$1889.
+    dead port 1/2 on $mux $procmux$1887.
+    dead port 2/2 on $mux $procmux$1880.
+    dead port 2/2 on $mux $procmux$1878.
+    dead port 1/2 on $mux $procmux$1876.
+    dead port 2/2 on $mux $procmux$1869.
+    dead port 2/2 on $mux $procmux$1863.
+    dead port 2/2 on $mux $procmux$1856.
+    dead port 2/2 on $mux $procmux$1850.
+    dead port 2/2 on $mux $procmux$1843.
+    dead port 2/2 on $mux $procmux$1837.
+    dead port 2/2 on $mux $procmux$1830.
+    dead port 2/2 on $mux $procmux$1824.
+    dead port 2/2 on $mux $procmux$1817.
+    dead port 2/2 on $mux $procmux$1811.
+    dead port 2/2 on $mux $procmux$1804.
+    dead port 2/2 on $mux $procmux$1797.
+    dead port 2/2 on $mux $procmux$1790.
+    dead port 2/2 on $mux $procmux$1783.
+    dead port 2/2 on $mux $procmux$1776.
+    dead port 2/2 on $mux $procmux$1769.
+    dead port 2/2 on $mux $procmux$1762.
+    dead port 2/2 on $mux $procmux$1755.
+    dead port 2/2 on $mux $procmux$1748.
+    dead port 2/2 on $mux $procmux$1741.
+    dead port 2/2 on $mux $procmux$1734.
+    dead port 2/2 on $mux $procmux$1727.
+    dead port 2/2 on $mux $procmux$1720.
+    dead port 1/2 on $mux $procmux$1718.
+    dead port 2/2 on $mux $procmux$1712.
+    dead port 1/2 on $mux $procmux$1710.
+    dead port 2/2 on $mux $procmux$1703.
+    dead port 1/2 on $mux $procmux$1701.
+    dead port 2/2 on $mux $procmux$1694.
+    dead port 1/2 on $mux $procmux$1692.
+    dead port 2/2 on $mux $procmux$1685.
+    dead port 1/2 on $mux $procmux$1683.
+    dead port 2/2 on $mux $procmux$1676.
+    dead port 1/2 on $mux $procmux$1674.
+    dead port 2/2 on $mux $procmux$1667.
+    dead port 1/2 on $mux $procmux$1665.
+    dead port 2/2 on $mux $procmux$1659.
+    dead port 1/2 on $mux $procmux$1657.
+    dead port 2/2 on $mux $procmux$1650.
+    dead port 1/2 on $mux $procmux$1648.
+    dead port 2/2 on $mux $procmux$1642.
+    dead port 1/2 on $mux $procmux$1640.
+    dead port 2/2 on $mux $procmux$1633.
+    dead port 1/2 on $mux $procmux$1631.
+    dead port 2/2 on $mux $procmux$1624.
+    dead port 1/2 on $mux $procmux$1622.
+    dead port 2/2 on $mux $procmux$1615.
+    dead port 1/2 on $mux $procmux$1613.
+    dead port 2/2 on $mux $procmux$1606.
+    dead port 1/2 on $mux $procmux$1604.
+    dead port 2/2 on $mux $procmux$1597.
+    dead port 1/2 on $mux $procmux$1595.
+    dead port 2/2 on $mux $procmux$1588.
+    dead port 1/2 on $mux $procmux$1586.
+    dead port 2/2 on $mux $procmux$1579.
+    dead port 1/2 on $mux $procmux$1577.
+    dead port 2/2 on $mux $procmux$1570.
+    dead port 1/2 on $mux $procmux$1568.
+    dead port 2/2 on $mux $procmux$1561.
+    dead port 1/2 on $mux $procmux$1559.
+    dead port 2/2 on $mux $procmux$1552.
+    dead port 1/2 on $mux $procmux$1550.
+    dead port 2/2 on $mux $procmux$1543.
+    dead port 1/2 on $mux $procmux$1541.
+    dead port 2/2 on $mux $procmux$1534.
+    dead port 1/2 on $mux $procmux$1532.
+    dead port 2/2 on $mux $procmux$1525.
+    dead port 1/2 on $mux $procmux$1523.
+    dead port 2/2 on $mux $procmux$1516.
+    dead port 1/2 on $mux $procmux$1514.
+    dead port 2/2 on $mux $procmux$1507.
+    dead port 1/2 on $mux $procmux$1505.
+    dead port 1/2 on $mux $procmux$1502.
+    dead port 2/2 on $mux $procmux$1499.
+    dead port 2/2 on $mux $procmux$1494.
+    dead port 1/2 on $mux $procmux$1492.
+    dead port 2/2 on $mux $procmux$1485.
+    dead port 1/2 on $mux $procmux$1483.
+    dead port 2/2 on $mux $procmux$1476.
+    dead port 1/2 on $mux $procmux$1474.
+    dead port 1/2 on $mux $procmux$1471.
+    dead port 2/2 on $mux $procmux$1465.
+    dead port 1/2 on $mux $procmux$1463.
+    dead port 1/2 on $mux $procmux$1460.
+    dead port 2/2 on $mux $procmux$1454.
+    dead port 1/2 on $mux $procmux$1452.
+    dead port 1/2 on $mux $procmux$1449.
+    dead port 2/2 on $mux $procmux$1443.
+    dead port 1/2 on $mux $procmux$1441.
+    dead port 1/2 on $mux $procmux$1438.
+    dead port 2/2 on $mux $procmux$1432.
+    dead port 1/2 on $mux $procmux$1430.
+    dead port 1/2 on $mux $procmux$1427.
+    dead port 2/2 on $mux $procmux$1421.
+    dead port 1/2 on $mux $procmux$1419.
+    dead port 1/2 on $mux $procmux$1416.
+    dead port 2/2 on $mux $procmux$1410.
+    dead port 1/2 on $mux $procmux$1408.
+    dead port 1/2 on $mux $procmux$1405.
+    dead port 2/2 on $mux $procmux$1399.
+    dead port 1/2 on $mux $procmux$1397.
+    dead port 1/2 on $mux $procmux$1394.
+    dead port 2/2 on $mux $procmux$1388.
+    dead port 1/2 on $mux $procmux$1386.
+    dead port 1/2 on $mux $procmux$1383.
+    dead port 2/2 on $mux $procmux$1377.
+    dead port 1/2 on $mux $procmux$1375.
+    dead port 1/2 on $mux $procmux$1372.
+    dead port 2/2 on $mux $procmux$1366.
+    dead port 1/2 on $mux $procmux$1364.
+    dead port 1/2 on $mux $procmux$1361.
+    dead port 2/2 on $mux $procmux$1355.
+    dead port 1/2 on $mux $procmux$1353.
+    dead port 1/2 on $mux $procmux$1350.
+    dead port 2/2 on $mux $procmux$1344.
+    dead port 1/2 on $mux $procmux$1342.
+    dead port 1/2 on $mux $procmux$1339.
+    dead port 2/2 on $mux $procmux$1333.
+    dead port 1/2 on $mux $procmux$1331.
+    dead port 1/2 on $mux $procmux$1328.
+    dead port 2/2 on $mux $procmux$1322.
+    dead port 1/2 on $mux $procmux$1320.
+    dead port 1/2 on $mux $procmux$1317.
+    dead port 2/2 on $mux $procmux$1311.
+    dead port 1/2 on $mux $procmux$1309.
+    dead port 1/2 on $mux $procmux$1306.
+    dead port 2/2 on $mux $procmux$1300.
+    dead port 1/2 on $mux $procmux$1298.
+    dead port 1/2 on $mux $procmux$1295.
+    dead port 2/2 on $mux $procmux$1289.
+    dead port 1/2 on $mux $procmux$1287.
+    dead port 1/2 on $mux $procmux$1284.
+    dead port 2/2 on $mux $procmux$1278.
+    dead port 1/2 on $mux $procmux$1276.
+    dead port 1/2 on $mux $procmux$1273.
+    dead port 2/2 on $mux $procmux$1267.
+    dead port 1/2 on $mux $procmux$1265.
+    dead port 1/2 on $mux $procmux$1262.
+    dead port 2/2 on $mux $procmux$1256.
+    dead port 1/2 on $mux $procmux$1254.
+    dead port 1/2 on $mux $procmux$1251.
+    dead port 2/2 on $mux $procmux$1245.
+    dead port 1/2 on $mux $procmux$1243.
+    dead port 1/2 on $mux $procmux$1240.
+    dead port 2/2 on $mux $procmux$1234.
+    dead port 1/2 on $mux $procmux$1232.
+    dead port 1/2 on $mux $procmux$1229.
+    dead port 2/2 on $mux $procmux$1195.
+    dead port 1/2 on $mux $procmux$1193.
+    dead port 1/2 on $mux $procmux$1190.
+    dead port 2/2 on $mux $procmux$1187.
+    dead port 1/2 on $mux $procmux$1185.
+    dead port 2/2 on $mux $procmux$1178.
+    dead port 1/2 on $mux $procmux$1176.
+    dead port 1/2 on $mux $procmux$1173.
+    dead port 2/2 on $mux $procmux$1170.
+    dead port 1/2 on $mux $procmux$1168.
+    dead port 2/2 on $mux $procmux$1161.
+    dead port 1/2 on $mux $procmux$1159.
+    dead port 1/2 on $mux $procmux$1156.
+    dead port 2/2 on $mux $procmux$1153.
+    dead port 1/2 on $mux $procmux$1151.
+    dead port 2/2 on $mux $procmux$1148.
+    dead port 2/2 on $mux $procmux$1142.
+    dead port 1/2 on $mux $procmux$1140.
+    dead port 1/2 on $mux $procmux$1137.
+    dead port 2/2 on $mux $procmux$1134.
+    dead port 1/2 on $mux $procmux$1132.
+    dead port 2/2 on $mux $procmux$1129.
+    dead port 1/2 on $mux $procmux$1123.
+    dead port 2/2 on $mux $procmux$1123.
+    dead port 1/2 on $mux $procmux$1121.
+    dead port 2/2 on $mux $procmux$1121.
+    dead port 1/2 on $mux $procmux$1118.
+    dead port 2/2 on $mux $procmux$1118.
+    dead port 1/2 on $mux $procmux$1115.
+    dead port 2/2 on $mux $procmux$1115.
+    dead port 1/2 on $mux $procmux$1113.
+    dead port 2/2 on $mux $procmux$1113.
+    dead port 1/2 on $mux $procmux$1110.
+    dead port 2/2 on $mux $procmux$1110.
+    dead port 1/2 on $mux $procmux$1108.
+    dead port 2/2 on $mux $procmux$1108.
+    dead port 1/2 on $mux $procmux$1106.
+    dead port 2/2 on $mux $procmux$1106.
+    dead port 1/2 on $mux $procmux$1104.
+    dead port 2/2 on $mux $procmux$1104.
+    dead port 1/2 on $mux $procmux$1102.
+    dead port 2/2 on $mux $procmux$1102.
+    dead port 1/2 on $mux $procmux$1100.
+    dead port 2/2 on $mux $procmux$1100.
+    dead port 1/2 on $mux $procmux$1098.
+    dead port 2/2 on $mux $procmux$1098.
+    dead port 1/2 on $mux $procmux$1096.
+    dead port 2/2 on $mux $procmux$1096.
+    dead port 1/2 on $mux $procmux$1094.
+    dead port 2/2 on $mux $procmux$1094.
+    dead port 1/2 on $mux $procmux$1092.
+    dead port 2/2 on $mux $procmux$1092.
+    dead port 1/2 on $mux $procmux$1090.
+    dead port 2/2 on $mux $procmux$1090.
+    dead port 1/2 on $mux $procmux$1088.
+    dead port 2/2 on $mux $procmux$1088.
+    dead port 1/2 on $mux $procmux$1086.
+    dead port 2/2 on $mux $procmux$1086.
+    dead port 1/2 on $mux $procmux$1084.
+    dead port 2/2 on $mux $procmux$1084.
+    dead port 1/2 on $mux $procmux$1082.
+    dead port 2/2 on $mux $procmux$1082.
+    dead port 2/2 on $mux $procmux$1080.
+    dead port 1/2 on $mux $procmux$1078.
+    dead port 1/2 on $mux $procmux$1075.
+    dead port 2/2 on $mux $procmux$1072.
+    dead port 2/2 on $mux $procmux$1066.
+    dead port 1/2 on $mux $procmux$1064.
+    dead port 1/2 on $mux $procmux$1061.
+    dead port 2/2 on $mux $procmux$1058.
+    dead port 2/2 on $mux $procmux$1052.
+    dead port 1/2 on $mux $procmux$1050.
+    dead port 1/2 on $mux $procmux$1047.
+    dead port 2/2 on $mux $procmux$1044.
+    dead port 2/2 on $mux $procmux$1037.
+    dead port 1/2 on $mux $procmux$1035.
+    dead port 1/2 on $mux $procmux$1032.
+    dead port 2/2 on $mux $procmux$1029.
+    dead port 1/2 on $mux $procmux$1027.
+    dead port 1/2 on $mux $procmux$1022.
+    dead port 2/2 on $mux $procmux$1022.
+    dead port 1/2 on $mux $procmux$1020.
+    dead port 2/2 on $mux $procmux$1020.
+    dead port 1/2 on $mux $procmux$1017.
+    dead port 2/2 on $mux $procmux$1017.
+    dead port 1/2 on $mux $procmux$1014.
+    dead port 2/2 on $mux $procmux$1014.
+    dead port 1/2 on $mux $procmux$1012.
+    dead port 2/2 on $mux $procmux$1012.
+    dead port 1/2 on $mux $procmux$1009.
+    dead port 2/2 on $mux $procmux$1009.
+    dead port 2/2 on $mux $procmux$1007.
+    dead port 1/2 on $mux $procmux$1005.
+    dead port 1/2 on $mux $procmux$1002.
+    dead port 2/2 on $mux $procmux$999.
+    dead port 1/2 on $mux $procmux$997.
+    dead port 2/2 on $mux $procmux$994.
+    dead port 1/2 on $mux $procmux$990.
+    dead port 2/2 on $mux $procmux$990.
+    dead port 1/2 on $mux $procmux$988.
+    dead port 2/2 on $mux $procmux$988.
+    dead port 1/2 on $mux $procmux$985.
+    dead port 2/2 on $mux $procmux$985.
+    dead port 1/2 on $mux $procmux$982.
+    dead port 2/2 on $mux $procmux$982.
+    dead port 1/2 on $mux $procmux$980.
+    dead port 2/2 on $mux $procmux$980.
+    dead port 1/2 on $mux $procmux$977.
+    dead port 2/2 on $mux $procmux$977.
+    dead port 1/2 on $mux $procmux$975.
+    dead port 2/2 on $mux $procmux$975.
+    dead port 2/2 on $mux $procmux$973.
+    dead port 1/2 on $mux $procmux$971.
+    dead port 1/2 on $mux $procmux$968.
+    dead port 2/2 on $mux $procmux$965.
+    dead port 1/2 on $mux $procmux$963.
+    dead port 2/2 on $mux $procmux$960.
+    dead port 2/2 on $mux $procmux$958.
+    dead port 1/2 on $mux $procmux$954.
+    dead port 2/2 on $mux $procmux$954.
+    dead port 1/2 on $mux $procmux$952.
+    dead port 2/2 on $mux $procmux$952.
+    dead port 1/2 on $mux $procmux$949.
+    dead port 2/2 on $mux $procmux$949.
+    dead port 1/2 on $mux $procmux$946.
+    dead port 2/2 on $mux $procmux$946.
+    dead port 1/2 on $mux $procmux$944.
+    dead port 2/2 on $mux $procmux$944.
+    dead port 1/2 on $mux $procmux$941.
+    dead port 2/2 on $mux $procmux$941.
+    dead port 1/2 on $mux $procmux$939.
+    dead port 2/2 on $mux $procmux$939.
+    dead port 1/2 on $mux $procmux$937.
+    dead port 2/2 on $mux $procmux$937.
+    dead port 2/2 on $mux $procmux$935.
+    dead port 1/2 on $mux $procmux$933.
+    dead port 1/2 on $mux $procmux$930.
+    dead port 2/2 on $mux $procmux$927.
+    dead port 1/2 on $mux $procmux$925.
+    dead port 2/2 on $mux $procmux$922.
+    dead port 2/2 on $mux $procmux$920.
+    dead port 2/2 on $mux $procmux$918.
+    dead port 1/2 on $mux $procmux$914.
+    dead port 2/2 on $mux $procmux$914.
+    dead port 1/2 on $mux $procmux$912.
+    dead port 2/2 on $mux $procmux$912.
+    dead port 1/2 on $mux $procmux$909.
+    dead port 2/2 on $mux $procmux$909.
+    dead port 1/2 on $mux $procmux$906.
+    dead port 2/2 on $mux $procmux$906.
+    dead port 1/2 on $mux $procmux$904.
+    dead port 2/2 on $mux $procmux$904.
+    dead port 1/2 on $mux $procmux$901.
+    dead port 2/2 on $mux $procmux$901.
+    dead port 1/2 on $mux $procmux$899.
+    dead port 2/2 on $mux $procmux$899.
+    dead port 1/2 on $mux $procmux$897.
+    dead port 2/2 on $mux $procmux$897.
+    dead port 1/2 on $mux $procmux$895.
+    dead port 2/2 on $mux $procmux$895.
+    dead port 2/2 on $mux $procmux$893.
+    dead port 1/2 on $mux $procmux$891.
+    dead port 1/2 on $mux $procmux$888.
+    dead port 2/2 on $mux $procmux$885.
+    dead port 1/2 on $mux $procmux$883.
+    dead port 2/2 on $mux $procmux$880.
+    dead port 2/2 on $mux $procmux$878.
+    dead port 2/2 on $mux $procmux$876.
+    dead port 2/2 on $mux $procmux$874.
+    dead port 1/2 on $mux $procmux$870.
+    dead port 2/2 on $mux $procmux$870.
+    dead port 1/2 on $mux $procmux$868.
+    dead port 2/2 on $mux $procmux$868.
+    dead port 1/2 on $mux $procmux$865.
+    dead port 2/2 on $mux $procmux$865.
+    dead port 1/2 on $mux $procmux$862.
+    dead port 2/2 on $mux $procmux$862.
+    dead port 1/2 on $mux $procmux$860.
+    dead port 2/2 on $mux $procmux$860.
+    dead port 1/2 on $mux $procmux$857.
+    dead port 2/2 on $mux $procmux$857.
+    dead port 1/2 on $mux $procmux$855.
+    dead port 2/2 on $mux $procmux$855.
+    dead port 1/2 on $mux $procmux$853.
+    dead port 2/2 on $mux $procmux$853.
+    dead port 1/2 on $mux $procmux$851.
+    dead port 2/2 on $mux $procmux$851.
+    dead port 1/2 on $mux $procmux$849.
+    dead port 2/2 on $mux $procmux$849.
+    dead port 2/2 on $mux $procmux$847.
+    dead port 1/2 on $mux $procmux$845.
+    dead port 1/2 on $mux $procmux$842.
+    dead port 2/2 on $mux $procmux$839.
+    dead port 1/2 on $mux $procmux$837.
+    dead port 2/2 on $mux $procmux$834.
+    dead port 2/2 on $mux $procmux$832.
+    dead port 2/2 on $mux $procmux$830.
+    dead port 2/2 on $mux $procmux$828.
+    dead port 2/2 on $mux $procmux$826.
+    dead port 1/2 on $mux $procmux$822.
+    dead port 2/2 on $mux $procmux$822.
+    dead port 1/2 on $mux $procmux$820.
+    dead port 2/2 on $mux $procmux$820.
+    dead port 1/2 on $mux $procmux$817.
+    dead port 2/2 on $mux $procmux$817.
+    dead port 1/2 on $mux $procmux$814.
+    dead port 2/2 on $mux $procmux$814.
+    dead port 1/2 on $mux $procmux$812.
+    dead port 2/2 on $mux $procmux$812.
+    dead port 1/2 on $mux $procmux$809.
+    dead port 2/2 on $mux $procmux$809.
+    dead port 1/2 on $mux $procmux$807.
+    dead port 2/2 on $mux $procmux$807.
+    dead port 1/2 on $mux $procmux$805.
+    dead port 2/2 on $mux $procmux$805.
+    dead port 1/2 on $mux $procmux$803.
+    dead port 2/2 on $mux $procmux$803.
+    dead port 1/2 on $mux $procmux$801.
+    dead port 2/2 on $mux $procmux$801.
+    dead port 1/2 on $mux $procmux$799.
+    dead port 2/2 on $mux $procmux$799.
+    dead port 2/2 on $mux $procmux$797.
+    dead port 1/2 on $mux $procmux$795.
+    dead port 1/2 on $mux $procmux$792.
+    dead port 2/2 on $mux $procmux$789.
+    dead port 1/2 on $mux $procmux$787.
+    dead port 2/2 on $mux $procmux$784.
+    dead port 2/2 on $mux $procmux$782.
+    dead port 2/2 on $mux $procmux$780.
+    dead port 2/2 on $mux $procmux$778.
+    dead port 2/2 on $mux $procmux$776.
+    dead port 2/2 on $mux $procmux$774.
+    dead port 1/2 on $mux $procmux$770.
+    dead port 2/2 on $mux $procmux$770.
+    dead port 1/2 on $mux $procmux$768.
+    dead port 2/2 on $mux $procmux$768.
+    dead port 1/2 on $mux $procmux$765.
+    dead port 2/2 on $mux $procmux$765.
+    dead port 1/2 on $mux $procmux$762.
+    dead port 2/2 on $mux $procmux$762.
+    dead port 1/2 on $mux $procmux$760.
+    dead port 2/2 on $mux $procmux$760.
+    dead port 1/2 on $mux $procmux$757.
+    dead port 2/2 on $mux $procmux$757.
+    dead port 1/2 on $mux $procmux$755.
+    dead port 2/2 on $mux $procmux$755.
+    dead port 1/2 on $mux $procmux$753.
+    dead port 2/2 on $mux $procmux$753.
+    dead port 1/2 on $mux $procmux$751.
+    dead port 2/2 on $mux $procmux$751.
+    dead port 1/2 on $mux $procmux$749.
+    dead port 2/2 on $mux $procmux$749.
+    dead port 1/2 on $mux $procmux$747.
+    dead port 2/2 on $mux $procmux$747.
+    dead port 1/2 on $mux $procmux$745.
+    dead port 2/2 on $mux $procmux$745.
+    dead port 2/2 on $mux $procmux$743.
+    dead port 1/2 on $mux $procmux$741.
+    dead port 1/2 on $mux $procmux$738.
+    dead port 2/2 on $mux $procmux$735.
+    dead port 1/2 on $mux $procmux$733.
+    dead port 2/2 on $mux $procmux$730.
+    dead port 2/2 on $mux $procmux$728.
+    dead port 2/2 on $mux $procmux$726.
+    dead port 2/2 on $mux $procmux$724.
+    dead port 2/2 on $mux $procmux$722.
+    dead port 2/2 on $mux $procmux$720.
+    dead port 2/2 on $mux $procmux$718.
+    dead port 1/2 on $mux $procmux$714.
+    dead port 2/2 on $mux $procmux$714.
+    dead port 1/2 on $mux $procmux$712.
+    dead port 2/2 on $mux $procmux$712.
+    dead port 1/2 on $mux $procmux$709.
+    dead port 2/2 on $mux $procmux$709.
+    dead port 1/2 on $mux $procmux$706.
+    dead port 2/2 on $mux $procmux$706.
+    dead port 1/2 on $mux $procmux$704.
+    dead port 2/2 on $mux $procmux$704.
+    dead port 1/2 on $mux $procmux$701.
+    dead port 2/2 on $mux $procmux$701.
+    dead port 1/2 on $mux $procmux$699.
+    dead port 2/2 on $mux $procmux$699.
+    dead port 1/2 on $mux $procmux$697.
+    dead port 2/2 on $mux $procmux$697.
+    dead port 1/2 on $mux $procmux$695.
+    dead port 2/2 on $mux $procmux$695.
+    dead port 1/2 on $mux $procmux$693.
+    dead port 2/2 on $mux $procmux$693.
+    dead port 1/2 on $mux $procmux$691.
+    dead port 2/2 on $mux $procmux$691.
+    dead port 1/2 on $mux $procmux$689.
+    dead port 2/2 on $mux $procmux$689.
+    dead port 1/2 on $mux $procmux$687.
+    dead port 2/2 on $mux $procmux$687.
+    dead port 1/2 on $mux $procmux$685.
+    dead port 2/2 on $mux $procmux$685.
+    dead port 1/2 on $mux $procmux$683.
+    dead port 2/2 on $mux $procmux$683.
+    dead port 1/2 on $mux $procmux$680.
+    dead port 2/2 on $mux $procmux$680.
+    dead port 1/2 on $mux $procmux$677.
+    dead port 2/2 on $mux $procmux$677.
+    dead port 1/2 on $mux $procmux$675.
+    dead port 2/2 on $mux $procmux$675.
+    dead port 1/2 on $mux $procmux$672.
+    dead port 2/2 on $mux $procmux$672.
+    dead port 1/2 on $mux $procmux$670.
+    dead port 2/2 on $mux $procmux$670.
+    dead port 1/2 on $mux $procmux$668.
+    dead port 2/2 on $mux $procmux$668.
+    dead port 1/2 on $mux $procmux$666.
+    dead port 2/2 on $mux $procmux$666.
+    dead port 1/2 on $mux $procmux$664.
+    dead port 2/2 on $mux $procmux$664.
+    dead port 1/2 on $mux $procmux$662.
+    dead port 2/2 on $mux $procmux$662.
+    dead port 1/2 on $mux $procmux$660.
+    dead port 2/2 on $mux $procmux$660.
+    dead port 1/2 on $mux $procmux$658.
+    dead port 2/2 on $mux $procmux$658.
+    dead port 1/2 on $mux $procmux$656.
+    dead port 2/2 on $mux $procmux$656.
+    dead port 1/2 on $mux $procmux$654.
+    dead port 2/2 on $mux $procmux$654.
+    dead port 1/2 on $mux $procmux$652.
+    dead port 2/2 on $mux $procmux$652.
+    dead port 1/2 on $mux $procmux$649.
+    dead port 2/2 on $mux $procmux$649.
+    dead port 1/2 on $mux $procmux$646.
+    dead port 2/2 on $mux $procmux$646.
+    dead port 1/2 on $mux $procmux$644.
+    dead port 2/2 on $mux $procmux$644.
+    dead port 1/2 on $mux $procmux$641.
+    dead port 2/2 on $mux $procmux$641.
+    dead port 1/2 on $mux $procmux$639.
+    dead port 2/2 on $mux $procmux$639.
+    dead port 1/2 on $mux $procmux$637.
+    dead port 2/2 on $mux $procmux$637.
+    dead port 1/2 on $mux $procmux$635.
+    dead port 2/2 on $mux $procmux$635.
+    dead port 1/2 on $mux $procmux$633.
+    dead port 2/2 on $mux $procmux$633.
+    dead port 1/2 on $mux $procmux$631.
+    dead port 2/2 on $mux $procmux$631.
+    dead port 1/2 on $mux $procmux$629.
+    dead port 2/2 on $mux $procmux$629.
+    dead port 1/2 on $mux $procmux$627.
+    dead port 2/2 on $mux $procmux$627.
+    dead port 1/2 on $mux $procmux$625.
+    dead port 2/2 on $mux $procmux$625.
+    dead port 1/2 on $mux $procmux$623.
+    dead port 2/2 on $mux $procmux$623.
+    dead port 1/2 on $mux $procmux$621.
+    dead port 2/2 on $mux $procmux$621.
+    dead port 1/2 on $mux $procmux$619.
+    dead port 2/2 on $mux $procmux$619.
+    dead port 1/2 on $mux $procmux$616.
+    dead port 2/2 on $mux $procmux$616.
+    dead port 1/2 on $mux $procmux$613.
+    dead port 2/2 on $mux $procmux$613.
+    dead port 1/2 on $mux $procmux$611.
+    dead port 2/2 on $mux $procmux$611.
+    dead port 1/2 on $mux $procmux$608.
+    dead port 2/2 on $mux $procmux$608.
+    dead port 1/2 on $mux $procmux$606.
+    dead port 2/2 on $mux $procmux$606.
+    dead port 1/2 on $mux $procmux$604.
+    dead port 2/2 on $mux $procmux$604.
+    dead port 1/2 on $mux $procmux$602.
+    dead port 2/2 on $mux $procmux$602.
+    dead port 1/2 on $mux $procmux$600.
+    dead port 2/2 on $mux $procmux$600.
+    dead port 1/2 on $mux $procmux$598.
+    dead port 2/2 on $mux $procmux$598.
+    dead port 1/2 on $mux $procmux$596.
+    dead port 2/2 on $mux $procmux$596.
+    dead port 1/2 on $mux $procmux$594.
+    dead port 2/2 on $mux $procmux$594.
+    dead port 1/2 on $mux $procmux$592.
+    dead port 2/2 on $mux $procmux$592.
+    dead port 1/2 on $mux $procmux$590.
+    dead port 2/2 on $mux $procmux$590.
+    dead port 1/2 on $mux $procmux$588.
+    dead port 2/2 on $mux $procmux$588.
+    dead port 1/2 on $mux $procmux$586.
+    dead port 2/2 on $mux $procmux$586.
+    dead port 1/2 on $mux $procmux$583.
+    dead port 2/2 on $mux $procmux$583.
+    dead port 1/2 on $mux $procmux$580.
+    dead port 2/2 on $mux $procmux$580.
+    dead port 1/2 on $mux $procmux$578.
+    dead port 2/2 on $mux $procmux$578.
+    dead port 1/2 on $mux $procmux$575.
+    dead port 2/2 on $mux $procmux$575.
+    dead port 1/2 on $mux $procmux$573.
+    dead port 2/2 on $mux $procmux$573.
+    dead port 1/2 on $mux $procmux$571.
+    dead port 2/2 on $mux $procmux$571.
+    dead port 1/2 on $mux $procmux$569.
+    dead port 2/2 on $mux $procmux$569.
+    dead port 1/2 on $mux $procmux$567.
+    dead port 2/2 on $mux $procmux$567.
+    dead port 1/2 on $mux $procmux$565.
+    dead port 2/2 on $mux $procmux$565.
+    dead port 1/2 on $mux $procmux$563.
+    dead port 2/2 on $mux $procmux$563.
+    dead port 1/2 on $mux $procmux$561.
+    dead port 2/2 on $mux $procmux$561.
+    dead port 1/2 on $mux $procmux$559.
+    dead port 2/2 on $mux $procmux$559.
+    dead port 1/2 on $mux $procmux$557.
+    dead port 2/2 on $mux $procmux$557.
+    dead port 1/2 on $mux $procmux$555.
+    dead port 2/2 on $mux $procmux$555.
+    dead port 1/2 on $mux $procmux$553.
+    dead port 2/2 on $mux $procmux$553.
+    dead port 1/2 on $mux $procmux$551.
+    dead port 2/2 on $mux $procmux$551.
+    dead port 1/2 on $mux $procmux$548.
+    dead port 2/2 on $mux $procmux$548.
+    dead port 1/2 on $mux $procmux$545.
+    dead port 2/2 on $mux $procmux$545.
+    dead port 1/2 on $mux $procmux$543.
+    dead port 2/2 on $mux $procmux$543.
+    dead port 1/2 on $mux $procmux$540.
+    dead port 2/2 on $mux $procmux$540.
+    dead port 1/2 on $mux $procmux$538.
+    dead port 2/2 on $mux $procmux$538.
+    dead port 1/2 on $mux $procmux$536.
+    dead port 2/2 on $mux $procmux$536.
+    dead port 1/2 on $mux $procmux$534.
+    dead port 2/2 on $mux $procmux$534.
+    dead port 1/2 on $mux $procmux$532.
+    dead port 2/2 on $mux $procmux$532.
+    dead port 1/2 on $mux $procmux$530.
+    dead port 2/2 on $mux $procmux$530.
+    dead port 1/2 on $mux $procmux$528.
+    dead port 2/2 on $mux $procmux$528.
+    dead port 1/2 on $mux $procmux$526.
+    dead port 2/2 on $mux $procmux$526.
+    dead port 1/2 on $mux $procmux$524.
+    dead port 2/2 on $mux $procmux$524.
+    dead port 1/2 on $mux $procmux$522.
+    dead port 2/2 on $mux $procmux$522.
+    dead port 1/2 on $mux $procmux$520.
+    dead port 2/2 on $mux $procmux$520.
+    dead port 1/2 on $mux $procmux$518.
+    dead port 2/2 on $mux $procmux$518.
+    dead port 1/2 on $mux $procmux$516.
+    dead port 2/2 on $mux $procmux$516.
+    dead port 1/2 on $mux $procmux$513.
+    dead port 2/2 on $mux $procmux$513.
+    dead port 1/2 on $mux $procmux$510.
+    dead port 2/2 on $mux $procmux$510.
+    dead port 1/2 on $mux $procmux$508.
+    dead port 2/2 on $mux $procmux$508.
+    dead port 1/2 on $mux $procmux$505.
+    dead port 2/2 on $mux $procmux$505.
+    dead port 1/2 on $mux $procmux$503.
+    dead port 2/2 on $mux $procmux$503.
+    dead port 1/2 on $mux $procmux$501.
+    dead port 2/2 on $mux $procmux$501.
+    dead port 1/2 on $mux $procmux$499.
+    dead port 2/2 on $mux $procmux$499.
+    dead port 1/2 on $mux $procmux$497.
+    dead port 2/2 on $mux $procmux$497.
+    dead port 1/2 on $mux $procmux$495.
+    dead port 2/2 on $mux $procmux$495.
+    dead port 1/2 on $mux $procmux$493.
+    dead port 2/2 on $mux $procmux$493.
+    dead port 1/2 on $mux $procmux$491.
+    dead port 2/2 on $mux $procmux$491.
+    dead port 1/2 on $mux $procmux$489.
+    dead port 2/2 on $mux $procmux$489.
+    dead port 1/2 on $mux $procmux$487.
+    dead port 2/2 on $mux $procmux$487.
+    dead port 1/2 on $mux $procmux$485.
+    dead port 2/2 on $mux $procmux$485.
+    dead port 1/2 on $mux $procmux$483.
+    dead port 2/2 on $mux $procmux$483.
+    dead port 1/2 on $mux $procmux$481.
+    dead port 2/2 on $mux $procmux$481.
+    dead port 1/2 on $mux $procmux$479.
+    dead port 2/2 on $mux $procmux$479.
+    dead port 1/2 on $mux $procmux$476.
+    dead port 2/2 on $mux $procmux$476.
+    dead port 1/2 on $mux $procmux$473.
+    dead port 2/2 on $mux $procmux$473.
+    dead port 1/2 on $mux $procmux$471.
+    dead port 2/2 on $mux $procmux$471.
+    dead port 1/2 on $mux $procmux$468.
+    dead port 2/2 on $mux $procmux$468.
+    dead port 1/2 on $mux $procmux$466.
+    dead port 2/2 on $mux $procmux$466.
+    dead port 1/2 on $mux $procmux$464.
+    dead port 2/2 on $mux $procmux$464.
+    dead port 1/2 on $mux $procmux$462.
+    dead port 2/2 on $mux $procmux$462.
+    dead port 1/2 on $mux $procmux$460.
+    dead port 2/2 on $mux $procmux$460.
+    dead port 1/2 on $mux $procmux$458.
+    dead port 2/2 on $mux $procmux$458.
+    dead port 1/2 on $mux $procmux$456.
+    dead port 2/2 on $mux $procmux$456.
+    dead port 1/2 on $mux $procmux$454.
+    dead port 2/2 on $mux $procmux$454.
+    dead port 1/2 on $mux $procmux$452.
+    dead port 2/2 on $mux $procmux$452.
+    dead port 1/2 on $mux $procmux$450.
+    dead port 2/2 on $mux $procmux$450.
+    dead port 1/2 on $mux $procmux$448.
+    dead port 2/2 on $mux $procmux$448.
+    dead port 1/2 on $mux $procmux$446.
+    dead port 2/2 on $mux $procmux$446.
+    dead port 1/2 on $mux $procmux$444.
+    dead port 2/2 on $mux $procmux$444.
+    dead port 1/2 on $mux $procmux$442.
+    dead port 2/2 on $mux $procmux$442.
+    dead port 1/2 on $mux $procmux$439.
+    dead port 2/2 on $mux $procmux$439.
+    dead port 1/2 on $mux $procmux$436.
+    dead port 2/2 on $mux $procmux$436.
+    dead port 1/2 on $mux $procmux$434.
+    dead port 2/2 on $mux $procmux$434.
+    dead port 1/2 on $mux $procmux$431.
+    dead port 2/2 on $mux $procmux$431.
+    dead port 1/2 on $mux $procmux$429.
+    dead port 2/2 on $mux $procmux$429.
+    dead port 1/2 on $mux $procmux$427.
+    dead port 2/2 on $mux $procmux$427.
+    dead port 1/2 on $mux $procmux$425.
+    dead port 2/2 on $mux $procmux$425.
+    dead port 1/2 on $mux $procmux$423.
+    dead port 2/2 on $mux $procmux$423.
+    dead port 1/2 on $mux $procmux$421.
+    dead port 2/2 on $mux $procmux$421.
+    dead port 1/2 on $mux $procmux$419.
+    dead port 2/2 on $mux $procmux$419.
+    dead port 1/2 on $mux $procmux$417.
+    dead port 2/2 on $mux $procmux$417.
+    dead port 1/2 on $mux $procmux$415.
+    dead port 2/2 on $mux $procmux$415.
+    dead port 1/2 on $mux $procmux$413.
+    dead port 2/2 on $mux $procmux$413.
+    dead port 1/2 on $mux $procmux$411.
+    dead port 2/2 on $mux $procmux$411.
+    dead port 1/2 on $mux $procmux$409.
+    dead port 2/2 on $mux $procmux$409.
+    dead port 1/2 on $mux $procmux$407.
+    dead port 2/2 on $mux $procmux$407.
+    dead port 1/2 on $mux $procmux$405.
+    dead port 2/2 on $mux $procmux$405.
+    dead port 1/2 on $mux $procmux$403.
+    dead port 2/2 on $mux $procmux$403.
+    dead port 1/2 on $mux $procmux$400.
+    dead port 2/2 on $mux $procmux$400.
+    dead port 1/2 on $mux $procmux$397.
+    dead port 2/2 on $mux $procmux$397.
+    dead port 1/2 on $mux $procmux$395.
+    dead port 2/2 on $mux $procmux$395.
+    dead port 1/2 on $mux $procmux$392.
+    dead port 2/2 on $mux $procmux$392.
+    dead port 1/2 on $mux $procmux$390.
+    dead port 2/2 on $mux $procmux$390.
+    dead port 1/2 on $mux $procmux$388.
+    dead port 2/2 on $mux $procmux$388.
+    dead port 1/2 on $mux $procmux$386.
+    dead port 2/2 on $mux $procmux$386.
+    dead port 1/2 on $mux $procmux$384.
+    dead port 2/2 on $mux $procmux$384.
+    dead port 1/2 on $mux $procmux$382.
+    dead port 2/2 on $mux $procmux$382.
+    dead port 1/2 on $mux $procmux$380.
+    dead port 2/2 on $mux $procmux$380.
+    dead port 1/2 on $mux $procmux$378.
+    dead port 2/2 on $mux $procmux$378.
+    dead port 1/2 on $mux $procmux$376.
+    dead port 2/2 on $mux $procmux$376.
+    dead port 1/2 on $mux $procmux$374.
+    dead port 2/2 on $mux $procmux$374.
+    dead port 1/2 on $mux $procmux$372.
+    dead port 2/2 on $mux $procmux$372.
+    dead port 1/2 on $mux $procmux$370.
+    dead port 2/2 on $mux $procmux$370.
+    dead port 1/2 on $mux $procmux$368.
+    dead port 2/2 on $mux $procmux$368.
+    dead port 1/2 on $mux $procmux$366.
+    dead port 2/2 on $mux $procmux$366.
+    dead port 1/2 on $mux $procmux$364.
+    dead port 2/2 on $mux $procmux$364.
+    dead port 1/2 on $mux $procmux$361.
+    dead port 2/2 on $mux $procmux$361.
+    dead port 1/2 on $mux $procmux$358.
+    dead port 2/2 on $mux $procmux$358.
+    dead port 1/2 on $mux $procmux$356.
+    dead port 2/2 on $mux $procmux$356.
+    dead port 1/2 on $mux $procmux$353.
+    dead port 2/2 on $mux $procmux$353.
+    dead port 1/2 on $mux $procmux$351.
+    dead port 2/2 on $mux $procmux$351.
+    dead port 1/2 on $mux $procmux$349.
+    dead port 2/2 on $mux $procmux$349.
+    dead port 1/2 on $mux $procmux$347.
+    dead port 2/2 on $mux $procmux$347.
+    dead port 1/2 on $mux $procmux$345.
+    dead port 2/2 on $mux $procmux$345.
+    dead port 1/2 on $mux $procmux$343.
+    dead port 2/2 on $mux $procmux$343.
+    dead port 1/2 on $mux $procmux$341.
+    dead port 2/2 on $mux $procmux$341.
+    dead port 1/2 on $mux $procmux$339.
+    dead port 2/2 on $mux $procmux$339.
+    dead port 1/2 on $mux $procmux$337.
+    dead port 2/2 on $mux $procmux$337.
+    dead port 1/2 on $mux $procmux$335.
+    dead port 2/2 on $mux $procmux$335.
+    dead port 1/2 on $mux $procmux$333.
+    dead port 2/2 on $mux $procmux$333.
+    dead port 1/2 on $mux $procmux$331.
+    dead port 2/2 on $mux $procmux$331.
+    dead port 1/2 on $mux $procmux$329.
+    dead port 2/2 on $mux $procmux$329.
+    dead port 1/2 on $mux $procmux$327.
+    dead port 2/2 on $mux $procmux$327.
+    dead port 1/2 on $mux $procmux$325.
+    dead port 2/2 on $mux $procmux$325.
+    dead port 1/2 on $mux $procmux$323.
+    dead port 2/2 on $mux $procmux$323.
+    dead port 1/2 on $mux $procmux$320.
+    dead port 2/2 on $mux $procmux$320.
+    dead port 1/2 on $mux $procmux$317.
+    dead port 2/2 on $mux $procmux$317.
+    dead port 1/2 on $mux $procmux$315.
+    dead port 2/2 on $mux $procmux$315.
+    dead port 1/2 on $mux $procmux$312.
+    dead port 2/2 on $mux $procmux$312.
+    dead port 1/2 on $mux $procmux$310.
+    dead port 2/2 on $mux $procmux$310.
+    dead port 1/2 on $mux $procmux$308.
+    dead port 2/2 on $mux $procmux$308.
+    dead port 1/2 on $mux $procmux$306.
+    dead port 2/2 on $mux $procmux$306.
+    dead port 1/2 on $mux $procmux$304.
+    dead port 2/2 on $mux $procmux$304.
+    dead port 1/2 on $mux $procmux$302.
+    dead port 2/2 on $mux $procmux$302.
+    dead port 1/2 on $mux $procmux$300.
+    dead port 2/2 on $mux $procmux$300.
+    dead port 1/2 on $mux $procmux$298.
+    dead port 2/2 on $mux $procmux$298.
+    dead port 1/2 on $mux $procmux$296.
+    dead port 2/2 on $mux $procmux$296.
+    dead port 1/2 on $mux $procmux$294.
+    dead port 2/2 on $mux $procmux$294.
+    dead port 1/2 on $mux $procmux$292.
+    dead port 2/2 on $mux $procmux$292.
+    dead port 1/2 on $mux $procmux$290.
+    dead port 2/2 on $mux $procmux$290.
+    dead port 1/2 on $mux $procmux$288.
+    dead port 2/2 on $mux $procmux$288.
+    dead port 1/2 on $mux $procmux$286.
+    dead port 2/2 on $mux $procmux$286.
+    dead port 1/2 on $mux $procmux$284.
+    dead port 2/2 on $mux $procmux$284.
+    dead port 1/2 on $mux $procmux$282.
+    dead port 2/2 on $mux $procmux$282.
+    dead port 1/2 on $mux $procmux$279.
+    dead port 2/2 on $mux $procmux$279.
+    dead port 1/2 on $mux $procmux$276.
+    dead port 2/2 on $mux $procmux$276.
+    dead port 1/2 on $mux $procmux$274.
+    dead port 2/2 on $mux $procmux$274.
+    dead port 1/2 on $mux $procmux$271.
+    dead port 2/2 on $mux $procmux$271.
+    dead port 1/2 on $mux $procmux$269.
+    dead port 2/2 on $mux $procmux$269.
+    dead port 1/2 on $mux $procmux$267.
+    dead port 2/2 on $mux $procmux$267.
+    dead port 1/2 on $mux $procmux$265.
+    dead port 2/2 on $mux $procmux$265.
+    dead port 1/2 on $mux $procmux$263.
+    dead port 2/2 on $mux $procmux$263.
+    dead port 1/2 on $mux $procmux$261.
+    dead port 2/2 on $mux $procmux$261.
+    dead port 1/2 on $mux $procmux$259.
+    dead port 2/2 on $mux $procmux$259.
+    dead port 1/2 on $mux $procmux$257.
+    dead port 2/2 on $mux $procmux$257.
+    dead port 1/2 on $mux $procmux$255.
+    dead port 2/2 on $mux $procmux$255.
+    dead port 1/2 on $mux $procmux$253.
+    dead port 2/2 on $mux $procmux$253.
+    dead port 1/2 on $mux $procmux$251.
+    dead port 2/2 on $mux $procmux$251.
+    dead port 1/2 on $mux $procmux$249.
+    dead port 2/2 on $mux $procmux$249.
+    dead port 1/2 on $mux $procmux$247.
+    dead port 2/2 on $mux $procmux$247.
+    dead port 1/2 on $mux $procmux$245.
+    dead port 2/2 on $mux $procmux$245.
+    dead port 1/2 on $mux $procmux$243.
+    dead port 2/2 on $mux $procmux$243.
+    dead port 2/2 on $mux $procmux$241.
+    dead port 1/2 on $mux $procmux$239.
+    dead port 1/2 on $mux $procmux$236.
+    dead port 2/2 on $mux $procmux$233.
+    dead port 2/2 on $mux $procmux$226.
+    dead port 1/2 on $mux $procmux$224.
+    dead port 1/2 on $mux $procmux$221.
+    dead port 2/2 on $mux $procmux$218.
+    dead port 2/2 on $mux $procmux$212.
+    dead port 1/2 on $mux $procmux$210.
+    dead port 1/2 on $mux $procmux$207.
+    dead port 2/2 on $mux $procmux$204.
+    dead port 2/2 on $mux $procmux$199.
+    dead port 1/2 on $mux $procmux$197.
+    dead port 1/2 on $mux $procmux$194.
+    dead port 2/2 on $mux $procmux$191.
+    dead port 2/2 on $mux $procmux$186.
+    dead port 1/2 on $mux $procmux$184.
+    dead port 1/2 on $mux $procmux$181.
+    dead port 2/2 on $mux $procmux$178.
+    dead port 2/2 on $mux $procmux$173.
+    dead port 1/2 on $mux $procmux$171.
+    dead port 1/2 on $mux $procmux$168.
+    dead port 2/2 on $mux $procmux$165.
+    dead port 2/2 on $mux $procmux$160.
+    dead port 1/2 on $mux $procmux$158.
+    dead port 1/2 on $mux $procmux$155.
+    dead port 2/2 on $mux $procmux$152.
+    dead port 2/2 on $mux $procmux$147.
+    dead port 1/2 on $mux $procmux$145.
+    dead port 1/2 on $mux $procmux$142.
+    dead port 2/2 on $mux $procmux$139.
+    dead port 2/2 on $mux $procmux$134.
+    dead port 1/2 on $mux $procmux$132.
+    dead port 1/2 on $mux $procmux$129.
+    dead port 2/2 on $mux $procmux$126.
+    dead port 2/2 on $mux $procmux$121.
+    dead port 1/2 on $mux $procmux$119.
+    dead port 1/2 on $mux $procmux$112.
+    dead port 2/2 on $mux $procmux$112.
+    dead port 1/2 on $mux $procmux$109.
+    dead port 2/2 on $mux $procmux$109.
+    dead port 1/2 on $mux $procmux$106.
+    dead port 2/2 on $mux $procmux$106.
+    dead port 1/2 on $mux $procmux$103.
+    dead port 2/2 on $mux $procmux$103.
+    dead port 1/2 on $mux $procmux$100.
+    dead port 2/2 on $mux $procmux$100.
+    dead port 1/2 on $mux $procmux$97.
+    dead port 2/2 on $mux $procmux$97.
+    dead port 1/2 on $mux $procmux$94.
+    dead port 2/2 on $mux $procmux$94.
+    dead port 1/2 on $mux $procmux$91.
+    dead port 2/2 on $mux $procmux$91.
+    dead port 2/2 on $mux $procmux$24.
+    dead port 2/2 on $mux $procmux$19.
+    dead port 2/2 on $mux $procmux$14.
+    dead port 2/2 on $mux $procmux$9.
+    dead port 2/2 on $mux $procmux$4.
+    dead port 2/2 on $mux $procmux$2228.
+    dead port 2/2 on $mux $procmux$2221.
+    dead port 2/2 on $mux $procmux$2215.
+    dead port 2/2 on $mux $procmux$2209.
+    dead port 2/2 on $mux $procmux$2203.
+Removed 990 multiplexer ports.
+<suppressed ~1150 debug messages>
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+    Consolidated identical input bits for $mux cell $335:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$335y
+      New ports: A=1'0, B=1'1, Y=$335y [0]
+      New connections: $335y [127:1] = { $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] $335y [0] }
+    Consolidated identical input bits for $mux cell $332:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$332y
+      New ports: A=1'0, B=1'1, Y=$332y [0]
+      New connections: $332y [127:1] = { $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] $332y [0] }
+    Consolidated identical input bits for $mux cell $329:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$329y
+      New ports: A=1'0, B=1'1, Y=$329y [0]
+      New connections: $329y [127:1] = { $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] $329y [0] }
+    Consolidated identical input bits for $mux cell $326:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$326y
+      New ports: A=1'0, B=1'1, Y=$326y [0]
+      New connections: $326y [127:1] = { $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] $326y [0] }
+    Consolidated identical input bits for $mux cell $323:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$323y
+      New ports: A=1'0, B=1'1, Y=$323y [0]
+      New connections: $323y [127:1] = { $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] $323y [0] }
+    Consolidated identical input bits for $mux cell $320:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$320y
+      New ports: A=1'0, B=1'1, Y=$320y [0]
+      New connections: $320y [127:1] = { $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] $320y [0] }
+    Consolidated identical input bits for $mux cell $317:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$317y
+      New ports: A=1'0, B=1'1, Y=$317y [0]
+      New connections: $317y [127:1] = { $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] $317y [0] }
+    Consolidated identical input bits for $mux cell $314:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$314y
+      New ports: A=1'0, B=1'1, Y=$314y [0]
+      New connections: $314y [127:1] = { $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] $314y [0] }
+    Consolidated identical input bits for $mux cell $311:
+      Old ports: A=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$311y
+      New ports: A=1'1, B=1'0, Y=$311y [0]
+      New connections: $311y [127:1] = { $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] $311y [0] }
+    Consolidated identical input bits for $mux cell $308:
+      Old ports: A=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$308y
+      New ports: A=1'1, B=1'0, Y=$308y [0]
+      New connections: $308y [127:1] = { $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] $308y [0] }
+    Consolidated identical input bits for $mux cell $305:
+      Old ports: A=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$305y
+      New ports: A=1'1, B=1'0, Y=$305y [0]
+      New connections: $305y [127:1] = { $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] $305y [0] }
+    Consolidated identical input bits for $mux cell $302:
+      Old ports: A=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$302y
+      New ports: A=1'1, B=1'0, Y=$302y [0]
+      New connections: $302y [127:1] = { $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] $302y [0] }
+    Consolidated identical input bits for $mux cell $299:
+      Old ports: A=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$299y
+      New ports: A=1'1, B=1'0, Y=$299y [0]
+      New connections: $299y [127:1] = { $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] $299y [0] }
+    Consolidated identical input bits for $mux cell $296:
+      Old ports: A=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$296y
+      New ports: A=1'1, B=1'0, Y=$296y [0]
+      New connections: $296y [127:1] = { $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] $296y [0] }
+    Consolidated identical input bits for $mux cell $293:
+      Old ports: A=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$293y
+      New ports: A=1'1, B=1'0, Y=$293y [0]
+      New connections: $293y [127:1] = { $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] $293y [0] }
+    Consolidated identical input bits for $mux cell $290:
+      Old ports: A=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$290y
+      New ports: A=1'1, B=1'0, Y=$290y [0]
+      New connections: $290y [127:1] = { $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] $290y [0] }
+  Optimizing cells in module \flit_packer.
+Performed a total of 17 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 320 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 304 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 296 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 289 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 84 unused cells and 1983 unused wires.
+<suppressed ~125 debug messages>
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+
+3.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$2171.
+    dead port 1/2 on $mux $procmux$1511.
+    dead port 2/2 on $mux $procmux$1226.
+    dead port 2/2 on $mux $procmux$2231.
+Removed 4 multiplexer ports.
+<suppressed ~197 debug messages>
+
+3.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+3.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 195 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+3.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$flit_valid ($dff) from module flit_packer (D = $flit_valid$337, Q = \flit_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2296 ($sdff) from module flit_packer (D = \next_flit_valid, Q = \flit_valid).
+Adding SRST signal on $driver$flit_out ($dff) from module flit_packer (D = $flit_out$338, Q = \flit_out, rval = 528'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2298 ($sdff) from module flit_packer (D = { 16'0000000000000000 \next_flit [511:0] }, Q = \flit_out).
+Adding SRST signal on $driver$flit_is_control ($dff) from module flit_packer (D = $flit_is_control$339, Q = \flit_is_control, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2300 ($sdff) from module flit_packer (D = \next_flit_is_control, Q = \flit_is_control).
+Adding SRST signal on $driver$flit_is_alldata ($dff) from module flit_packer (D = $flit_is_alldata$340, Q = \flit_is_alldata, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2302 ($sdff) from module flit_packer (D = \next_flit_is_alldata, Q = \flit_is_alldata).
+Adding SRST signal on $driver$rem ($dff) from module flit_packer (D = $procmux$1_Y, Q = \rem, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$2304 ($sdff) from module flit_packer (D = $next_rem$247, Q = \rem).
+Adding SRST signal on $driver$lat ($dff) from module flit_packer (D = \next_lat, Q = \lat, rval = 1'0).
+Setting constant 0-bit at position 512 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 513 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 514 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 515 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 516 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 517 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 518 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 519 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 520 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 521 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 522 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 523 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 524 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 525 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 526 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 527 on $auto$ff.cc:337:slice$2299 ($sdffe) from module flit_packer.
+
+3.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 12 unused cells and 16 unused wires.
+<suppressed ~14 debug messages>
+
+3.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+<suppressed ~1 debug messages>
+
+3.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~176 debug messages>
+
+3.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+3.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 186 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+3.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+3.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+Couldn't topologically sort cells, optimizing module flit_packer may take a longer time.
+
+3.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module flit_packer...
+Warning: found logic loop in module flit_packer:
+    cell $procmux$1182 ($mux) source: input.sv:333.35-333.52|input.sv:333.13-342.16
+      A[0] --> Y[0]
+    cell $procmux$1199 ($mux) source: input.sv:328.28-331.12|input.sv:328.9-348.12
+      A[0] --> Y[0]
+    cell $procmux$1201 ($mux) source: input.sv:327.31-399.10|input.sv:327.16-402.10
+      B[0] --> Y[0]
+    cell $procmux$1204 ($mux) source: input.sv:321.31-327.10|input.sv:321.16-402.10
+      A[0] --> Y[0]
+    cell $procmux$1207 ($mux) source: input.sv:294.9-320.12|input.sv:293.7-402.10
+      A[0] --> Y[0]
+    cell $procmux$1209 ($mux) source: input.sv:293.7-402.10|input.sv:292.5-405.8
+      B[0] --> Y[0]
+ERROR: Found 1 problems in 'check -assert'.
+Found and reported 1 problems.

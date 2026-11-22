@@ -1,0 +1,6 @@
+flit_packer: PASSES all enabled gates. Frozen; do not return or modify it.
+credit_tracker: NOT ACCEPTED. The following checks did not pass:
+  assertions D0: FAIL
+FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:34: A_CREDIT_PENDING expected=192,192 observed=191,191
+  assertions D1: FAIL
+FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:34: A_CREDIT_PENDING expected=192,192 observed=191,191

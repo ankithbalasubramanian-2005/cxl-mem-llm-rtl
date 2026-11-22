@@ -1,0 +1,41 @@
+[
+  {
+    "iteration": 0,
+    "stage": "interface",
+    "model": "fake",
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "llm_seconds": 0.0,
+    "feedback_chars": 86,
+    "rtl_dir": "llm_rtl/dryrun/iter0",
+    "feedback": "flit_packer: missing port 'crd_taken'\nflit_packer: extra port 'crd_takn' (not allowed)",
+    "thought_tokens": null,
+    "finish_reason": null
+  },
+  {
+    "iteration": 1,
+    "stage": "judge:mismatch",
+    "model": "fake",
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "llm_seconds": 0.0,
+    "feedback_chars": 1156,
+    "rtl_dir": "llm_rtl/dryrun/iter1",
+    "feedback": "Failing test groups:\nFAIL  packer   DIRECTION=0  seed=1234  tests=21  failed=['test_a2_m2s_rwd_opcodes', 'test_a3_req_vs_rwd_addr_bit5', 'test_a6_back_to_back', 'test_a7_backpressure', 'test_a9_header_fields_and_credits', 'test_e1_packer_random']\n\nFirst mismatch (the testbench stops comparing at the first difference):\n[flit_packer[D0]] FIRST MISMATCH at cycle 4 (DIRECTION=0)\n  output flit_out: expected 0x33330000000000000000000000000000222200000000000000000000000000001111000004048d159e26bbeef30300000090  got 0x33330000000000000000000000000000222200000000000000000000000000001111000004091a2b3c4d6beef30300000090\n  flit_out field differences (decoded with the EXPECTED flit type):\n  rwd.Address_51_6       expected 312749974123  got 625499948246\n  inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1\n  recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x1, addr=0x123456789ac0, tag=0xbeef, poison=1), 4))",
+    "thought_tokens": null,
+    "finish_reason": null
+  },
+  {
+    "iteration": 2,
+    "stage": "pass",
+    "model": "fake",
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "llm_seconds": 0.0,
+    "feedback_chars": 0,
+    "rtl_dir": "llm_rtl/dryrun/iter2",
+    "feedback": "",
+    "thought_tokens": null,
+    "finish_reason": null
+  }
+]

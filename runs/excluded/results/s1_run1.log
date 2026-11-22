@@ -1,0 +1,5 @@
+nohup: ignoring input
+[s1_run1] iter 0: judge:mismatch  (feedback 2631 chars)
+[s1_run1] iter 1: judge:mismatch  (feedback 2631 chars)
+[s1_run1] iter 2: judge:mismatch  (feedback 2631 chars)
+[s1_run1] RESULT: stuck after 3 iteration(s)

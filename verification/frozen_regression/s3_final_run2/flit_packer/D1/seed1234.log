@@ -1,0 +1,51 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/workspace/work/tools-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /workspace/work/tools-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1234
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /workspace/work/tools-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a1_m2s_req_opcodes (1/21)
+    25.00ns INFO     cocotb.flit_packer                 A1 is M2S-only: skipped for DIRECTION=1
+    25.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a1_m2s_req_opcodes passed
+    25.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a2_m2s_rwd_opcodes (2/21)
+    50.00ns INFO     cocotb.flit_packer                 A2 is M2S-only: skipped for DIRECTION=1
+    50.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a2_m2s_rwd_opcodes passed
+    50.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a3_req_vs_rwd_addr_bit5 (3/21)
+    75.00ns INFO     cocotb.flit_packer                 A3 is M2S-only: skipped for DIRECTION=1
+    75.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a3_req_vs_rwd_addr_bit5 passed
+    75.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a4_s2m_ndr_drs (4/21)
+   120.00ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0xc0de31000000000000016d60  got 0x16d60
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            ndr.Valid              expected 1  got 0
+                                                            ndr.MetaField          expected 3  got 0
+                                                            ndr.Tag                expected 49374  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0xffff, tag=0xc0de, poison=0), 0))
+   120.00ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_a4_s2m_ndr_drs failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 157, in test_a4_s2m_ndr_drs
+                                                            await env.send([fm.Msg(kind=0, opcode=fm.OP_CMP, tag=0xC0DE, addr=0xFFFF)])
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0xc0de31000000000000016d60  got 0x16d60
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            ndr.Valid              expected 1  got 0
+                                                            ndr.MetaField          expected 3  got 0
+                                                            ndr.Tag                expected 49374  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0xffff, tag=0xc0de, poison=0), 0))
+   120.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a5_worked_example_memrd (5/21)
+                                                            Design spec v2 §6, reproduced field by field.

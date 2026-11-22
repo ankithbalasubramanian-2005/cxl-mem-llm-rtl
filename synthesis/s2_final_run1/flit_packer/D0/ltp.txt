@@ -1,0 +1,20 @@
+11. Executing LTP pass (find longest path).
+
+Longest topological path in flit_packer (length=15):
+    0: \rem [0]
+    1: $auto$alumacc.cc:578:replace_alu$1884.Y [0] (via $abc$10954$blif$10954$2)
+    2: $auto$alumacc.cc:578:replace_alu$1970.P [0] (via $abc$10953$blif$10953$17)
+    3: $abc$10956$new_n2065 (via $abc$10956$blif$10956$28)
+    4: $abc$10956$new_n2066 (via $abc$10956$blif$10956$29)
+    5: $abc$10956$new_n2068 (via $abc$10956$blif$10956$31)
+    6: $abc$10956$new_n2070 (via $abc$10956$blif$10956$33)
+    7: $abc$10956$new_n2088 (via $abc$10956$blif$10956$51)
+    8: $abc$10956$new_n2091 (via $abc$10956$blif$10956$54)
+    9: $abc$10956$new_n2093 (via $abc$10956$blif$10956$56)
+   10: $abc$10956$new_n2094 (via $abc$10956$blif$10956$57)
+   11: $abc$10956$new_n2095 (via $abc$10956$blif$10956$58)
+   12: $abc$10956$new_n2096 (via $abc$10956$blif$10956$59)
+   13: $abc$10956$new_n2097 (via $abc$10956$blif$10956$60)
+   14: $abc$10956$new_n2098 (via $abc$10956$blif$10956$61)
+   15: \next_flit [511] (via $abc$10956$blif$10956$62)
+   ff: \flit_out [511] (via $auto$ff.cc:337:slice$10471)

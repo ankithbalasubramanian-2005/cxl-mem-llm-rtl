@@ -1,0 +1,2 @@
+FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:37: A_DATA_ENCODING
+       Time: 2436000  Scope: credit_assert_tb.monitor.check_outputs

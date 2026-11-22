@@ -1,0 +1,19 @@
+{
+  "seeds": [
+    1234,
+    1235,
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243
+  ],
+  "base_seed_all_nine": 1234,
+  "timeout_per_configuration_seconds": 180,
+  "driver": "new cocotb_tools.runner driver; original scripts/run_tests.py absent",
+  "judge_sources": "uploaded tb/*.py unchanged",
+  "cocotb_version": "2.1.0"
+}

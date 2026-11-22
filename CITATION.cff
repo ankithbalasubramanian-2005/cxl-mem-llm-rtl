@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this project artifact and identify the release commit used."
+title: "LLM-Assisted Design and Verification of a CXL.mem Link-Layer Subsystem"
+type: software
+authors:
+  - family-names: Ankith
+  - name: "Jaigan S"
+  - name: "Uday Balaji"
+date-released: 2026-11-22
+license:
+  - MIT
+  - CC-BY-4.0

@@ -1,0 +1,41 @@
+{
+  "overall": "PASS",
+  "checks": {
+    "baseline_copies_match_uploaded_original_bytes": true,
+    "interface_check_pass": true,
+    "40_frozen_groups_620_executions_pass": true,
+    "matching_ten_seeds_each_block_and_direction": true,
+    "four_assertion_groups_pass": true,
+    "both_credit_corner_cases_pass": true,
+    "four_synthesis_configurations_pass": true,
+    "synthesis_metrics_match_raw_stats_and_source_hashes": true,
+    "same_tool_build_as_original_comparison": true,
+    "same_flow_limits_and_unroll_setting": true,
+    "comparison_ratios_and_depth_changes_correct": true,
+    "original_selected_RTL_and_judge_sources_unchanged": true,
+    "integrated_v3_includes_baseline_and_14_figures": true
+  },
+  "summary": {
+    "frozen_test_executions": 620,
+    "synthesis_configs_pass": 4,
+    "baseline_packer_cells_D0_D1": [
+      9717,
+      8877
+    ],
+    "baseline_tracker_cells_D0_D1": [
+      539,
+      539
+    ],
+    "baseline_packer_depth_D0_D1": [
+      14,
+      11
+    ],
+    "baseline_tracker_depth_D0_D1": [
+      36,
+      36
+    ],
+    "original_generation_sample_size": 9,
+    "user_baseline_authorship": "user-provided reference; no independent authorship assertion",
+    "pdf_pages": 33
+  }
+}

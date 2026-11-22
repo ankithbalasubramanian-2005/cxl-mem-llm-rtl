@@ -1,0 +1,24 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `synth.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    flit_packer
+
+input.sv:175: Warning: initializing a static variable in a procedural context requires an explicit 'static' keyword [-Wexplicit-static]
+input.sv:175: ERROR: internal error: evaluation does not resolve to a constant in design initialization
+          logic [2:0] rollover_slot0_sel = is_m2s ? SEL_H5 : SEL_H3;
+                      ^~~~~~~~~~~~~~~~~~
+ERROR: Design elaboration failed; see full log for details
+          logic [2:0] rollover_slot0_sel = is_m2s ? SEL_H5 : SEL_H3;
+                      ^
+
+Build failed: 1 error, 1 warning
+<suppressed ~62 debug messages>

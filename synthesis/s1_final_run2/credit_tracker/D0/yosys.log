@@ -1,0 +1,1365 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `synth.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    credit_tracker
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\credit_tracker.$63'.
+Found and cleaned up 1 empty switch in `\credit_tracker.$27'.
+Cleaned up 2 empty switches.
+<suppressed ~33 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 19 switch rules as full_case in process $63 in module credit_tracker.
+Marked 31 switch rules as full_case in process $27 in module credit_tracker.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 24 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 4 switches.
+<suppressed ~48 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\credit_tracker.$63'.
+     1/28: $dec_credit.v$135
+     2/28: $dec_credit.v$136
+     3/28: $dec_credit.v$132
+     4/28: $dec_credit.v$133
+     5/28: $$48.$5.dec_rsp$154
+     6/28: $$48.$5.dec_data$153
+     7/28: $$48.next_pend1$152
+     8/28: $$48.next_pend0$151
+     9/28: $dec_credit.v$81
+    10/28: $dec_credit.v$82
+    11/28: $dec_credit.v$78
+    12/28: $dec_credit.v$79
+    13/28: $$48.add1$84
+    14/28: $$48.add0$83
+    15/28: $$48.$5.dec_rsp$174
+    16/28: $$48.$5.dec_data$173
+    17/28: $$48.next_pend1$172
+    18/28: $$48.next_pend0$171
+    19/28: $$48.add1$170
+    20/28: $$48.add0$169
+    21/28: $166
+    22/28: $163
+    23/28: $124
+    24/28: $103
+    25/28: $74
+    26/28: $71
+    27/28: $68
+    28/28: $65
+Creating decoders for process `\credit_tracker.$27'.
+     1/16: $encode_credit_value.e$61
+     2/16: $take_largest.largest$54
+     3/16: $take_largest.largest$55
+     4/16: $take_largest.largest$56
+     5/16: $take_largest.largest$57
+     6/16: $take_largest.largest$58
+     7/16: $take_largest.largest$59
+     8/16: $take_largest.largest$60
+     9/16: $encode_credit_value.e$44
+    10/16: $take_largest.largest$37
+    11/16: $take_largest.largest$38
+    12/16: $take_largest.largest$39
+    13/16: $take_largest.largest$40
+    14/16: $take_largest.largest$41
+    15/16: $take_largest.largest$42
+    16/16: $take_largest.largest$43
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 21 empty switches in `\credit_tracker.$63'.
+Removing empty process `credit_tracker.$63'.
+Found and cleaned up 31 empty switches in `\credit_tracker.$27'.
+Removing empty process `credit_tracker.$27'.
+Cleaned up 52 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+<suppressed ~62 debug messages>
+
+2. Executing PROC pass (convert processes to netlists).
+
+2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 243 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 220 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 216 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 214 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 212 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 210 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+<suppressed ~99 debug messages>
+Removed a total of 33 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$274.
+    dead port 1/2 on $mux $procmux$267.
+    dead port 1/2 on $mux $procmux$264.
+    dead port 1/2 on $mux $procmux$257.
+    dead port 1/2 on $mux $procmux$254.
+    dead port 1/2 on $mux $procmux$251.
+    dead port 1/2 on $mux $procmux$244.
+    dead port 1/2 on $mux $procmux$241.
+    dead port 1/2 on $mux $procmux$238.
+    dead port 1/2 on $mux $procmux$235.
+    dead port 1/2 on $mux $procmux$228.
+    dead port 1/2 on $mux $procmux$225.
+    dead port 1/2 on $mux $procmux$222.
+    dead port 1/2 on $mux $procmux$219.
+    dead port 1/2 on $mux $procmux$216.
+    dead port 1/2 on $mux $procmux$209.
+    dead port 1/2 on $mux $procmux$206.
+    dead port 1/2 on $mux $procmux$203.
+    dead port 1/2 on $mux $procmux$200.
+    dead port 1/2 on $mux $procmux$197.
+    dead port 1/2 on $mux $procmux$194.
+    dead port 1/2 on $mux $procmux$179.
+    dead port 2/2 on $mux $procmux$179.
+    dead port 1/2 on $mux $procmux$176.
+    dead port 2/2 on $mux $procmux$176.
+    dead port 1/2 on $mux $procmux$173.
+    dead port 2/2 on $mux $procmux$173.
+    dead port 1/2 on $mux $procmux$170.
+    dead port 2/2 on $mux $procmux$170.
+    dead port 1/2 on $mux $procmux$167.
+    dead port 2/2 on $mux $procmux$167.
+    dead port 1/2 on $mux $procmux$163.
+    dead port 2/2 on $mux $procmux$163.
+    dead port 1/2 on $mux $procmux$159.
+    dead port 2/2 on $mux $procmux$159.
+    dead port 1/2 on $mux $procmux$155.
+    dead port 2/2 on $mux $procmux$155.
+    dead port 2/2 on $mux $procmux$115.
+    dead port 2/2 on $mux $procmux$112.
+    dead port 2/2 on $mux $procmux$106.
+    dead port 2/2 on $mux $procmux$103.
+    dead port 2/2 on $mux $procmux$101.
+    dead port 2/2 on $mux $procmux$97.
+    dead port 2/2 on $mux $procmux$94.
+    dead port 2/2 on $mux $procmux$88.
+    dead port 2/2 on $mux $procmux$85.
+    dead port 2/2 on $mux $procmux$83.
+    dead port 2/2 on $mux $procmux$65.
+    dead port 2/2 on $mux $procmux$58.
+    dead port 2/2 on $mux $procmux$42.
+    dead port 2/2 on $mux $procmux$39.
+    dead port 2/2 on $mux $procmux$37.
+    dead port 2/2 on $mux $procmux$24.
+    dead port 2/2 on $mux $procmux$21.
+    dead port 2/2 on $mux $procmux$19.
+    dead port 1/2 on $mux $procmux$373.
+    dead port 1/2 on $mux $procmux$366.
+    dead port 1/2 on $mux $procmux$363.
+    dead port 1/2 on $mux $procmux$356.
+    dead port 1/2 on $mux $procmux$353.
+    dead port 1/2 on $mux $procmux$302.
+    dead port 1/2 on $mux $procmux$350.
+    dead port 1/2 on $mux $procmux$343.
+    dead port 1/2 on $mux $procmux$299.
+    dead port 1/2 on $mux $procmux$340.
+    dead port 1/2 on $mux $procmux$337.
+    dead port 1/2 on $mux $procmux$334.
+    dead port 1/2 on $mux $procmux$327.
+    dead port 1/2 on $mux $procmux$324.
+    dead port 1/2 on $mux $procmux$321.
+    dead port 1/2 on $mux $procmux$318.
+    dead port 1/2 on $mux $procmux$296.
+    dead port 1/2 on $mux $procmux$315.
+    dead port 1/2 on $mux $procmux$293.
+    dead port 1/2 on $mux $procmux$308.
+    dead port 1/2 on $mux $procmux$305.
+Removed 76 multiplexer ports.
+<suppressed ~142 debug messages>
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+    Consolidated identical input bits for $mux cell $167:
+      Old ports: A=8'00000000, B=8'11111111, Y=$167y
+      New ports: A=1'0, B=1'1, Y=$167y [0]
+      New connections: $167y [7:1] = { $167y [0] $167y [0] $167y [0] $167y [0] $167y [0] $167y [0] $167y [0] }
+    Consolidated identical input bits for $mux cell $164:
+      Old ports: A=8'00000000, B=8'11111111, Y=$164y
+      New ports: A=1'0, B=1'1, Y=$164y [0]
+      New connections: $164y [7:1] = { $164y [0] $164y [0] $164y [0] $164y [0] $164y [0] $164y [0] $164y [0] }
+    Consolidated identical input bits for $mux cell $125:
+      Old ports: A=7'0000000, B=7'1111111, Y=$125y
+      New ports: A=1'0, B=1'1, Y=$125y [0]
+      New connections: $125y [6:1] = { $125y [0] $125y [0] $125y [0] $125y [0] $125y [0] $125y [0] }
+    Consolidated identical input bits for $mux cell $104:
+      Old ports: A=7'0000000, B=7'1111111, Y=$104y
+      New ports: A=1'0, B=1'1, Y=$104y [0]
+      New connections: $104y [6:1] = { $104y [0] $104y [0] $104y [0] $104y [0] $104y [0] $104y [0] }
+    Consolidated identical input bits for $mux cell $75:
+      Old ports: A=8'11111111, B=8'00000000, Y=$75y
+      New ports: A=1'1, B=1'0, Y=$75y [0]
+      New connections: $75y [7:1] = { $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] }
+    Consolidated identical input bits for $mux cell $72:
+      Old ports: A=8'11111111, B=8'00000000, Y=$72y
+      New ports: A=1'1, B=1'0, Y=$72y [0]
+      New connections: $72y [7:1] = { $72y [0] $72y [0] $72y [0] $72y [0] $72y [0] $72y [0] $72y [0] }
+    Consolidated identical input bits for $mux cell $69:
+      Old ports: A=7'1111111, B=7'0000000, Y=$69y
+      New ports: A=1'1, B=1'0, Y=$69y [0]
+      New connections: $69y [6:1] = { $69y [0] $69y [0] $69y [0] $69y [0] $69y [0] $69y [0] }
+    Consolidated identical input bits for $mux cell $66:
+      Old ports: A=7'1111111, B=7'0000000, Y=$66y
+      New ports: A=1'1, B=1'0, Y=$66y [0]
+      New connections: $66y [6:1] = { $66y [0] $66y [0] $66y [0] $66y [0] $66y [0] $66y [0] }
+  Optimizing cells in module \credit_tracker.
+Performed a total of 8 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 142 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 136 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 19 unused cells and 289 unused wires.
+<suppressed ~31 debug messages>
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+<suppressed ~2 debug messages>
+
+3.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+3.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+Performed a total of 0 changes.
+
+3.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 107 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+3.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+3.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+3.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+Performed a total of 0 changes.
+
+3.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 107 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+3.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+
+3.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+3.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module credit_tracker...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== credit_tracker ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      104 wires
+      697 wire bits
+       18 public wires
+       65 public wire bits
+       18 ports
+       65 port bits
+        6 memories
+      254 memory bits
+      107 cells
+        4   $add
+       14   $eq
+       14   $ge
+        4   $gt
+        2   $logic_and
+        2   $logic_not
+        1   $logic_or
+        4   $meminit
+        8   $memrd_v2
+        8   $memwr_v2
+       36   $mux
+        2   $pmux
+        4   $reduce_bool
+        4   $sub
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \credit_tracker
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \credit_tracker
+Removed 0 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.3. Executing CHECK pass (checking for obvious problems).
+Checking module credit_tracker...
+Found and reported 0 problems.
+
+6.4. Executing FLATTEN pass (flatten design).
+
+6.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.6. Executing CHECK pass (checking for obvious problems).
+Checking module credit_tracker...
+Found and reported 0 problems.
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 107 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 107 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+6.9. Executing FSM pass (extract and optimize FSM).
+
+6.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+
+6.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.10. Executing OPT pass (performing simple optimizations).
+
+6.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 107 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+6.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+Performed a total of 0 changes.
+
+6.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 107 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+
+6.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.10.9. Finished fast OPT passes. (There is nothing left to do.)
+
+6.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$168 (pend).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$165 (pend).
+Removed top 29 address bits (of 32) from memory init port credit_tracker.$auto$mem.cc:349:emit$12 ($auto$proc_rom.cc:155:do_switch$10).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$148 (pend).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$141 (pend).
+Removed top 29 address bits (of 32) from memory init port credit_tracker.$auto$mem.cc:349:emit$16 ($auto$proc_rom.cc:155:do_switch$14).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$126 (snd).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$118 (snd).
+Removed top 29 address bits (of 32) from memory init port credit_tracker.$auto$mem.cc:349:emit$4 ($auto$proc_rom.cc:155:do_switch$2).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$105 (snd).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$97 (snd).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$76 (pend).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$73 (pend).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$70 (snd).
+Removed top 31 address bits (of 32) from memory init port credit_tracker.$67 (snd).
+Removed top 29 address bits (of 32) from memory init port credit_tracker.$auto$mem.cc:349:emit$8 ($auto$proc_rom.cc:155:do_switch$6).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$31 ($ge).
+Removed top 25 bits (of 32) from port B of cell credit_tracker.$31 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$32 ($ge).
+Removed top 26 bits (of 32) from port B of cell credit_tracker.$32 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$33 ($ge).
+Removed top 27 bits (of 32) from port B of cell credit_tracker.$33 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$34 ($ge).
+Removed top 28 bits (of 32) from port B of cell credit_tracker.$34 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$35 ($ge).
+Removed top 29 bits (of 32) from port B of cell credit_tracker.$35 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$36 ($ge).
+Removed top 30 bits (of 32) from port B of cell credit_tracker.$36 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$48 ($ge).
+Removed top 25 bits (of 32) from port B of cell credit_tracker.$48 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$49 ($ge).
+Removed top 26 bits (of 32) from port B of cell credit_tracker.$49 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$50 ($ge).
+Removed top 27 bits (of 32) from port B of cell credit_tracker.$50 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$51 ($ge).
+Removed top 28 bits (of 32) from port B of cell credit_tracker.$51 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$52 ($ge).
+Removed top 29 bits (of 32) from port B of cell credit_tracker.$52 ($ge).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$53 ($ge).
+Removed top 30 bits (of 32) from port B of cell credit_tracker.$53 ($ge).
+Removed top 25 bits (of 32) from port B of cell credit_tracker.$93 ($gt).
+Removed top 25 bits (of 32) from port A of cell credit_tracker.$100 ($sub).
+Removed top 31 bits (of 32) from port B of cell credit_tracker.$100 ($sub).
+Removed top 24 bits (of 32) from port Y of cell credit_tracker.$100 ($sub).
+Converting cell credit_tracker.$101 ($add) from unsigned to signed.
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$101 ($add).
+Removed top 24 bits (of 32) from port B of cell credit_tracker.$101 ($add).
+Removed top 23 bits (of 32) from port Y of cell credit_tracker.$101 ($add).
+Removed top 25 bits (of 32) from mux cell credit_tracker.$102 ($mux).
+Removed top 25 bits (of 32) from port B of cell credit_tracker.$114 ($gt).
+Removed top 25 bits (of 32) from port A of cell credit_tracker.$121 ($sub).
+Removed top 31 bits (of 32) from port B of cell credit_tracker.$121 ($sub).
+Removed top 24 bits (of 32) from port Y of cell credit_tracker.$121 ($sub).
+Converting cell credit_tracker.$122 ($add) from unsigned to signed.
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$122 ($add).
+Removed top 24 bits (of 32) from port B of cell credit_tracker.$122 ($add).
+Removed top 23 bits (of 32) from port Y of cell credit_tracker.$122 ($add).
+Removed top 25 bits (of 32) from mux cell credit_tracker.$123 ($mux).
+Removed top 1 bits (of 8) from port B of cell credit_tracker.$139 ($ge).
+Removed top 1 bits (of 8) from port B of cell credit_tracker.$142 ($sub).
+Removed top 1 bits (of 8) from port B of cell credit_tracker.$146 ($ge).
+Removed top 1 bits (of 8) from port B of cell credit_tracker.$149 ($sub).
+Removed top 24 bits (of 32) from port B of cell credit_tracker.$156 ($gt).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$157 ($add).
+Removed top 31 bits (of 32) from port B of cell credit_tracker.$157 ($add).
+Removed top 23 bits (of 32) from port Y of cell credit_tracker.$157 ($add).
+Removed top 24 bits (of 32) from mux cell credit_tracker.$158 ($mux).
+Removed top 24 bits (of 32) from port B of cell credit_tracker.$160 ($gt).
+Removed top 24 bits (of 32) from port A of cell credit_tracker.$161 ($add).
+Removed top 31 bits (of 32) from port B of cell credit_tracker.$161 ($add).
+Removed top 23 bits (of 32) from port Y of cell credit_tracker.$161 ($add).
+Removed top 24 bits (of 32) from mux cell credit_tracker.$162 ($mux).
+Removed top 1 bits (of 7) from port B of cell credit_tracker.$procmux$184_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell credit_tracker.$procmux$185_CMP0 ($eq).
+Removed top 3 bits (of 7) from port B of cell credit_tracker.$procmux$186_CMP0 ($eq).
+Removed top 4 bits (of 7) from port B of cell credit_tracker.$procmux$187_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell credit_tracker.$procmux$188_CMP0 ($eq).
+Removed top 6 bits (of 7) from port B of cell credit_tracker.$procmux$189_CMP0 ($eq).
+Removed top 5 bits (of 7) from mux cell credit_tracker.$procmux$191 ($mux).
+Removed top 4 bits (of 7) from mux cell credit_tracker.$procmux$213 ($mux).
+Removed top 3 bits (of 7) from mux cell credit_tracker.$procmux$232 ($mux).
+Removed top 2 bits (of 7) from mux cell credit_tracker.$procmux$248 ($mux).
+Removed top 1 bits (of 7) from mux cell credit_tracker.$procmux$261 ($mux).
+Removed top 1 bits (of 7) from port B of cell credit_tracker.$procmux$283_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell credit_tracker.$procmux$284_CMP0 ($eq).
+Removed top 3 bits (of 7) from port B of cell credit_tracker.$procmux$285_CMP0 ($eq).
+Removed top 4 bits (of 7) from port B of cell credit_tracker.$procmux$286_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell credit_tracker.$procmux$287_CMP0 ($eq).
+Removed top 6 bits (of 7) from port B of cell credit_tracker.$procmux$288_CMP0 ($eq).
+Removed top 5 bits (of 7) from mux cell credit_tracker.$procmux$290 ($mux).
+Removed top 4 bits (of 7) from mux cell credit_tracker.$procmux$312 ($mux).
+Removed top 3 bits (of 7) from mux cell credit_tracker.$procmux$331 ($mux).
+Removed top 2 bits (of 7) from mux cell credit_tracker.$procmux$347 ($mux).
+Removed top 1 bits (of 7) from mux cell credit_tracker.$procmux$360 ($mux).
+Removed top 23 bits (of 32) from port A of cell credit_tracker.$156 ($gt).
+Removed top 23 bits (of 32) from port A of cell credit_tracker.$160 ($gt).
+Removed top 5 bits (of 7) from wire credit_tracker.$procmux$290_Y.
+Removed top 4 bits (of 7) from wire credit_tracker.$procmux$213_Y.
+Removed top 24 bits (of 32) from wire credit_tracker.$162y.
+Removed top 25 bits (of 32) from wire credit_tracker.$102y.
+Removed top 23 bits (of 32) from wire credit_tracker.$159y.
+Removed top 24 bits (of 32) from wire credit_tracker.$158y.
+Removed top 23 bits (of 32) from wire credit_tracker.$155y.
+Removed top 4 bits (of 7) from wire credit_tracker.$procmux$312_Y.
+Removed top 2 bits (of 7) from wire credit_tracker.$procmux$248_Y.
+Removed top 3 bits (of 7) from wire credit_tracker.$procmux$331_Y.
+Removed top 1 bits (of 7) from wire credit_tracker.$procmux$261_Y.
+Removed top 2 bits (of 7) from wire credit_tracker.$procmux$347_Y.
+Removed top 25 bits (of 32) from wire credit_tracker.$123y.
+Removed top 3 bits (of 7) from wire credit_tracker.$procmux$232_Y.
+Removed top 5 bits (of 7) from wire credit_tracker.$procmux$191_Y.
+Removed top 1 bits (of 7) from wire credit_tracker.$procmux$360_Y.
+
+6.12. Executing PEEPOPT pass (run peephole optimizers).
+
+6.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+6.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module credit_tracker:
+  creating $macc model for $161 ($add).
+  creating $macc model for $157 ($add).
+  creating $macc model for $149 ($sub).
+  creating $macc model for $142 ($sub).
+  creating $macc model for $122 ($add).
+  creating $macc model for $121 ($sub).
+  creating $macc model for $101 ($add).
+  creating $macc model for $100 ($sub).
+  creating $alu model for $macc $100.
+  creating $alu model for $macc $101.
+  creating $alu model for $macc $121.
+  creating $alu model for $macc $122.
+  creating $alu model for $macc $142.
+  creating $alu model for $macc $149.
+  creating $alu model for $macc $157.
+  creating $alu model for $macc $161.
+  creating $alu model for $160 ($gt): new $alu
+  creating $alu model for $156 ($gt): new $alu
+  creating $alu model for $146 ($ge): merged with $149.
+  creating $alu model for $139 ($ge): merged with $142.
+  creating $alu model for $114 ($gt): new $alu
+  creating $alu model for $93 ($gt): new $alu
+  creating $alu model for $53 ($ge): new $alu
+  creating $alu model for $52 ($ge): new $alu
+  creating $alu model for $51 ($ge): new $alu
+  creating $alu model for $50 ($ge): new $alu
+  creating $alu model for $49 ($ge): new $alu
+  creating $alu model for $48 ($ge): new $alu
+  creating $alu model for $36 ($ge): new $alu
+  creating $alu model for $35 ($ge): new $alu
+  creating $alu model for $34 ($ge): new $alu
+  creating $alu model for $33 ($ge): new $alu
+  creating $alu model for $32 ($ge): new $alu
+  creating $alu model for $31 ($ge): new $alu
+  creating $alu cell for $31: $auto$alumacc.cc:578:replace_alu$411
+  creating $alu cell for $32: $auto$alumacc.cc:578:replace_alu$424
+  creating $alu cell for $33: $auto$alumacc.cc:578:replace_alu$437
+  creating $alu cell for $34: $auto$alumacc.cc:578:replace_alu$450
+  creating $alu cell for $35: $auto$alumacc.cc:578:replace_alu$463
+  creating $alu cell for $36: $auto$alumacc.cc:578:replace_alu$476
+  creating $alu cell for $48: $auto$alumacc.cc:578:replace_alu$489
+  creating $alu cell for $49: $auto$alumacc.cc:578:replace_alu$502
+  creating $alu cell for $50: $auto$alumacc.cc:578:replace_alu$515
+  creating $alu cell for $51: $auto$alumacc.cc:578:replace_alu$528
+  creating $alu cell for $52: $auto$alumacc.cc:578:replace_alu$541
+  creating $alu cell for $53: $auto$alumacc.cc:578:replace_alu$554
+  creating $alu cell for $93: $auto$alumacc.cc:578:replace_alu$567
+  creating $alu cell for $114: $auto$alumacc.cc:578:replace_alu$578
+  creating $alu cell for $156: $auto$alumacc.cc:578:replace_alu$589
+  creating $alu cell for $160: $auto$alumacc.cc:578:replace_alu$600
+  creating $alu cell for $161: $auto$alumacc.cc:578:replace_alu$611
+  creating $alu cell for $157: $auto$alumacc.cc:578:replace_alu$614
+  creating $alu cell for $149, $146: $auto$alumacc.cc:578:replace_alu$617
+  creating $alu cell for $142, $139: $auto$alumacc.cc:578:replace_alu$630
+  creating $alu cell for $122: $auto$alumacc.cc:578:replace_alu$643
+  creating $alu cell for $121: $auto$alumacc.cc:578:replace_alu$646
+  creating $alu cell for $101: $auto$alumacc.cc:578:replace_alu$649
+  creating $alu cell for $100: $auto$alumacc.cc:578:replace_alu$652
+  created 24 $alu and 0 $macc cells.
+
+6.15. Executing SHARE pass (SAT-based resource sharing).
+Found 4 cells in module credit_tracker that may be considered for resource sharing.
+  Analyzing resource sharing options for $auto$mem.cc:303:emit$15 ($memrd_v2):
+    Found 2 activation_patterns using ctrl signal { $auto$rtlil.cc:3201:ReduceOr$629 \crd_taken \rst_n }.
+    No candidates found.
+  Analyzing resource sharing options for $auto$mem.cc:303:emit$3 ($memrd_v2):
+    Found 1 activation_patterns using ctrl signal { \rx_reqcrd [3] \rx_crd_valid \rst_n }.
+    No candidates found.
+  Analyzing resource sharing options for $auto$mem.cc:303:emit$7 ($memrd_v2):
+    Found 1 activation_patterns using ctrl signal { \rx_datacrd [3] \rx_crd_valid \rst_n }.
+    No candidates found.
+  Analyzing resource sharing options for $auto$mem.cc:303:emit$11 ($memrd_v2):
+    Found 2 activation_patterns using ctrl signal { $auto$rtlil.cc:3201:ReduceOr$642 \crd_taken \rst_n }.
+    No candidates found.
+
+6.16. Executing OPT pass (performing simple optimizations).
+
+6.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+<suppressed ~4 debug messages>
+
+6.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 191 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+6.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+Performed a total of 0 changes.
+
+6.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 191 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 4 unused cells and 22 unused wires.
+<suppressed ~5 debug messages>
+
+6.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+6.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+Performed a total of 0 changes.
+
+6.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 187 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+
+6.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.17. Executing MEMORY pass.
+
+6.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 12 transformations.
+
+6.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing credit_tracker.pend write port 0.
+  Analyzing credit_tracker.pend write port 1.
+  Analyzing credit_tracker.pend write port 2.
+  Analyzing credit_tracker.pend write port 3.
+  Analyzing credit_tracker.snd write port 0.
+  Analyzing credit_tracker.snd write port 1.
+  Analyzing credit_tracker.snd write port 2.
+  Analyzing credit_tracker.snd write port 3.
+
+6.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$14'[0] in module `\credit_tracker':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$10'[0] in module `\credit_tracker':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$6'[0] in module `\credit_tracker':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$2'[0] in module `\credit_tracker':
+    no output FF found.
+Checking read port `\pend'[0] in module `\credit_tracker':
+    no output FF found.
+Checking read port `\pend'[1] in module `\credit_tracker':
+    no output FF found.
+Checking read port `\snd'[0] in module `\credit_tracker':
+    no output FF found.
+Checking read port `\snd'[1] in module `\credit_tracker':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$14'[0] in module `\credit_tracker':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$10'[0] in module `\credit_tracker':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$6'[0] in module `\credit_tracker':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$2'[0] in module `\credit_tracker':
+    no address FF found.
+Checking read port address `\pend'[0] in module `\credit_tracker':
+    no address FF found.
+Checking read port address `\pend'[1] in module `\credit_tracker':
+    no address FF found.
+Checking read port address `\snd'[0] in module `\credit_tracker':
+    no address FF found.
+Checking read port address `\snd'[1] in module `\credit_tracker':
+    no address FF found.
+
+6.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+
+6.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory credit_tracker.pend by address:
+  Merging ports 0, 1 (address 1'1).
+Consolidating write ports of memory credit_tracker.pend by address:
+  Merging ports 0, 1 (address 1'0).
+  Merging ports 2, 3 (address 1'0).
+Consolidating write ports of memory credit_tracker.pend by address:
+Consolidating read ports of memory credit_tracker.snd by address:
+  Merging ports 0, 1 (address 1'0).
+Consolidating write ports of memory credit_tracker.snd by address:
+  Merging ports 0, 1 (address 1'0).
+  Merging ports 2, 3 (address 1'0).
+Consolidating write ports of memory credit_tracker.snd by address:
+Consolidating write ports of memory credit_tracker.pend using sat-based resource sharing:
+  Checking group clocked with posedge \clk, width 16: ports 0, 1.
+  Common input cone for all EN signals: 2 cells.
+  Size of unconstrained SAT problem: 15 variables, 34 clauses
+  Merging port 1 into port 0.
+Consolidating write ports of memory credit_tracker.snd using sat-based resource sharing:
+  Checking group clocked with posedge \clk, width 14: ports 0, 1.
+  Common input cone for all EN signals: 2 cells.
+  Size of unconstrained SAT problem: 15 variables, 34 clauses
+  Merging port 1 into port 0.
+
+6.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Widening base width of memory pend in module credit_tracker by factor 2.
+Widening base width of memory snd in module credit_tracker by factor 2.
+Performed a total of 2 transformations.
+
+6.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 2 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+6.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+<suppressed ~26 debug messages>
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 222 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 191 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+6.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 0 unused cells and 66 unused wires.
+<suppressed ~1 debug messages>
+
+6.19.5. Finished fast OPT passes.
+
+6.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$10 in module \credit_tracker:
+  created 8 $dff cells and 0 static cells of width 7.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \pend in module \credit_tracker:
+  created 1 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 0 $mux cells.
+  write interface: 1 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$6 in module \credit_tracker:
+  created 8 $dff cells and 0 static cells of width 7.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$2 in module \credit_tracker:
+  created 8 $dff cells and 0 static cells of width 7.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \snd in module \credit_tracker:
+  created 1 $dff cells and 0 static cells of width 14.
+  read interface: 0 $dff and 0 $mux cells.
+  write interface: 1 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$14 in module \credit_tracker:
+  created 8 $dff cells and 0 static cells of width 7.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 0 write mux blocks.
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+<suppressed ~3 debug messages>
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 217 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $auto$memory_share.cc:454:consolidate_wr_using_sat$680: \rst_n -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~74 debug messages>
+
+6.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][2][0]$883:
+      Old ports: A=7'0000000, B=7'0000001, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$a$878
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$a$878 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$a$878 [6:1] = 6'000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][2][2]$862:
+      Old ports: A=7'0001000, B=7'0010000, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$a$854
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$a$854 [4:3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$a$854 [6:5] $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$a$854 [2:0] } = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][2][1]$859:
+      Old ports: A=7'0000010, B=7'0000100, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$b$852
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$b$852 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$b$852 [6:3] $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$b$852 [0] } = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][2][0]$856:
+      Old ports: A=7'0000000, B=7'0000001, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$a$851
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$a$851 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$a$851 [6:1] = 6'000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][2][2]$841:
+      Old ports: A=7'0001000, B=7'0010000, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$a$833
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$a$833 [4:3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$a$833 [6:5] $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$a$833 [2:0] } = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][2][1]$838:
+      Old ports: A=7'0000010, B=7'0000100, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$b$831
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$b$831 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$b$831 [6:3] $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$b$831 [0] } = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][2][0]$835:
+      Old ports: A=7'0000000, B=7'0000001, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$a$830
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$a$830 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$a$830 [6:1] = 6'000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][2][1]$886:
+      Old ports: A=7'0000010, B=7'0000100, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$b$879
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$b$879 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$b$879 [6:3] $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$b$879 [0] } = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][2][2]$889:
+      Old ports: A=7'0001000, B=7'0010000, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$a$881
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$a$881 [4:3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$a$881 [6:5] $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$a$881 [2:0] } = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][2][2]$812:
+      Old ports: A=7'0001000, B=7'0010000, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$a$804
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$a$804 [4:3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$a$804 [6:5] $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$a$804 [2:0] } = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][2][1]$809:
+      Old ports: A=7'0000010, B=7'0000100, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$b$802
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$b$802 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$b$802 [6:3] $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$b$802 [0] } = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][2][0]$806:
+      Old ports: A=7'0000000, B=7'0000001, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$a$801
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$a$801 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$a$801 [6:1] = 6'000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][2][3]$815:
+      Old ports: A=7'0100000, B=7'1000000, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$b$805
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$b$805 [6:5]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$b$805 [4:0] = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][2][3]$844:
+      Old ports: A=7'0100000, B=7'1000000, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$b$834
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$b$834 [6:5]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$b$834 [4:0] = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][2][3]$865:
+      Old ports: A=7'0100000, B=7'1000000, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$b$855
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$b$855 [6:5]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$b$855 [4:0] = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][2][3]$892:
+      Old ports: A=7'0100000, B=7'1000000, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$b$882
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$b$882 [6:5]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$b$882 [4:0] = 5'00000
+  Optimizing cells in module \credit_tracker.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$880:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$a$881, B=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$b$882, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][0][0]$b$876
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$a$881 [4:3] }, B={ $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][1]$b$882 [6:5] 2'00 }, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][0][0]$b$876 [6:3]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][0][0]$b$876 [2:0] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$877:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$a$878, B=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$b$879, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][0][0]$a$875
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$a$878 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][1][0]$b$879 [2:1] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][0][0]$a$875 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$14$rdmux[0][0][0]$a$875 [6:3] = 4'0000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$853:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$a$854, B=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$b$855, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][0][0]$b$849
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$a$854 [4:3] }, B={ $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][1]$b$855 [6:5] 2'00 }, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][0][0]$b$849 [6:3]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][0][0]$b$849 [2:0] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$850:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$a$851, B=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$b$852, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][0][0]$a$848
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$a$851 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][1][0]$b$852 [2:1] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][0][0]$a$848 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$2$rdmux[0][0][0]$a$848 [6:3] = 4'0000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$832:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$a$833, B=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$b$834, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][0][0]$b$828
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$a$833 [4:3] }, B={ $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][1]$b$834 [6:5] 2'00 }, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][0][0]$b$828 [6:3]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][0][0]$b$828 [2:0] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$829:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$a$830, B=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$b$831, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][0][0]$a$827
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$a$830 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][1][0]$b$831 [2:1] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][0][0]$a$827 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$6$rdmux[0][0][0]$a$827 [6:3] = 4'0000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$803:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$a$804, B=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$b$805, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][0][0]$b$799
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$a$804 [4:3] }, B={ $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][1]$b$805 [6:5] 2'00 }, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][0][0]$b$799 [6:3]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][0][0]$b$799 [2:0] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$800:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$a$801, B=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$b$802, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][0][0]$a$798
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$a$801 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][1][0]$b$802 [2:1] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][0][0]$a$798 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$10$rdmux[0][0][0]$a$798 [6:3] = 4'0000
+  Optimizing cells in module \credit_tracker.
+Performed a total of 24 changes.
+
+6.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 217 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 209 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+6.21.6. Executing OPT_SHARE pass.
+
+6.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 0 unused cells and 45 unused wires.
+<suppressed ~1 debug messages>
+
+6.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+<suppressed ~8 debug messages>
+
+6.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~74 debug messages>
+
+6.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+Performed a total of 0 changes.
+
+6.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 202 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.21.14. Executing OPT_SHARE pass.
+
+6.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 1 unused cells and 8 unused wires.
+<suppressed ~2 debug messages>
+
+6.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~74 debug messages>
+
+6.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+Performed a total of 0 changes.
+
+6.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 201 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.21.22. Executing OPT_SHARE pass.
+
+6.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $memory\snd[0]$868 ($dff) from module credit_tracker (D = { $123y [6] $102y [6] }, Q = { \snd[0] [13] \snd[0] [6] }, rval = 2'00).
+Adding SRST signal on $memory\snd[0]$868 ($dff) from module credit_tracker (D = $101y [5:0], Q = \snd[0] [5:0], rval = 6'000000).
+Adding SRST signal on $memory\snd[0]$868 ($dff) from module credit_tracker (D = $113y [5:0], Q = \snd[0] [12:7], rval = 6'000000).
+Adding SRST signal on $memory\pend[0]$818 ($dff) from module credit_tracker (D = { $162y [7:5] $162y [3:0] $158y [7:5] $158y [3:0] }, Q = { \pend[0] [15:13] \pend[0] [11:5] \pend[0] [3:0] }, rval = 14'00000000000000).
+Adding SRST signal on $memory\pend[0]$818 ($dff) from module credit_tracker (D = $155y [4], Q = \pend[0] [4], rval = 1'1).
+Adding SRST signal on $memory\pend[0]$818 ($dff) from module credit_tracker (D = $159y [4], Q = \pend[0] [12], rval = 1'1).
+
+6.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 2 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+6.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.21.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.21.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \credit_tracker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~74 debug messages>
+
+6.21.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \credit_tracker.
+Performed a total of 0 changes.
+
+6.21.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 207 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Removed a total of 0 cells.
+
+6.21.30. Executing OPT_SHARE pass.
+
+6.21.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+
+6.21.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+
+6.21.34. Finished fast OPT passes. (There is nothing left to do.)
+
+6.22. Executing TECHMAP pass (map to technology primitives).
+
+6.22.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.22.2. Continuing TECHMAP pass.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$10ed987432f06055e5279101f9ec60a49861b43c\_90_alu for cells of type $alu.
+Using template $paramod$0cb8c8207ef60c40f3d931234779bbc53d5f6b86\_90_alu for cells of type $alu.
+Using template $paramod$381d5ac9ce4d79feb95fa03ade8f84c5a58bb3c0\_90_alu for cells of type $alu.
+Using template $paramod$9f53511a6616d1b893f9d4267848c15e4d483779\_90_alu for cells of type $alu.
+Using template $paramod$a2af9b43308e3114c3b5dd3f4dc3329b2387395d\_90_alu for cells of type $alu.
+Using template $paramod$cd54e322aa4265ca236096fe4bb634aaec4e39b4\_90_alu for cells of type $alu.
+Using template $paramod$befd47b1c77b68561d11d0cb61a0fae29b79f34c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+No more expansions possible.
+<suppressed ~2355 debug messages>
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module credit_tracker.
+<suppressed ~1644 debug messages>
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\credit_tracker'.
+Computing hashes of 1587 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 1373 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 1295 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 1247 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 1229 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 1227 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+Computing hashes of 1225 cells of `\credit_tracker'.
+Finding duplicate cells in `\credit_tracker'.
+<suppressed ~1086 debug messages>
+Removed a total of 362 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \credit_tracker..
+Removed 276 unused cells and 1520 unused wires.
+<suppressed ~277 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `credit_tracker'. Setting top module to credit_tracker.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \credit_tracker
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \credit_tracker
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== credit_tracker ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      496 wires
+     1607 wire bits
+       20 public wires
+       95 public wire bits
+       18 ports
+       65 port bits
+      949 cells
+      278   $_AND_
+      180   $_MUX_
+      134   $_NOT_
+      239   $_OR_
+       28   $_SDFF_PN0_
+        2   $_SDFF_PN1_
+       88   $_XOR_
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module credit_tracker...
+Found and reported 0 problems.
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Summary of detected clock domains:
+  35 cells in clk=\clk, en={ }, arst={ }, srst=!$auto$simple.cc:254:combine_resets$904
+  35 cells in clk=\clk, en={ }, arst={ }, srst=!$auto$simple.cc:254:combine_resets$907
+  91 cells in clk=\clk, en={ }, arst={ }, srst=!$auto$simple.cc:254:combine_resets$897
+  91 cells in clk=\clk, en={ }, arst={ }, srst=!$auto$simple.cc:254:combine_resets$900
+  697 cells in clk=\clk, en={ }, arst={ }, srst=!\rst_n
+
+7.2. Extracting gate netlist of module `\credit_tracker' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by !$auto$simple.cc:254:combine_resets$904

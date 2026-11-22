@@ -1,0 +1,17 @@
+11. Executing LTP pass (find longest path).
+
+Longest topological path in flit_packer (length=12):
+    0: \msg_kind
+    1: $auto$alumacc.cc:578:replace_alu$1940.A [2] (via $abc$6828$blif$6828$3)
+    2: $auto$alumacc.cc:578:replace_alu$1940.P [2] (via $abc$6828$blif$6828$4)
+    3: $abc$6830$new_n1127 (via $abc$6830$blif$6830$26)
+    4: $abc$6830$new_n1128 (via $abc$6830$blif$6830$27)
+    5: $abc$6830$new_n1129 (via $abc$6830$blif$6830$28)
+    6: $abc$6830$new_n1137 (via $abc$6830$blif$6830$36)
+    7: $abc$6830$new_n1138 (via $abc$6830$blif$6830$37)
+    8: $abc$6830$new_n2201 (via $abc$6830$blif$6830$1100)
+    9: $abc$6830$new_n2205 (via $abc$6830$blif$6830$1104)
+   10: $abc$6830$new_n2206 (via $abc$6830$blif$6830$1105)
+   11: $abc$6830$new_n2207 (via $abc$6830$blif$6830$1106)
+   12: \flit_out_next [458] (via $abc$6830$blif$6830$1107)
+   ff: \flit_out_reg [458] (via $auto$ff.cc:337:slice$6389)

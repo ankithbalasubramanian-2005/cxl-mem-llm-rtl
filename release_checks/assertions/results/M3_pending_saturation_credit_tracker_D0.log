@@ -1,0 +1,2 @@
+FATAL: /workspace/output/cxl-mem-llm-rtl/verification/credit_tracker_assertions.sv:34: A_CREDIT_PENDING expected=255,255 observed=254,255
+       Time: 2396000  Scope: credit_assert_tb.monitor.check_outputs

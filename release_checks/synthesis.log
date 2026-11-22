@@ -1,0 +1,91 @@
+RUN s1_v32_run1/flit_packer/D0
+STRUCTURAL_ERROR cells=  depth=  ERROR: Found 1152 problems in 'check -assert'.
+RUN s1_v32_run1/flit_packer/D1
+STRUCTURAL_ERROR cells=  depth=  ERROR: Found 1024 problems in 'check -assert'.
+RUN s1_v32_run1/credit_tracker/D0
+PASS cells= 553 depth= 36 
+RUN s1_v32_run1/credit_tracker/D1
+PASS cells= 553 depth= 36 
+RUN s1_final_run2/flit_packer/D0
+PASS cells= 2111 depth= 14 
+RUN s1_final_run2/flit_packer/D1
+PASS cells= 1763 depth= 12 
+RUN s1_final_run2/credit_tracker/D0
+PASS cells= 510 depth= 29 
+RUN s1_final_run2/credit_tracker/D1
+PASS cells= 510 depth= 29 
+RUN s1_final_run3/flit_packer/D0
+PASS cells= 9674 depth= 20 
+RUN s1_final_run3/flit_packer/D1
+PASS cells= 9319 depth= 17 
+RUN s1_final_run3/credit_tracker/D0
+PASS cells= 547 depth= 35 
+RUN s1_final_run3/credit_tracker/D1
+PASS cells= 547 depth= 35 
+RUN s2_final_run1/flit_packer/D0
+PASS cells= 8538 depth= 15 
+RUN s2_final_run1/flit_packer/D1
+PASS cells= 8508 depth= 16 
+RUN s2_final_run1/credit_tracker/D0
+PASS cells= 617 depth= 31 
+RUN s2_final_run1/credit_tracker/D1
+PASS cells= 617 depth= 31 
+RUN s2_final_run2/flit_packer/D0
+STRUCTURAL_ERROR cells=  depth=  ERROR: Found 1 problems in 'check -assert'.
+RUN s2_final_run2/flit_packer/D1
+PASS cells= 12432 depth= 25 
+RUN s2_final_run2/credit_tracker/D0
+PASS cells= 390 depth= 23 
+RUN s2_final_run2/credit_tracker/D1
+PASS cells= 390 depth= 23 
+RUN s2_final_run3/flit_packer/D0
+STRUCTURAL_ERROR cells=  depth=  ERROR: Found 2 problems in 'check -assert'.
+RUN s2_final_run3/flit_packer/D1
+STRUCTURAL_ERROR cells=  depth=  ERROR: Found 2 problems in 'check -assert'.
+RUN s2_final_run3/credit_tracker/D0
+PASS cells= 607 depth= 34 
+RUN s2_final_run3/credit_tracker/D1
+PASS cells= 607 depth= 34 
+RUN s3_final_run1/flit_packer/D0
+FRONTEND_ERROR cells=  depth=  input.sv:175: ERROR: internal error: evaluation does not resolve to a constant in design initialization
+RUN s3_final_run1/flit_packer/D1
+FRONTEND_ERROR cells=  depth=  input.sv:175: ERROR: internal error: evaluation does not resolve to a constant in design initialization
+RUN s3_final_run1/credit_tracker/D0
+PASS cells= 306 depth= 21 
+RUN s3_final_run1/credit_tracker/D1
+PASS cells= 306 depth= 21 
+RUN s3_final_run2/flit_packer/D0
+PASS cells= 7927 depth= 16 
+RUN s3_final_run2/flit_packer/D1
+PASS cells= 8035 depth= 16 
+RUN s3_final_run2/credit_tracker/D0
+PASS cells= 527 depth= 33 
+RUN s3_final_run2/credit_tracker/D1
+PASS cells= 527 depth= 33 
+RUN s3_final_run3/flit_packer/D0
+TOOL_RUNTIME_ERROR cells=  depth=  YoWASP runtime: wasm trap: call stack exhausted
+RUN s3_final_run3/flit_packer/D1
+TOOL_RUNTIME_ERROR cells=  depth=  YoWASP runtime: wasm trap: call stack exhausted
+RUN s3_final_run3/credit_tracker/D0
+PASS cells= 531 depth= 34 
+RUN s3_final_run3/credit_tracker/D1
+PASS cells= 531 depth= 34 
+Completed 36 configurations; summary: /workspace/work/public_build/checks/synthesis/results/inputs/summary.csv
+RUN user_reference_baseline/credit_tracker/D0
+PASS cells= 539 depth= 36 
+RUN user_reference_baseline/credit_tracker/D1
+PASS cells= 539 depth= 36 
+RUN user_reference_baseline/flit_packer/D0
+PASS cells= 9717 depth= 14 
+RUN user_reference_baseline/flit_packer/D1
+PASS cells= 8877 depth= 11 
+Completed 4 configurations; summary: /workspace/work/public_build/checks/synthesis/results/baseline/summary.csv
+RUN s2_run2_repair_candidate/flit_packer/D0
+PASS cells= 13499 depth= 25 
+RUN s2_run2_repair_candidate/flit_packer/D1
+PASS cells= 12430 depth= 25 
+RUN s2_run2_repair_candidate/credit_tracker/D0
+PASS cells= 450 depth= 28 
+RUN s2_run2_repair_candidate/credit_tracker/D1
+PASS cells= 450 depth= 28 
+Completed 4 configurations; summary: /workspace/work/public_build/checks/synthesis/results/repair_study/summary.csv

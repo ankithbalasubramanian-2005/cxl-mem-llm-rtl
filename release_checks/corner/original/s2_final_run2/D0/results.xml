@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="credit_corner_cocotb" errors="0" failures="1" skipped="0" tests="1" time="0.024" timestamp="2026-11-22T09:06:47.845946+00:00" hostname="958bff220962"><testcase classname="credit_corner_cocotb" name="test_saturated_simultaneous_free_and_return" time="0.024"><failure message="[credit_tracker[D0]] FIRST MISMATCH at cycle 243 (DIRECTION=0)&#10;  output pend_0: expected 0xc0  got 0xbf&#10;  output pend_1: expected 0xc0  got 0xbf&#10;  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x0" type="Mismatch">Traceback (most recent call last):
+  File "/workspace/work/public_build/checks/corner/stage/verification/credit_corner_cocotb.py", line 14, in test_saturated_simultaneous_free_and_return
+    out=await env.cycle()
+        ^^^^^^^^^^^^^^^^^
+  File "/workspace/work/public_build/checks/corner/stage/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+    return await self.bench.cycle(dict(IDLE, **kw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/public_build/checks/corner/stage/original_project/tb/harness/lockstep.py", line 36, in cycle
+    self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+  File "/workspace/work/public_build/checks/corner/stage/original_project/tb/harness/scoreboard.py", line 44, in compare
+    raise Mismatch(msg)
+tb.harness.scoreboard.Mismatch: [credit_tracker[D0]] FIRST MISMATCH at cycle 243 (DIRECTION=0)
+  output pend_0: expected 0xc0  got 0xbf
+  output pend_1: expected 0xc0  got 0xbf
+  inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x0
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1234" /><property name="file" value="/workspace/work/public_build/checks/corner/stage/verification/credit_corner_cocotb.py" /><property name="line" value="5" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="2435.0" /><property name="sim_time_duration" value="2435.0" /><property name="sim_time_ratio" value="101062.09832230609" /><property name="attachment" value="/workspace/work/public_build/checks/corner/original/s2_final_run2/D0/sim.log" /></properties><system-out>[[ATTACHMENT|/workspace/work/public_build/checks/corner/original/s2_final_run2/D0/sim.log]]
+</system-out><system-err>Test failed with COCOTB_RANDOM_SEED=1234
+</system-err></testcase></testsuite></testsuites>

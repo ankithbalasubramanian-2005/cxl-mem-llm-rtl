@@ -1,0 +1,21 @@
+11. Executing LTP pass (find longest path).
+
+Longest topological path in flit_packer (length=16):
+    0: \msg_opcode [3]
+    1: $abc$11217$new_n39 (via $abc$11217$blif$11217$2)
+    2: $abc$11217$new_n48 (via $abc$11217$blif$11217$11)
+    3: $$79.n$14 (via $abc$11217$blif$11217$12)
+    4: $abc$11217$new_n51 (via $abc$11217$blif$11217$14)
+    5: \chunk_cnt [0] (via $abc$11217$blif$11217$16)
+    6: $auto$alumacc.cc:578:replace_alu$1469.BB [0] (via $abc$11222$blif$11222$4)
+    7: $abc$11220$auto$simplemap.cc:148:simplemap_reduce$1903[0] (via $abc$11222$blif$11222$45)
+    8: $abc$11222$new_n2598 (via $abc$11222$blif$11222$46)
+    9: $abc$11222$new_n2599 (via $abc$11222$blif$11222$47)
+   10: $abc$11222$auto$rtlil.cc:3246:Or$1545 (via $abc$11222$blif$11222$48)
+   11: $abc$11223$new_n939 (via $abc$11223$blif$11223$18)
+   12: $abc$11223$new_n1908 (via $abc$11223$blif$11223$987)
+   13: $abc$11223$new_n1909 (via $abc$11223$blif$11223$988)
+   14: $abc$11223$new_n1910 (via $abc$11223$blif$11223$989)
+   15: \slot3 [87] (via $abc$11223$blif$11223$990)
+   16: $abc$11226$auto$wreduce.cc:514:run$1457[471] (via $abc$11226$blif$11226$100)
+   ff: \flit_out [471] (via $auto$ff.cc:337:slice$10563)

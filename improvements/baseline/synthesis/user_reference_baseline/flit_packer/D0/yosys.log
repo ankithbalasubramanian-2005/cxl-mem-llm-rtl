@@ -1,0 +1,1201 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `synth.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    flit_packer
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\flit_packer.$146'.
+Found and cleaned up 2 empty switches in `\flit_packer.$66'.
+Removing empty process `flit_packer.$32'.
+Found and cleaned up 1 empty switch in `\flit_packer.$0'.
+Cleaned up 5 empty switches.
+<suppressed ~49 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 12 switch rules as full_case in process $66 in module flit_packer.
+Marked 8 switch rules as full_case in process $146 in module flit_packer.
+Marked 7 switch rules as full_case in process $0 in module flit_packer.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 26 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~35 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\flit_packer.$66'.
+     1/62: $nxt_flit[511:20]$135 [491:108]
+     2/62: $nxt_flit[7:3]$131 [1:0]
+     3/62: $s[2]$109
+     4/62: $g[255:128]$107
+     5/62: $s[5]$106
+     6/62: $g[383:256]$104
+     7/62: $s[8]$103
+     8/62: $g$119
+     9/62: $s[8]$118
+    10/62: $s[5]$117
+    11/62: $s[2]$116
+    12/62: $nxt_flit[511:20]$115
+    13/62: $nxt_flit[16]$114
+    14/62: $nxt_flit[13]$113
+    15/62: $nxt_flit[10]$112
+    16/62: $nxt_flit[7:3]$111
+    17/62: $g[127:0]$110
+    18/62: $g$129
+    19/62: $s[8]$128
+    20/62: $s[5]$127
+    21/62: $s[2]$126
+    22/62: $nxt_flit[511:20]$125 [11:0]
+    23/62: $nxt_flit[16]$124
+    24/62: $nxt_flit[13]$123
+    25/62: $nxt_flit[10]$122
+    26/62: $nxt_flit[7:3]$121
+    27/62: $nxt_flit[0]$120
+    28/62: $g$139
+    29/62: $s[8]$138
+    30/62: $s[5]$137
+    31/62: $s[2]$136
+    32/62: $nxt_flit[511:20]$135 [107:12]
+    33/62: $nxt_flit[7:3]$131 [4]
+    34/62: $nxt_flit[16]$134
+    35/62: $nxt_flit[13]$133
+    36/62: $nxt_flit[10]$132
+    37/62: $nxt_flit[7:3]$131 [3]
+    38/62: $nxt_flit[7:3]$131 [2]
+    39/62: $g[127:0]$101
+    40/62: $s[2]$100
+    41/62: $g[255:128]$94
+    42/62: $s[5]$93
+    43/62: $g[383:256]$87
+    44/62: $s[8]$86
+    45/62: $nxt_flit[511:20]$135 [11:0]
+    46/62: $nxt_flit[511:20]$125 [491:12]
+    47/62: $nxt_flit[0]$130
+    48/62: $nxt_flit[511:0]$140 [511:20]
+    49/62: $nxt_flit[511:0]$140 [19:17]
+    50/62: $nxt_flit[511:0]$140 [16]
+    51/62: $nxt_flit[511:0]$140 [15:14]
+    52/62: $nxt_flit[511:0]$140 [13]
+    53/62: $nxt_flit[511:0]$140 [12:11]
+    54/62: $nxt_flit[511:0]$140 [10]
+    55/62: $nxt_flit[511:0]$140 [9:8]
+    56/62: $nxt_flit[511:0]$140 [7:3]
+    57/62: $nxt_flit[511:0]$140 [2:1]
+    58/62: $g$144
+    59/62: $s[8]$143
+    60/62: $s[5]$142
+    61/62: $s[2]$141
+    62/62: $nxt_flit[511:0]$140 [0]
+Creating decoders for process `\flit_packer.$146'.
+     1/24: $rem$163
+     2/24: $rd_idx$162
+     3/24: $rbuf$161
+     4/24: $rem$166
+     5/24: $rd_idx$165
+     6/24: $rem$157
+     7/24: $rd_idx$156
+     8/24: $rbuf$164
+     9/24: $lat$174
+    10/24: $rem$173
+    11/24: $rd_idx$172
+    12/24: $rbuf$171
+    13/24: $flit_is_alldata$170
+    14/24: $flit_is_control$169
+    15/24: $flit_out$168
+    16/24: $flit_valid$167
+    17/24: $lat$182
+    18/24: $rem$181
+    19/24: $rd_idx$180
+    20/24: $rbuf$179
+    21/24: $flit_is_alldata$178
+    22/24: $flit_is_control$177
+    23/24: $flit_out$176
+    24/24: $flit_valid$175
+Creating decoders for process `\flit_packer.$0'.
+     1/7: $sel0$30
+     2/7: $msg_bits[74:12]$29
+     3/7: $msg_bits[9:8]$28
+     4/7: $msg_bits[4:0]$27
+     5/7: $mchunk[511:384]$19
+     6/7: $total$6
+     7/7: $total$7
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 19 empty switches in `\flit_packer.$66'.
+Removing empty process `flit_packer.$66'.
+Found and cleaned up 9 empty switches in `\flit_packer.$146'.
+Removing empty process `flit_packer.$146'.
+Found and cleaned up 7 empty switches in `\flit_packer.$0'.
+Removing empty process `flit_packer.$0'.
+Cleaned up 35 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+<suppressed ~50 debug messages>
+
+2. Executing PROC pass (convert processes to netlists).
+
+2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+<suppressed ~15 debug messages>
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 322 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 300 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 289 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 287 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+<suppressed ~105 debug messages>
+Removed a total of 35 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$565.
+    dead port 2/2 on $mux $procmux$562.
+    dead port 2/2 on $mux $procmux$554.
+    dead port 2/2 on $mux $procmux$551.
+    dead port 1/2 on $mux $procmux$548.
+    dead port 2/2 on $mux $procmux$543.
+    dead port 2/2 on $mux $procmux$540.
+    dead port 1/2 on $mux $procmux$537.
+    dead port 2/2 on $mux $procmux$532.
+    dead port 2/2 on $mux $procmux$529.
+    dead port 1/2 on $mux $procmux$526.
+    dead port 1/2 on $mux $procmux$466.
+    dead port 1/2 on $mux $procmux$459.
+    dead port 1/2 on $mux $procmux$456.
+    dead port 1/2 on $mux $procmux$449.
+    dead port 1/2 on $mux $procmux$441.
+    dead port 2/2 on $mux $procmux$438.
+    dead port 1/2 on $mux $procmux$433.
+    dead port 2/2 on $mux $procmux$430.
+    dead port 1/2 on $mux $procmux$425.
+    dead port 2/2 on $mux $procmux$422.
+    dead port 1/2 on $mux $procmux$416.
+    dead port 2/2 on $mux $procmux$413.
+    dead port 1/2 on $mux $procmux$407.
+    dead port 2/2 on $mux $procmux$404.
+    dead port 1/2 on $mux $procmux$398.
+    dead port 2/2 on $mux $procmux$395.
+    dead port 1/2 on $mux $procmux$389.
+    dead port 1/2 on $mux $procmux$381.
+    dead port 1/2 on $mux $procmux$374.
+    dead port 1/2 on $mux $procmux$366.
+    dead port 1/2 on $mux $procmux$358.
+    dead port 1/2 on $mux $procmux$350.
+    dead port 1/2 on $mux $procmux$342.
+    dead port 1/2 on $mux $procmux$335.
+    dead port 1/2 on $mux $procmux$327.
+    dead port 1/2 on $mux $procmux$319.
+    dead port 1/2 on $mux $procmux$311.
+    dead port 1/2 on $mux $procmux$303.
+    dead port 1/2 on $mux $procmux$300.
+    dead port 1/2 on $mux $procmux$294.
+    dead port 1/2 on $mux $procmux$291.
+    dead port 1/2 on $mux $procmux$284.
+    dead port 1/2 on $mux $procmux$281.
+    dead port 1/2 on $mux $procmux$274.
+    dead port 1/2 on $mux $procmux$271.
+    dead port 1/2 on $mux $procmux$264.
+    dead port 1/2 on $mux $procmux$261.
+    dead port 1/2 on $mux $procmux$254.
+    dead port 1/2 on $mux $procmux$251.
+    dead port 1/2 on $mux $procmux$244.
+    dead port 1/2 on $mux $procmux$241.
+    dead port 1/2 on $mux $procmux$234.
+    dead port 1/2 on $mux $procmux$231.
+    dead port 1/2 on $mux $procmux$224.
+    dead port 1/2 on $mux $procmux$221.
+    dead port 1/2 on $mux $procmux$214.
+    dead port 1/2 on $mux $procmux$211.
+    dead port 1/2 on $mux $procmux$204.
+    dead port 1/2 on $mux $procmux$201.
+    dead port 1/2 on $mux $procmux$198.
+    dead port 2/2 on $mux $procmux$195.
+    dead port 1/2 on $mux $procmux$190.
+    dead port 1/2 on $mux $procmux$187.
+    dead port 1/2 on $mux $procmux$184.
+    dead port 1/2 on $mux $procmux$178.
+    dead port 1/2 on $mux $procmux$175.
+    dead port 1/2 on $mux $procmux$172.
+    dead port 1/2 on $mux $procmux$166.
+    dead port 1/2 on $mux $procmux$163.
+    dead port 1/2 on $mux $procmux$160.
+    dead port 1/2 on $mux $procmux$154.
+    dead port 1/2 on $mux $procmux$151.
+    dead port 1/2 on $mux $procmux$148.
+    dead port 1/2 on $mux $procmux$142.
+    dead port 1/2 on $mux $procmux$139.
+    dead port 1/2 on $mux $procmux$136.
+    dead port 1/2 on $mux $procmux$130.
+    dead port 1/2 on $mux $procmux$127.
+    dead port 1/2 on $mux $procmux$124.
+    dead port 1/2 on $mux $procmux$118.
+    dead port 1/2 on $mux $procmux$115.
+    dead port 1/2 on $mux $procmux$112.
+    dead port 1/2 on $mux $procmux$106.
+    dead port 1/2 on $mux $procmux$103.
+    dead port 1/2 on $mux $procmux$100.
+    dead port 1/2 on $mux $procmux$94.
+    dead port 1/2 on $mux $procmux$91.
+    dead port 1/2 on $mux $procmux$88.
+    dead port 1/2 on $mux $procmux$82.
+    dead port 1/2 on $mux $procmux$79.
+    dead port 1/2 on $mux $procmux$76.
+    dead port 2/2 on $mux $procmux$73.
+    dead port 1/2 on $mux $procmux$69.
+    dead port 1/2 on $mux $procmux$66.
+    dead port 1/2 on $mux $procmux$63.
+    dead port 2/2 on $mux $procmux$60.
+    dead port 1/2 on $mux $procmux$56.
+    dead port 1/2 on $mux $procmux$53.
+    dead port 1/2 on $mux $procmux$50.
+    dead port 2/2 on $mux $procmux$47.
+    dead port 1/2 on $mux $procmux$42.
+    dead port 1/2 on $mux $procmux$39.
+    dead port 1/2 on $mux $procmux$36.
+    dead port 2/2 on $mux $procmux$33.
+    dead port 1/2 on $mux $procmux$28.
+    dead port 1/2 on $mux $procmux$25.
+    dead port 1/2 on $mux $procmux$22.
+    dead port 2/2 on $mux $procmux$19.
+    dead port 1/2 on $mux $procmux$14.
+    dead port 1/2 on $mux $procmux$7.
+    dead port 2/2 on $mux $procmux$607.
+    dead port 2/2 on $mux $procmux$573.
+    dead port 2/2 on $mux $procmux$666.
+    dead port 2/2 on $mux $procmux$659.
+    dead port 2/2 on $mux $procmux$600.
+    dead port 2/2 on $mux $procmux$652.
+    dead port 2/2 on $mux $procmux$597.
+    dead port 2/2 on $mux $procmux$645.
+    dead port 2/2 on $mux $procmux$638.
+    dead port 2/2 on $mux $procmux$594.
+    dead port 2/2 on $mux $procmux$631.
+    dead port 1/2 on $mux $procmux$717.
+    dead port 2/2 on $mux $procmux$588.
+    dead port 2/2 on $mux $procmux$585.
+    dead port 2/2 on $mux $procmux$624.
+    dead port 2/2 on $mux $procmux$582.
+    dead port 2/2 on $mux $procmux$617.
+    dead port 2/2 on $mux $procmux$576.
+    dead port 2/2 on $mux $procmux$610.
+Removed 130 multiplexer ports.
+<suppressed ~472 debug messages>
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 157 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 19 unused cells and 530 unused wires.
+<suppressed ~32 debug messages>
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+3.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~124 debug messages>
+
+3.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+3.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 134 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+3.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$flit_valid ($dff) from module flit_packer (D = $flit_valid$167, Q = \flit_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$723 ($sdff) from module flit_packer (D = $149y, Q = \flit_valid).
+Adding SRST signal on $driver$flit_out ($dff) from module flit_packer (D = $flit_out$168, Q = \flit_out, rval = 528'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$725 ($sdff) from module flit_packer (D = { 16'0000000000000000 \nxt_flit [511:0] }, Q = \flit_out).
+Adding SRST signal on $driver$flit_is_control ($dff) from module flit_packer (D = $flit_is_control$169, Q = \flit_is_control, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$727 ($sdff) from module flit_packer (D = \dec_llcrd, Q = \flit_is_control).
+Adding SRST signal on $driver$flit_is_alldata ($dff) from module flit_packer (D = $flit_is_alldata$170, Q = \flit_is_alldata, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$729 ($sdff) from module flit_packer (D = $151y, Q = \flit_is_alldata).
+Adding SRST signal on $driver$rbuf ($dff) from module flit_packer (D = $procmux$635_Y, Q = \rbuf, rval = 1024'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$731 ($sdff) from module flit_packer (D = { \msg_data [1023:640] \mchunk [511:384] \msg_data [511:0] }, Q = \rbuf).
+Adding SRST signal on $driver$rd_idx ($dff) from module flit_packer (D = $procmux$628_Y, Q = \rd_idx, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$737 ($sdff) from module flit_packer (D = $procmux$570_Y, Q = \rd_idx).
+Adding SRST signal on $driver$rem ($dff) from module flit_packer (D = $procmux$621_Y, Q = \rem, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$745 ($sdff) from module flit_packer (D = $procmux$559_Y, Q = \rem).
+Adding SRST signal on $driver$lat ($dff) from module flit_packer (D = $lat$174, Q = \lat, rval = 1'0).
+Setting constant 0-bit at position 512 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 513 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 514 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 515 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 516 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 517 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 518 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 519 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 520 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 521 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 522 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 523 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 524 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 525 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 526 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+Setting constant 0-bit at position 527 on $auto$ff.cc:337:slice$726 ($sdffe) from module flit_packer.
+
+3.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 17 unused cells and 17 unused wires.
+<suppressed ~18 debug messages>
+
+3.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+<suppressed ~2 debug messages>
+
+3.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~114 debug messages>
+
+3.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+3.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 124 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 123 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+3.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~114 debug messages>
+
+3.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+3.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 123 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+3.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+3.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+3.30. Finished fast OPT passes. (There is nothing left to do.)
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module flit_packer...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== flit_packer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      126 wires
+     7865 wire bits
+       41 public wires
+     4422 public wire bits
+       23 ports
+     1717 port bits
+      123 cells
+        4   $add
+        1   $eq
+        2   $gt
+        7   $le
+       11   $logic_and
+        6   $logic_not
+        4   $logic_or
+       61   $mux
+        1   $ne
+        1   $not
+        3   $reduce_and
+        2   $reduce_bool
+        1   $sdff
+        7   $sdffe
+        7   $shiftx
+        5   $sub
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \flit_packer
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \flit_packer
+Removed 0 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.3. Executing CHECK pass (checking for obvious problems).
+Checking module flit_packer...
+Found and reported 0 problems.
+
+6.4. Executing FLATTEN pass (flatten design).
+
+6.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.6. Executing CHECK pass (checking for obvious problems).
+Checking module flit_packer...
+Found and reported 0 problems.
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 123 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~114 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 123 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+6.9. Executing FSM pass (extract and optimize FSM).
+
+6.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.10. Executing OPT pass (performing simple optimizations).
+
+6.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 123 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~114 debug messages>
+
+6.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+6.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 123 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.10.9. Finished fast OPT passes. (There is nothing left to do.)
+
+6.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 4) from port B of cell flit_packer.$2 ($eq).
+Removed top 3 bits (of 4) from mux cell flit_packer.$5 ($mux).
+Removed top 2 bits (of 4) from port B of cell flit_packer.$62 ($le).
+Removed top 21 bits (of 33) from port B of cell flit_packer.$71 ($shiftx).
+Removed top 31 bits (of 32) from port A of cell flit_packer.$81 ($le).
+Removed top 28 bits (of 32) from port B of cell flit_packer.$81 ($le).
+Removed top 28 bits (of 32) from port A of cell flit_packer.$82 ($add).
+Removed top 31 bits (of 32) from port B of cell flit_packer.$82 ($add).
+Removed top 27 bits (of 32) from port Y of cell flit_packer.$82 ($add).
+Removed top 27 bits (of 32) from port A of cell flit_packer.$83 ($sub).
+Removed top 31 bits (of 32) from port B of cell flit_packer.$83 ($sub).
+Removed top 26 bits (of 32) from port Y of cell flit_packer.$83 ($sub).
+Removed top 30 bits (of 32) from port A of cell flit_packer.$88 ($le).
+Removed top 28 bits (of 32) from port B of cell flit_packer.$88 ($le).
+Removed top 28 bits (of 32) from port A of cell flit_packer.$89 ($add).
+Removed top 30 bits (of 32) from port B of cell flit_packer.$89 ($add).
+Removed top 27 bits (of 32) from port Y of cell flit_packer.$89 ($add).
+Removed top 27 bits (of 32) from port A of cell flit_packer.$90 ($sub).
+Removed top 31 bits (of 32) from port B of cell flit_packer.$90 ($sub).
+Removed top 26 bits (of 32) from port Y of cell flit_packer.$90 ($sub).
+Removed top 30 bits (of 32) from port A of cell flit_packer.$95 ($le).
+Removed top 28 bits (of 32) from port B of cell flit_packer.$95 ($le).
+Removed top 28 bits (of 32) from port A of cell flit_packer.$96 ($add).
+Removed top 30 bits (of 32) from port B of cell flit_packer.$96 ($add).
+Removed top 27 bits (of 32) from port Y of cell flit_packer.$96 ($add).
+Removed top 27 bits (of 32) from port A of cell flit_packer.$97 ($sub).
+Removed top 31 bits (of 32) from port B of cell flit_packer.$97 ($sub).
+Removed top 26 bits (of 32) from port Y of cell flit_packer.$97 ($sub).
+Removed top 31 bits (of 32) from port A of cell flit_packer.$102 ($le).
+Removed top 28 bits (of 32) from port B of cell flit_packer.$102 ($le).
+Removed top 30 bits (of 32) from port A of cell flit_packer.$105 ($le).
+Removed top 28 bits (of 32) from port B of cell flit_packer.$105 ($le).
+Removed top 30 bits (of 32) from port A of cell flit_packer.$108 ($le).
+Removed top 28 bits (of 32) from port B of cell flit_packer.$108 ($le).
+Removed top 2 bits (of 4) from port B of cell flit_packer.$153 ($gt).
+Removed top 1 bits (of 4) from port B of cell flit_packer.$154 ($sub).
+Removed top 1 bits (of 4) from port B of cell flit_packer.$155 ($add).
+Removed top 2 bits (of 4) from port B of cell flit_packer.$158 ($gt).
+Removed top 2 bits (of 4) from port B of cell flit_packer.$159 ($sub).
+Removed top 2 bits (of 3) from mux cell flit_packer.$procmux$701 ($mux).
+Removed top 1 bits (of 4) from mux cell flit_packer.$procmux$714 ($mux).
+Removed top 1 bits (of 2) from port B of cell flit_packer.$auto$simple.cc:214:make_patterns_logic$742 ($ne).
+Removed top 27 bits (of 32) from wire flit_packer.$78y.
+Removed top 27 bits (of 32) from wire flit_packer.$75y.
+Removed top 27 bits (of 32) from wire flit_packer.$72y.
+Removed top 7 bits (of 32) from wire flit_packer.$83y.
+Removed top 7 bits (of 32) from wire flit_packer.$90y.
+Removed top 3 bits (of 4) from wire flit_packer.$5y.
+Removed top 7 bits (of 32) from wire flit_packer.$97y.
+Removed top 1 bits (of 4) from wire flit_packer.$procmux$714_Y.
+
+6.12. Executing PEEPOPT pass (run peephole optimizers).
+shiftadd pattern in flit_packer: shift=$80, add/sub=$96, offset: 384
+shiftadd pattern in flit_packer: shift=$77, add/sub=$89, offset: 256
+shiftadd pattern in flit_packer: shift=$74, add/sub=$82, offset: 128
+shiftpow2 pattern in flit_packer: shift=$71, index=\rd_idx, stride=128, width=128, ways=16
+
+6.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+6.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module flit_packer:
+  creating $macc model for $159 ($sub).
+  creating $macc model for $155 ($add).
+  creating $macc model for $154 ($sub).
+  creating $macc model for $97 ($sub).
+  creating $macc model for $96 ($add).
+  creating $macc model for $90 ($sub).
+  creating $macc model for $89 ($add).
+  creating $macc model for $83 ($sub).
+  creating $macc model for $82 ($add).
+  merging $macc model for $82 into $83.
+  merging $macc model for $89 into $90.
+  merging $macc model for $96 into $97.
+  creating $alu model for $macc $154.
+  creating $alu model for $macc $155.
+  creating $alu model for $macc $159.
+  creating $macc cell for $97: $auto$alumacc.cc:427:replace_macc$762
+  creating $macc cell for $83: $auto$alumacc.cc:427:replace_macc$763
+  creating $macc cell for $90: $auto$alumacc.cc:427:replace_macc$764
+  creating $alu model for $158 ($gt): merged with $159.
+  creating $alu model for $153 ($gt): new $alu
+  creating $alu model for $108 ($le): merged with $159.
+  creating $alu model for $105 ($le): new $alu
+  creating $alu model for $102 ($le): new $alu
+  creating $alu model for $95 ($le): merged with $153.
+  creating $alu model for $88 ($le): new $alu
+  creating $alu model for $81 ($le): new $alu
+  creating $alu model for $62 ($le): merged with $153.
+  creating $alu cell for $81: $auto$alumacc.cc:578:replace_alu$770
+  creating $alu cell for $88: $auto$alumacc.cc:578:replace_alu$779
+  creating $alu cell for $102: $auto$alumacc.cc:578:replace_alu$788
+  creating $alu cell for $105: $auto$alumacc.cc:578:replace_alu$797
+  creating $alu cell for $153, $95, $62: $auto$alumacc.cc:578:replace_alu$806
+  creating $alu cell for $159, $158, $108: $auto$alumacc.cc:578:replace_alu$821
+  creating $alu cell for $155: $auto$alumacc.cc:578:replace_alu$834
+  creating $alu cell for $154: $auto$alumacc.cc:578:replace_alu$837
+  created 8 $alu and 3 $macc cells.
+
+6.15. Executing SHARE pass (SAT-based resource sharing).
+
+6.16. Executing OPT pass (performing simple optimizations).
+
+6.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+<suppressed ~3 debug messages>
+
+6.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 142 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~114 debug messages>
+
+6.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+6.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 142 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 3 unused cells and 12 unused wires.
+<suppressed ~4 debug messages>
+
+6.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~114 debug messages>
+
+6.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+6.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 139 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.17. Executing MEMORY pass.
+
+6.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+<suppressed ~24 debug messages>
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 138 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 137 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$738 ($sdffe) from module flit_packer (D = $procmux$570_Y [1:0], Q = \rd_idx [1:0]).
+Adding EN signal on $auto$ff.cc:337:slice$746 ($sdffe) from module flit_packer (D = $procmux$559_Y [1:0], Q = \rem [1:0]).
+
+6.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 3 unused cells and 9 unused wires.
+<suppressed ~4 debug messages>
+
+6.19.5. Rerunning OPT passes. (Removed registers in this run.)
+
+6.19.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+<suppressed ~1 debug messages>
+
+6.19.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 140 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 139 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.19.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.19.10. Finished fast OPT passes.
+
+6.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 139 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+6.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$858: { $auto$simple.cc:213:make_patterns_logic$739 $auto$simple.cc:213:make_patterns_logic$855 \slot_free }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$852: { $auto$simple.cc:213:make_patterns_logic$741 $auto$simple.cc:213:make_patterns_logic$739 $auto$rtlil.cc:3197:Not$734 \slot_free }
+    Consolidated identical input bits for $mux cell $procmux$704:
+      Old ports: A={ \msg_addr [51:5] \msg_tag }, B={ \msg_poison \msg_addr [51:6] \msg_tag }, Y=\msg_bits [74:12]
+      New ports: A=\msg_addr [51:5], B={ \msg_poison \msg_addr [51:6] }, Y=\msg_bits [74:28]
+      New connections: \msg_bits [27:12] = \msg_tag
+    Consolidated identical input bits for $mux cell $procmux$714:
+      Old ports: A=3'000, B={ 2'10 \be_on }, Y=$auto$wreduce.cc:514:run$760 [2:0]
+      New ports: A=2'00, B={ 1'1 \be_on }, Y={ $auto$wreduce.cc:514:run$760 [2] $auto$wreduce.cc:514:run$760 [0] }
+      New connections: $auto$wreduce.cc:514:run$760 [1] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$133:
+      Old ports: A=492'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B={ $g[127:0]$110 $g[255:128]$107 $g[383:256]$104 21'000000000000000000000 \msg_bits [74:12] 7'0011000 \msg_opcode 1'1 \crd_data_field \crd_req_field \crd_rsp_field }, Y=$nxt_flit[511:20]$115
+      New ports: A=464'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B={ $g[127:0]$110 $g[255:128]$107 $g[383:256]$104 \msg_bits [74:12] \msg_opcode 1'1 \crd_data_field \crd_req_field \crd_rsp_field }, Y={ $nxt_flit[511:20]$115 [491:108] $nxt_flit[511:20]$115 [86:24] $nxt_flit[511:20]$115 [16:0] }
+      New connections: { $nxt_flit[511:20]$115 [107:87] $nxt_flit[511:20]$115 [23:17] } = { 23'00000000000000000000000 $nxt_flit[511:20]$115 [12] $nxt_flit[511:20]$115 [12] 3'000 }
+    Consolidated identical input bits for $mux cell $procmux$570:
+      Old ports: A=4'0011, B={ $155y [3:2] 2'x }, Y=$procmux$570_Y
+      New ports: A=3'001, B={ $155y [3:2] 1'x }, Y={ $procmux$570_Y [3:2] $procmux$570_Y [0] }
+      New connections: $procmux$570_Y [1] = $procmux$570_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$181:
+      Old ports: A=5'00000, B={ 2'10 \sel0 [0] \msg_kind \be_on }, Y=$nxt_flit[7:3]$111
+      New ports: A=4'0000, B={ 1'1 \sel0 [0] \msg_kind \be_on }, Y={ $nxt_flit[7:3]$111 [4] $nxt_flit[7:3]$111 [2:0] }
+      New connections: $nxt_flit[7:3]$111 [3] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$580:
+      Old ports: A={ $154y [3:2] 2'x }, B=4'0000, Y=$procmux$580_Y
+      New ports: A={ $154y [3:2] 1'x }, B=3'000, Y={ $procmux$580_Y [3:2] $procmux$580_Y [0] }
+      New connections: $procmux$580_Y [1] = $procmux$580_Y [0]
+  Optimizing cells in module \flit_packer.
+    Consolidated identical input bits for $mux cell $procmux$288:
+      Old ports: A=$nxt_flit[7:3]$111, B=5'00000, Y=$nxt_flit[7:3]$121
+      New ports: A={ $nxt_flit[7:3]$111 [4] $nxt_flit[7:3]$111 [2:0] }, B=4'0000, Y={ $nxt_flit[7:3]$121 [4] $nxt_flit[7:3]$121 [2:0] }
+      New connections: $nxt_flit[7:3]$121 [3] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$453:
+      Old ports: A=$nxt_flit[511:20]$115 [491:12], B=480'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$nxt_flit[511:20]$125 [491:12]
+      New ports: A={ $nxt_flit[511:20]$115 [491:108] $nxt_flit[511:20]$115 [86:24] $nxt_flit[511:20]$115 [16:12] }, B=452'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y={ $nxt_flit[511:20]$125 [491:108] $nxt_flit[511:20]$125 [86:24] $nxt_flit[511:20]$125 [16:12] }
+      New connections: { $nxt_flit[511:20]$125 [107:87] $nxt_flit[511:20]$125 [23:17] } = { 23'00000000000000000000000 $nxt_flit[511:20]$125 [12] $nxt_flit[511:20]$125 [12] 3'000 }
+  Optimizing cells in module \flit_packer.
+    Consolidated identical input bits for $mux cell $procmux$378:
+      Old ports: A=$nxt_flit[7:3]$121 [3], B=1'0, Y=$nxt_flit[7:3]$131 [3]
+      New connections: $nxt_flit[7:3]$131 [3] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$339:
+      Old ports: A=$nxt_flit[511:20]$125 [107:12], B=96'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$nxt_flit[511:20]$135 [107:12]
+      New ports: A={ $nxt_flit[511:20]$125 [86:24] $nxt_flit[511:20]$125 [16:12] }, B=68'00000000000000000000000000000000000000000000000000000000000000000000, Y={ $nxt_flit[511:20]$135 [86:24] $nxt_flit[511:20]$135 [16:12] }
+      New connections: { $nxt_flit[511:20]$135 [107:87] $nxt_flit[511:20]$135 [23:17] } = { 23'00000000000000000000000 $nxt_flit[511:20]$135 [12] $nxt_flit[511:20]$135 [12] 3'000 }
+  Optimizing cells in module \flit_packer.
+Performed a total of 12 changes.
+
+6.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 138 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.21.6. Executing OPT_SHARE pass.
+
+6.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \flit_packer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~84 debug messages>
+
+6.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \flit_packer.
+Performed a total of 0 changes.
+
+6.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 138 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Removed a total of 0 cells.
+
+6.21.14. Executing OPT_SHARE pass.
+
+6.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+
+6.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+
+6.21.18. Finished fast OPT passes. (There is nothing left to do.)
+
+6.22. Executing TECHMAP pass (map to technology primitives).
+
+6.22.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.22.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \rd_idx (4 bits, unsigned)
+  add 6'000010 (6 bits, unsigned)
+  add \rd_idx (4 bits, unsigned)
+  add \rd_idx (4 bits, unsigned)
+  add 6'000001 (6 bits, unsigned)
+Using extmapper simplemap for cells of type $bmux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$7af24cf7f572852703f08ef7a936c59efa2c57af\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$f85408ed1aa3d09e465edae8a7bf590332ae9f7b\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$5ccf584370207a3ccc3032757a8e590623d4de56\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$constmap:d91bc46fb6e13f544805c4c8fe7ab8bfd5981119$paramod$96ff511a4af02f64380e57c6a566f2a5faf2fea7\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:4ab87ef6c60e8c632012c385181d684f12fa1590$paramod$6b6132d68ccf65a6a13a7d4c1a758f94a5cbbe55\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:9d7723bd94fd54f7ff9e6c64bd1f57cd83299d7b$paramod$4ffcc0b83bb0fe0d9a63b12ec26ff44778026b30\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:262469d741a31b97167fab64e5830fb01bc80b3e$paramod$e53ad66ea2e0791978166caca368bc38b3689f27\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2279 debug messages>
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module flit_packer.
+<suppressed ~47070 debug messages>
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\flit_packer'.
+Computing hashes of 44298 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 41447 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 38878 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 36445 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+Computing hashes of 34013 cells of `\flit_packer'.
+Finding duplicate cells in `\flit_packer'.
+<suppressed ~30855 debug messages>
+Removed a total of 10285 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \flit_packer..
+Removed 22291 unused cells and 561 unused wires.
+<suppressed ~22292 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `flit_packer'. Setting top module to flit_packer.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \flit_packer
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \flit_packer
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== flit_packer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      175 wires
+    45570 wire bits
+       41 public wires
+     4422 public wire bits
+       23 ports
+     1717 port bits
+    11722 cells
+       52   $_AND_
+    10050   $_MUX_
+       33   $_NOT_
+       30   $_OR_
+     1546   $_SDFFE_PN0P_
+        1   $_SDFF_PN0_
+       10   $_XOR_
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module flit_packer...
+Found and reported 0 problems.
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Summary of detected clock domains:
+  4 cells in clk=\clk, en={ }, arst={ }, srst=!\rst_n
+  3336 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$851, arst={ }, srst=!\rst_n
+  1037 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$743, arst={ }, srst=!\rst_n
+  24 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$857, arst={ }, srst=!\rst_n
+  38 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$749, arst={ }, srst=!\rst_n
+  3215 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$735, arst={ }, srst=!\rst_n
+  4068 cells in clk=\clk, en=\slot_free, arst={ }, srst=!\rst_n
+
+7.2. Extracting gate netlist of module `\flit_packer' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by !\rst_n

@@ -1,0 +1,102 @@
+{'tag': 's1_final_run3', 'direction': 0, 'tests': 1, 'failures': 0, 'status': 'PASS'}
+{'tag': 's1_final_run3', 'direction': 1, 'tests': 1, 'failures': 0, 'status': 'PASS'}
+{'tag': 's2_final_run1', 'direction': 0, 'tests': 1, 'failures': 0, 'status': 'PASS'}
+{'tag': 's2_final_run1', 'direction': 1, 'tests': 1, 'failures': 0, 'status': 'PASS'}
+{'tag': 's2_final_run2', 'direction': 0, 'tests': 1, 'failures': 1, 'status': 'FAIL'}
+{'tag': 's2_final_run2', 'direction': 1, 'tests': 1, 'failures': 1, 'status': 'FAIL'}
+{'tag': 's3_final_run3', 'direction': 0, 'tests': 1, 'failures': 0, 'status': 'PASS'}
+{'tag': 's3_final_run3', 'direction': 1, 'tests': 1, 'failures': 0, 'status': 'PASS'}
+frozen flit_packer D0 seed=1234 PASS tests=21
+frozen flit_packer D0 seed=1235 PASS tests=21
+frozen flit_packer D0 seed=1236 PASS tests=21
+frozen flit_packer D0 seed=1237 PASS tests=21
+frozen flit_packer D0 seed=1238 PASS tests=21
+frozen flit_packer D0 seed=1239 PASS tests=21
+frozen flit_packer D0 seed=1240 PASS tests=21
+frozen flit_packer D0 seed=1241 PASS tests=21
+frozen flit_packer D0 seed=1242 PASS tests=21
+frozen flit_packer D0 seed=1243 PASS tests=21
+frozen flit_packer D1 seed=1234 PASS tests=21
+frozen flit_packer D1 seed=1235 PASS tests=21
+frozen flit_packer D1 seed=1236 PASS tests=21
+frozen flit_packer D1 seed=1237 PASS tests=21
+frozen flit_packer D1 seed=1238 PASS tests=21
+frozen flit_packer D1 seed=1239 PASS tests=21
+frozen flit_packer D1 seed=1240 PASS tests=21
+frozen flit_packer D1 seed=1241 PASS tests=21
+frozen flit_packer D1 seed=1242 PASS tests=21
+frozen flit_packer D1 seed=1243 PASS tests=21
+frozen credit_tracker D0 seed=1234 PASS tests=10
+frozen credit_tracker D0 seed=1235 PASS tests=10
+frozen credit_tracker D0 seed=1236 PASS tests=10
+frozen credit_tracker D0 seed=1237 PASS tests=10
+frozen credit_tracker D0 seed=1238 PASS tests=10
+frozen credit_tracker D0 seed=1239 PASS tests=10
+frozen credit_tracker D0 seed=1240 PASS tests=10
+frozen credit_tracker D0 seed=1241 PASS tests=10
+frozen credit_tracker D0 seed=1242 PASS tests=10
+frozen credit_tracker D0 seed=1243 PASS tests=10
+frozen credit_tracker D1 seed=1234 PASS tests=10
+frozen credit_tracker D1 seed=1235 PASS tests=10
+frozen credit_tracker D1 seed=1236 PASS tests=10
+frozen credit_tracker D1 seed=1237 PASS tests=10
+frozen credit_tracker D1 seed=1238 PASS tests=10
+frozen credit_tracker D1 seed=1239 PASS tests=10
+frozen credit_tracker D1 seed=1240 PASS tests=10
+frozen credit_tracker D1 seed=1241 PASS tests=10
+frozen credit_tracker D1 seed=1242 PASS tests=10
+frozen credit_tracker D1 seed=1243 PASS tests=10
+assertions flit_packer D0 seed=None PASS tests=None
+assertions flit_packer D1 seed=None PASS tests=None
+assertions credit_tracker D0 seed=None PASS tests=None
+assertions credit_tracker D1 seed=None PASS tests=None
+corner credit_tracker D0 seed=1234 PASS tests=1
+corner credit_tracker D1 seed=1234 PASS tests=1
+Repair validation: 46 / 46 groups pass
+frozen flit_packer D0 seed=1234 PASS tests=21
+frozen flit_packer D0 seed=1235 PASS tests=21
+frozen flit_packer D0 seed=1236 PASS tests=21
+frozen flit_packer D0 seed=1237 PASS tests=21
+frozen flit_packer D0 seed=1238 PASS tests=21
+frozen flit_packer D0 seed=1239 PASS tests=21
+frozen flit_packer D0 seed=1240 PASS tests=21
+frozen flit_packer D0 seed=1241 PASS tests=21
+frozen flit_packer D0 seed=1242 PASS tests=21
+frozen flit_packer D0 seed=1243 PASS tests=21
+frozen flit_packer D1 seed=1234 PASS tests=21
+frozen flit_packer D1 seed=1235 PASS tests=21
+frozen flit_packer D1 seed=1236 PASS tests=21
+frozen flit_packer D1 seed=1237 PASS tests=21
+frozen flit_packer D1 seed=1238 PASS tests=21
+frozen flit_packer D1 seed=1239 PASS tests=21
+frozen flit_packer D1 seed=1240 PASS tests=21
+frozen flit_packer D1 seed=1241 PASS tests=21
+frozen flit_packer D1 seed=1242 PASS tests=21
+frozen flit_packer D1 seed=1243 PASS tests=21
+frozen credit_tracker D0 seed=1234 PASS tests=10
+frozen credit_tracker D0 seed=1235 PASS tests=10
+frozen credit_tracker D0 seed=1236 PASS tests=10
+frozen credit_tracker D0 seed=1237 PASS tests=10
+frozen credit_tracker D0 seed=1238 PASS tests=10
+frozen credit_tracker D0 seed=1239 PASS tests=10
+frozen credit_tracker D0 seed=1240 PASS tests=10
+frozen credit_tracker D0 seed=1241 PASS tests=10
+frozen credit_tracker D0 seed=1242 PASS tests=10
+frozen credit_tracker D0 seed=1243 PASS tests=10
+frozen credit_tracker D1 seed=1234 PASS tests=10
+frozen credit_tracker D1 seed=1235 PASS tests=10
+frozen credit_tracker D1 seed=1236 PASS tests=10
+frozen credit_tracker D1 seed=1237 PASS tests=10
+frozen credit_tracker D1 seed=1238 PASS tests=10
+frozen credit_tracker D1 seed=1239 PASS tests=10
+frozen credit_tracker D1 seed=1240 PASS tests=10
+frozen credit_tracker D1 seed=1241 PASS tests=10
+frozen credit_tracker D1 seed=1242 PASS tests=10
+frozen credit_tracker D1 seed=1243 PASS tests=10
+assertions flit_packer D0 seed=None PASS tests=None
+assertions flit_packer D1 seed=None PASS tests=None
+assertions credit_tracker D0 seed=None PASS tests=None
+assertions credit_tracker D1 seed=None PASS tests=None
+corner credit_tracker D0 seed=1234 PASS tests=1
+corner credit_tracker D1 seed=1234 PASS tests=1
+Baseline validation: 46 / 46 groups pass

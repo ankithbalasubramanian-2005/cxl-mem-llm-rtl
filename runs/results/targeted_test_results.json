@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "s1_final_run3",
+    "direction": 0,
+    "status": "PASS",
+    "returncode": 0,
+    "output": "DIRECTION=0 expected=192,192 observed=192,192\nPASS targeted saturation/drain test\n/workspace/work/submission/evidence/credit_saturation_tb.sv:31: $finish called at 2410000 (1ps)\n"
+  },
+  {
+    "tag": "s1_final_run3",
+    "direction": 1,
+    "status": "PASS",
+    "returncode": 0,
+    "output": "DIRECTION=1 expected=192,192 observed=192,192\nPASS targeted saturation/drain test\n/workspace/work/submission/evidence/credit_saturation_tb.sv:31: $finish called at 2410000 (1ps)\n"
+  },
+  {
+    "tag": "s2_final_run1",
+    "direction": 0,
+    "status": "PASS",
+    "returncode": 0,
+    "output": "DIRECTION=0 expected=192,192 observed=192,192\nPASS targeted saturation/drain test\n/workspace/work/submission/evidence/credit_saturation_tb.sv:31: $finish called at 2410000 (1ps)\n"
+  },
+  {
+    "tag": "s2_final_run1",
+    "direction": 1,
+    "status": "PASS",
+    "returncode": 0,
+    "output": "DIRECTION=1 expected=192,192 observed=192,192\nPASS targeted saturation/drain test\n/workspace/work/submission/evidence/credit_saturation_tb.sv:31: $finish called at 2410000 (1ps)\n"
+  },
+  {
+    "tag": "s2_final_run2",
+    "direction": 0,
+    "status": "FAIL",
+    "returncode": 1,
+    "output": "DIRECTION=0 expected=192,192 observed=191,191\nFATAL: /workspace/work/submission/evidence/credit_saturation_tb.sv:29: Pending-credit saturation/drain ordering violates section 8.12\n       Time: 2410000  Scope: credit_saturation_tb\n"
+  },
+  {
+    "tag": "s2_final_run2",
+    "direction": 1,
+    "status": "FAIL",
+    "returncode": 1,
+    "output": "DIRECTION=1 expected=192,192 observed=191,191\nFATAL: /workspace/work/submission/evidence/credit_saturation_tb.sv:29: Pending-credit saturation/drain ordering violates section 8.12\n       Time: 2410000  Scope: credit_saturation_tb\n"
+  },
+  {
+    "tag": "s3_final_run3",
+    "direction": 0,
+    "status": "PASS",
+    "returncode": 0,
+    "output": "DIRECTION=0 expected=192,192 observed=192,192\nPASS targeted saturation/drain test\n/workspace/work/submission/evidence/credit_saturation_tb.sv:31: $finish called at 2410000 (1ps)\n"
+  },
+  {
+    "tag": "s3_final_run3",
+    "direction": 1,
+    "status": "PASS",
+    "returncode": 0,
+    "output": "DIRECTION=1 expected=192,192 observed=192,192\nPASS targeted saturation/drain test\n/workspace/work/submission/evidence/credit_saturation_tb.sv:31: $finish called at 2410000 (1ps)\n"
+  }
+]

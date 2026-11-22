@@ -1,0 +1,37 @@
+{
+  "overall": "PASS",
+  "checks": {
+    "protected_RTL_and_judge_sources_unchanged": true,
+    "uploaded_original_orchestrator_sources_unchanged": true,
+    "repair_40_groups_620_frozen_tests_pass": true,
+    "repair_all_four_assertion_groups_pass": true,
+    "repair_both_golden_corner_tests_pass": true,
+    "repair_four_synthesis_configs_pass": true,
+    "repair_synthesis_uses_recorded_candidate_hashes": true,
+    "both_VCDs_confirm_original_191_repaired_192": true,
+    "original_acceptance_counts_stay_4_3_2_of_9": true,
+    "enhanced_loop_rejects_original_despite_functional_pass": true,
+    "enhanced_loop_accepts_manually_repaired_fixture": true,
+    "fully_passing_module_freeze_is_enforced": true,
+    "missing_compiler_stops_without_acceptance": true,
+    "published_replays_match_final_loop_source": true,
+    "published_replays_make_no_live_model_calls": true,
+    "six_focused_guard_tests_pass": true,
+    "baseline_pending_is_explicit": true,
+    "integrated_Word_contains_twelve_figures": true,
+    "PDF_contains_new_sections_and_twelve_captions": true
+  },
+  "summary": {
+    "protected_RTL_judge_files": 33,
+    "original_orchestrator_source_files": 17,
+    "repair_frozen_test_executions": 620,
+    "repair_synthesis_pass": 4,
+    "offline_accepting_replays": 2,
+    "missing_tool_replay": "BLOCKED_BY_TOOL",
+    "guard_tests": 6,
+    "external_model_calls_in_replays": 0,
+    "baseline": "pending original reference RTL",
+    "pdf_pages": 29,
+    "Word_figures": 12
+  }
+}

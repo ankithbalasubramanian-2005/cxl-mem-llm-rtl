@@ -1,0 +1,48 @@
+[
+  {
+    "iteration": 0,
+    "mode": "offline_fixture_replay",
+    "model": "offline fixture; not an LLM-generated repair",
+    "accepted": false,
+    "blocked": false,
+    "ignored_changes_to_frozen_modules": [],
+    "module_states": {
+      "flit_packer": {
+        "passed": true,
+        "failed_checks": 0,
+        "reused": false,
+        "sha256": "e53e04845913eee57086f2f4d496a8425522460e6861cf44f24143da8bd90ef6"
+      },
+      "credit_tracker": {
+        "passed": false,
+        "failed_checks": 2,
+        "reused": false,
+        "sha256": "c9abe4ee44f139fc6856fb3bf859731fa2edf21e9537c74edf6e1373e3e9f815"
+      }
+    }
+  },
+  {
+    "iteration": 1,
+    "mode": "offline_fixture_replay",
+    "model": "offline fixture; not an LLM-generated repair",
+    "accepted": true,
+    "blocked": false,
+    "ignored_changes_to_frozen_modules": [
+      "flit_packer"
+    ],
+    "module_states": {
+      "flit_packer": {
+        "passed": true,
+        "failed_checks": 0,
+        "reused": true,
+        "sha256": "e53e04845913eee57086f2f4d496a8425522460e6861cf44f24143da8bd90ef6"
+      },
+      "credit_tracker": {
+        "passed": true,
+        "failed_checks": 0,
+        "reused": false,
+        "sha256": "12a86f859688fdc0f1943c63e0983bf87dfde9e32cf2f8790905727fefea4803"
+      }
+    }
+  }
+]

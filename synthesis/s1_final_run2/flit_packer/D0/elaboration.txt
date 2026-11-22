@@ -1,0 +1,28 @@
+
+5. Printing statistics.
+
+=== flit_packer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      164 wires
+     6281 wire bits
+       43 public wires
+     2823 public wire bits
+       23 ports
+     1717 port bits
+      137 cells
+        4   $eq
+        6   $ge
+        2   $gt
+        3   $logic_and
+        3   $logic_not
+        2   $logic_or
+      106   $mux
+        1   $ne
+        1   $reduce_and
+        2   $reduce_bool
+        1   $sdff
+        5   $sdffe
+        1   $sub
+

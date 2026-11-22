@@ -1,0 +1,8 @@
+{
+  "yosys": "/workspace/work/tools-venv/bin/yowasp-yosys",
+  "timeout": 120,
+  "memory_mb": 3072,
+  "out": "/workspace/work/submission/synthesis_diagnostics/unroll8000",
+  "filter": "s3_final_run3/flit_packer",
+  "unroll_limit": 8000
+}

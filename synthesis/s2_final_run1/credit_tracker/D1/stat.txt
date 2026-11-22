@@ -1,0 +1,23 @@
+10. Printing statistics.
+
+=== credit_tracker ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      540 wires
+      965 wire bits
+       20 public wires
+       95 public wire bits
+       18 ports
+       65 port bits
+      617 cells
+      211   $_AND_
+      144   $_NAND_
+       40   $_NOR_
+       47   $_NOT_
+       72   $_OR_
+       28   $_SDFF_PN0_
+        2   $_SDFF_PN1_
+       55   $_XNOR_
+       18   $_XOR_
+

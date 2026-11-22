@@ -1,0 +1,101 @@
+[
+  {
+    "strategy": 1,
+    "run": 1,
+    "tag": "s1_v32_run1",
+    "iterations": 15,
+    "logged_converged": false,
+    "best_packer_failures": 20,
+    "best_tracker_failures": 0,
+    "llm_minutes": 116.0217,
+    "selected_matches_final_passing": null
+  },
+  {
+    "strategy": 1,
+    "run": 2,
+    "tag": "s1_final_run2",
+    "iterations": 15,
+    "logged_converged": false,
+    "best_packer_failures": 36,
+    "best_tracker_failures": 0,
+    "llm_minutes": 51.8817,
+    "selected_matches_final_passing": null
+  },
+  {
+    "strategy": 1,
+    "run": 3,
+    "tag": "s1_final_run3",
+    "iterations": 11,
+    "logged_converged": true,
+    "best_packer_failures": 0,
+    "best_tracker_failures": 0,
+    "llm_minutes": 29.905,
+    "selected_matches_final_passing": true
+  },
+  {
+    "strategy": 2,
+    "run": 1,
+    "tag": "s2_final_run1",
+    "iterations": 6,
+    "logged_converged": true,
+    "best_packer_failures": 0,
+    "best_tracker_failures": 0,
+    "llm_minutes": 18.1117,
+    "selected_matches_final_passing": true
+  },
+  {
+    "strategy": 2,
+    "run": 2,
+    "tag": "s2_final_run2",
+    "iterations": 13,
+    "logged_converged": true,
+    "best_packer_failures": 0,
+    "best_tracker_failures": 0,
+    "llm_minutes": 59.885,
+    "selected_matches_final_passing": true
+  },
+  {
+    "strategy": 2,
+    "run": 3,
+    "tag": "s2_final_run3",
+    "iterations": 15,
+    "logged_converged": false,
+    "best_packer_failures": 38,
+    "best_tracker_failures": 0,
+    "llm_minutes": 39.0717,
+    "selected_matches_final_passing": null
+  },
+  {
+    "strategy": 3,
+    "run": 1,
+    "tag": "s3_final_run1",
+    "iterations": 15,
+    "logged_converged": false,
+    "best_packer_failures": 26,
+    "best_tracker_failures": 12,
+    "llm_minutes": 96.1183,
+    "selected_matches_final_passing": null
+  },
+  {
+    "strategy": 3,
+    "run": 2,
+    "tag": "s3_final_run2",
+    "iterations": 15,
+    "logged_converged": false,
+    "best_packer_failures": 30,
+    "best_tracker_failures": 0,
+    "llm_minutes": 56.48,
+    "selected_matches_final_passing": null
+  },
+  {
+    "strategy": 3,
+    "run": 3,
+    "tag": "s3_final_run3",
+    "iterations": 14,
+    "logged_converged": true,
+    "best_packer_failures": 0,
+    "best_tracker_failures": 0,
+    "llm_minutes": 56.2617,
+    "selected_matches_final_passing": true
+  }
+]

@@ -1,0 +1,333 @@
+$date
+	Sat Nov 14 14:44:09 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module credit_repair_wave_tb $end
+$var wire 8 ! returned_credits [7:0] $end
+$var wire 7 " before_tx_credits_1 [6:0] $end
+$var wire 7 # before_tx_credits_0 [6:0] $end
+$var wire 8 $ before_pend_1 [7:0] $end
+$var wire 8 % before_pend_0 [7:0] $end
+$var wire 4 & before_crd_rsp_field [3:0] $end
+$var wire 4 ' before_crd_req_field [3:0] $end
+$var wire 1 ( before_crd_pending $end
+$var wire 4 ) before_crd_data_field [3:0] $end
+$var wire 2 * before_can_send [1:0] $end
+$var wire 7 + after_tx_credits_1 [6:0] $end
+$var wire 7 , after_tx_credits_0 [6:0] $end
+$var wire 8 - after_pend_1 [7:0] $end
+$var wire 8 . after_pend_0 [7:0] $end
+$var wire 4 / after_crd_rsp_field [3:0] $end
+$var wire 4 0 after_crd_req_field [3:0] $end
+$var wire 1 1 after_crd_pending $end
+$var wire 4 2 after_crd_data_field [3:0] $end
+$var wire 2 3 after_can_send [1:0] $end
+$var parameter 32 4 DIRECTION $end
+$var reg 2 5 buf_free [1:0] $end
+$var reg 1 6 clk $end
+$var reg 1 7 crd_taken $end
+$var reg 8 8 expected_pending [7:0] $end
+$var reg 1 9 rst_n $end
+$var reg 1 : rx_crd_valid $end
+$var reg 4 ; rx_datacrd [3:0] $end
+$var reg 4 < rx_reqcrd [3:0] $end
+$var reg 4 = rx_rspcrd [3:0] $end
+$var reg 2 > tx_send [1:0] $end
+$var integer 32 ? expected_next [31:0] $end
+$scope function returned_value $end
+$upscope $end
+$scope module after_dut $end
+$var wire 2 @ buf_free [1:0] $end
+$var wire 1 6 clk $end
+$var wire 4 A crd_data_field [3:0] $end
+$var wire 1 1 crd_pending $end
+$var wire 4 B crd_req_field [3:0] $end
+$var wire 4 C crd_rsp_field [3:0] $end
+$var wire 1 7 crd_taken $end
+$var wire 8 D pend_0 [7:0] $end
+$var wire 8 E pend_1 [7:0] $end
+$var wire 1 9 rst_n $end
+$var wire 1 : rx_crd_valid $end
+$var wire 4 F rx_datacrd [3:0] $end
+$var wire 4 G rx_reqcrd [3:0] $end
+$var wire 4 H rx_rspcrd [3:0] $end
+$var wire 7 I tx_credits_0 [6:0] $end
+$var wire 7 J tx_credits_1 [6:0] $end
+$var wire 2 K tx_send [1:0] $end
+$var wire 2 L can_send [1:0] $end
+$var parameter 32 M CREDIT_MAX $end
+$var parameter 32 N DIRECTION $end
+$var parameter 32 O PEND_MAX $end
+$var parameter 32 P RX_DEPTH $end
+$var reg 4 Q data_field_c [3:0] $end
+$var reg 8 R pend0_val [7:0] $end
+$var reg 8 S pend1_val [7:0] $end
+$var reg 9 T pend_add_0 [8:0] $end
+$var reg 9 U pend_add_1 [8:0] $end
+$var reg 4 V req_field_c [3:0] $end
+$var reg 4 W rsp_field_c [3:0] $end
+$var reg 9 X snd_next_0 [8:0] $end
+$var reg 9 Y snd_next_1 [8:0] $end
+$scope function dec_credit $end
+$upscope $end
+$scope function enc_credit $end
+$upscope $end
+$upscope $end
+$scope module before_dut $end
+$var wire 2 Z buf_free [1:0] $end
+$var wire 1 6 clk $end
+$var wire 1 ( crd_pending $end
+$var wire 4 [ crd_req_field [3:0] $end
+$var wire 4 \ crd_rsp_field [3:0] $end
+$var wire 1 7 crd_taken $end
+$var wire 8 ] pend_0 [7:0] $end
+$var wire 8 ^ pend_1 [7:0] $end
+$var wire 1 9 rst_n $end
+$var wire 1 : rx_crd_valid $end
+$var wire 4 _ rx_datacrd [3:0] $end
+$var wire 4 ` rx_reqcrd [3:0] $end
+$var wire 4 a rx_rspcrd [3:0] $end
+$var wire 7 b tx_credits_0 [6:0] $end
+$var wire 7 c tx_credits_1 [6:0] $end
+$var wire 2 d tx_send [1:0] $end
+$var wire 4 e crd_data_field [3:0] $end
+$var wire 2 f can_send [1:0] $end
+$var parameter 32 g CREDIT_MAX $end
+$var parameter 32 h DIRECTION $end
+$var parameter 32 i PEND_MAX $end
+$var parameter 32 j RX_DEPTH $end
+$var reg 4 k data_field_c [3:0] $end
+$var reg 8 l pend0_val [7:0] $end
+$var reg 8 m pend1_val [7:0] $end
+$var reg 9 n pend_add_0 [8:0] $end
+$var reg 9 o pend_add_1 [8:0] $end
+$var reg 4 p req_field_c [3:0] $end
+$var reg 4 q rsp_field_c [3:0] $end
+$var reg 9 r snd_next_0 [8:0] $end
+$var reg 9 s snd_next_1 [8:0] $end
+$scope function dec_credit $end
+$upscope $end
+$scope function enc_credit $end
+$upscope $end
+$upscope $end
+$scope task tick $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#2360000
+$dumpon
+b0 s
+b0 r
+b1111 q
+b0 p
+b11111100 o
+b11111100 n
+b11111011 m
+b11111011 l
+b1111 k
+b0 f
+b1111 e
+b0 d
+b0 c
+b0 b
+b0 a
+b0 `
+b0 _
+b11111011 ^
+b11111011 ]
+b1111 \
+b0 [
+b11 Z
+b0 Y
+b0 X
+b1111 W
+b0 V
+b11111100 U
+b11111100 T
+b11111011 S
+b11111011 R
+b1111 Q
+b0 L
+b0 K
+b0 J
+b0 I
+b0 H
+b0 G
+b0 F
+b11111011 E
+b11111011 D
+b1111 C
+b0 B
+b1111 A
+b11 @
+b11111011 ?
+b0 >
+b0 =
+b0 <
+b0 ;
+0:
+19
+b11111011 8
+07
+06
+b11 5
+b0 3
+b1111 2
+11
+b0 0
+b1111 /
+b11111011 .
+b11111011 -
+b0 ,
+b0 +
+b0 *
+b1111 )
+1(
+b0 '
+b1111 &
+b11111011 %
+b11111011 $
+b0 #
+b0 "
+b0 !
+$end
+#2365000
+b11111101 o
+b11111101 n
+b11111100 m
+b11111100 l
+b11111101 U
+b11111101 T
+b11111100 S
+b11111100 R
+b11111100 $
+b11111100 ^
+b11111100 %
+b11111100 ]
+b11111100 -
+b11111100 E
+b11111100 .
+b11111100 D
+b11111100 8
+b11111100 ?
+16
+#2370000
+06
+#2375000
+b11111110 U
+b11111110 T
+b11111101 S
+b11111101 R
+b11111110 o
+b11111110 n
+b11111101 m
+b11111101 l
+b11111101 8
+b11111101 -
+b11111101 E
+b11111101 .
+b11111101 D
+b11111101 $
+b11111101 ^
+b11111101 %
+b11111101 ]
+b11111101 ?
+16
+#2380000
+06
+#2385000
+b11111111 o
+b11111111 n
+b11111110 m
+b11111110 l
+b11111111 U
+b11111111 T
+b11111110 S
+b11111110 R
+b11111110 $
+b11111110 ^
+b11111110 %
+b11111110 ]
+b11111110 -
+b11111110 E
+b11111110 .
+b11111110 D
+b11111110 8
+b11111110 ?
+16
+#2390000
+06
+#2395000
+b100000000 U
+b100000000 T
+b11111111 S
+b11111111 R
+b100000000 o
+b100000000 n
+b11111111 m
+b11111111 l
+b11111111 8
+b11111111 -
+b11111111 E
+b11111111 .
+b11111111 D
+b11111111 $
+b11111111 ^
+b11111111 %
+b11111111 ]
+b11111111 ?
+16
+#2400000
+b1000000 !
+b11000000 U
+b11000000 T
+17
+06
+#2405000
+b11000000 o
+b11000000 n
+b10111111 m
+b10111111 l
+b10000001 U
+b10000001 T
+b11000000 S
+b11000000 R
+b10111111 $
+b10111111 ^
+b10111111 %
+b10111111 ]
+b11000000 -
+b11000000 E
+b11000000 .
+b11000000 D
+b11000000 8
+b11000000 ?
+16
+#2410000
+b0 !
+b11000000 U
+b11000000 T
+b10111111 o
+b10111111 n
+b0 5
+b0 @
+b0 Z
+07
+06
+#2415000
+16
+#2420000
+06
+#2425000
+16
+#2430000
+06
+#2435000
+16
+#2440000
+06

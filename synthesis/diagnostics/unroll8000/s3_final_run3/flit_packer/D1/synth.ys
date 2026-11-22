@@ -1,0 +1,13 @@
+read_slang -j 1 input.sv --top flit_packer -G DIRECTION=1 --unroll-limit 8000
+proc
+opt
+check -assert
+tee -o elaboration.txt stat
+synth -flatten -noabc -top flit_packer
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean
+check -assert
+tee -o stat.json stat -json
+tee -o stat.txt stat
+tee -o ltp.txt ltp -noff
+write_verilog -noattr netlist.v

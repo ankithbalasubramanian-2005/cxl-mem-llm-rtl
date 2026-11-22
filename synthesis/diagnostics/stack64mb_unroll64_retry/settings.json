@@ -1,0 +1,8 @@
+{
+  "yosys": "/workspace/work/tools-venv/bin/python /workspace/work/submission/verification/yowasp_larger_stack.py",
+  "timeout": 120,
+  "memory_mb": 3072,
+  "out": "/workspace/work/submission/synthesis_diagnostics/stack64mb_unroll64_retry",
+  "filter": "s3_final_run3/flit_packer",
+  "unroll_limit": 64
+}

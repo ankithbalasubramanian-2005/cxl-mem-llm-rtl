@@ -1,0 +1,25 @@
+11. Executing LTP pass (find longest path).
+
+Longest topological path in flit_packer (length=20):
+    0: \msg_opcode [3]
+    1: $abc$18041$new_n42 (via $abc$18041$blif$18041$5)
+    2: $abc$18041$new_n55 (via $abc$18041$blif$18041$18)
+    3: $abc$18041$new_n56 (via $abc$18041$blif$18041$19)
+    4: $abc$18041$auto$simplemap.cc:277:simplemap_eqne$5684 (via $abc$18041$blif$18041$20)
+    5: $196y (via $abc$18049$blif$18049$3)
+    6: $abc$18044$new_n55 (via $abc$18044$blif$18044$14)
+    7: $abc$18044$new_n57 (via $abc$18044$blif$18044$16)
+    8: $auto$alumacc.cc:578:replace_alu$1554.P [2] (via $abc$18044$blif$18044$18)
+    9: $abc$18043$techmap$auto$alumacc.cc:578:replace_alu$1554.lcu.$/share/techmap.v:240$or$17279_Y (via $abc$18044$blif$18044$29)
+   10: $abc$18043$auto$simplemap.cc:148:simplemap_reduce$2075[1] (via $abc$18044$blif$18044$38)
+   11: $abc$18043$new_n2091 (via $abc$18043$blif$18043$40)
+   12: $abc$18043$new_n2092 (via $abc$18043$blif$18043$41)
+   13: $abc$18043$new_n2094 (via $abc$18043$blif$18043$43)
+   14: $abc$18043$new_n2097 (via $abc$18043$blif$18043$46)
+   15: $abc$18043$new_n2100 (via $abc$18043$blif$18043$49)
+   16: $abc$18043$new_n2104 (via $abc$18043$blif$18043$53)
+   17: $abc$18043$new_n2105 (via $abc$18043$blif$18043$54)
+   18: $abc$18043$new_n2106 (via $abc$18043$blif$18043$55)
+   19: $abc$18043$new_n2121 (via $abc$18043$blif$18043$70)
+   20: \flit_next [511] (via $abc$18043$blif$18043$71)
+   ff: \flit_out [511] (via $auto$ff.cc:337:slice$17257)

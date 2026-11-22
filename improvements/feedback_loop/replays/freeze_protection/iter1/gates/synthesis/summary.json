@@ -1,0 +1,36 @@
+[
+  {
+    "tag": "candidate",
+    "module": "credit_tracker",
+    "rtl": "rtl/candidate/credit_tracker.sv",
+    "sha256": "12a86f859688fdc0f1943c63e0983bf87dfde9e32cf2f8790905727fefea4803",
+    "direction": 0,
+    "status": "PASS",
+    "phase": "synthesis",
+    "cells": 450,
+    "flipflops": 30,
+    "latches": 0,
+    "logic_depth": 28,
+    "seconds": 0.51,
+    "peak_rss_mb": 171.4,
+    "log": "candidate/credit_tracker/D0/yosys.log",
+    "error": ""
+  },
+  {
+    "tag": "candidate",
+    "module": "credit_tracker",
+    "rtl": "rtl/candidate/credit_tracker.sv",
+    "sha256": "12a86f859688fdc0f1943c63e0983bf87dfde9e32cf2f8790905727fefea4803",
+    "direction": 1,
+    "status": "PASS",
+    "phase": "synthesis",
+    "cells": 450,
+    "flipflops": 30,
+    "latches": 0,
+    "logic_depth": 28,
+    "seconds": 0.76,
+    "peak_rss_mb": 164.7,
+    "log": "candidate/credit_tracker/D1/yosys.log",
+    "error": ""
+  }
+]

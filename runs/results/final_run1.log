@@ -1,0 +1,26 @@
+nohup: ignoring input
+Free requests left today: 50
+[s2_final_run1] iter 0: syntax  scores=None  (feedback 463 chars)
+[s2_final_run1] iter 1: judge:mismatch  scores={'flit_packer': 35, 'credit_tracker': 20}  (feedback 6049 chars)
+[s2_final_run1] iter 2: judge:mismatch  scores={'flit_packer': 18, 'credit_tracker': 12}  (feedback 6071 chars)
+[s2_final_run1] iter 3: judge:mismatch  scores={'flit_packer': 18, 'credit_tracker': 2}  (feedback 5540 chars)
+[s2_final_run1] iter 4: judge:mismatch  scores={'flit_packer': 4, 'credit_tracker': 0}  (feedback 1148 chars)
+[s2_final_run1] iter 5: pass  scores={'flit_packer': 0, 'credit_tracker': 0}  (feedback 0 chars)
+[s2_final_run1] RESULT: converged after 6 iteration(s); best scores: {'flit_packer': 0, 'credit_tracker': 0}
+Free requests left today: 45
+[s3_final_run1] iter 0: syntax  scores=None  (feedback 439 chars)
+[s3_final_run1] iter 1: judge:mismatch  scores={'flit_packer': 37, 'credit_tracker': 12}  (feedback 6701 chars)
+[s3_final_run1] iter 2: judge:mismatch  scores={'flit_packer': 32, 'credit_tracker': 12}  (feedback 6125 chars)
+[s3_final_run1] iter 3: judge:mismatch  scores={'flit_packer': 30, 'credit_tracker': 30}  (feedback 3789 chars)
+[s3_final_run1] iter 4: judge:mismatch  scores={'flit_packer': 28, 'credit_tracker': 30}  (feedback 3265 chars)
+[s3_final_run1] iter 5: judge:mismatch  scores={'flit_packer': 28, 'credit_tracker': 30}  (feedback 3265 chars)
+[s3_final_run1] iter 6: judge:mismatch  scores={'flit_packer': 38, 'credit_tracker': 12}  (feedback 3305 chars)
+[s3_final_run1] iter 7: judge:mismatch  scores={'flit_packer': 28, 'credit_tracker': 30}  (feedback 3265 chars)
+[s3_final_run1] iter 8: judge:mismatch  scores={'flit_packer': 28, 'credit_tracker': 30}  (feedback 3265 chars)
+[s3_final_run1] iter 9: judge:mismatch  scores={'flit_packer': 26, 'credit_tracker': 30}  (feedback 2442 chars)
+[s3_final_run1] iter 10: judge:mismatch  scores={'flit_packer': 26, 'credit_tracker': 30}  (feedback 2442 chars)
+[s3_final_run1] iter 11: judge:mismatch  scores={'flit_packer': 26, 'credit_tracker': 12}  (feedback 3801 chars)
+[s3_final_run1] iter 12: judge:mismatch  scores={'flit_packer': 36, 'credit_tracker': 30}  (feedback 5498 chars)
+[s3_final_run1] iter 13: judge:mismatch  scores={'flit_packer': 38, 'credit_tracker': 12}  (feedback 3305 chars)
+[s3_final_run1] iter 14: judge:mismatch  scores={'flit_packer': 28, 'credit_tracker': 30}  (feedback 4159 chars)
+[s3_final_run1] RESULT: max_iter after 15 iteration(s); best scores: {'flit_packer': 26, 'credit_tracker': 12}

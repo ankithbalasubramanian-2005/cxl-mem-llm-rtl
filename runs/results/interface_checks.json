@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "s1_final_run2",
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  },
+  {
+    "tag": "s1_final_run3",
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  },
+  {
+    "tag": "s1_v32_run1",
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  },
+  {
+    "tag": "s2_final_run1",
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  },
+  {
+    "tag": "s2_final_run2",
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  },
+  {
+    "tag": "s2_final_run3",
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  },
+  {
+    "tag": "s3_final_run1",
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  },
+  {
+    "tag": "s3_final_run2",
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  },
+  {
+    "tag": "s3_final_run3",
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  }
+]

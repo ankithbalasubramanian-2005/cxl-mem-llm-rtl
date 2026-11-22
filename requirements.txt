@@ -1,0 +1,12 @@
+click==8.5.1
+cocotb==2.1.0
+find_libpython==0.5.1
+iniconfig==2.3.1
+packaging==26.3
+platformdirs==4.14.5
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+wasmtime==47.0.1
+yowasp-runtime==1.96
+yowasp-yosys==0.71.0.0.post1285

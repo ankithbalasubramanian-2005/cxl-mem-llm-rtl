@@ -1,0 +1,17 @@
+[
+  {
+    "stage": "Frozen judge",
+    "passing_designs": 4,
+    "denominator": 9
+  },
+  {
+    "stage": "Frozen judge + assertions",
+    "passing_designs": 3,
+    "denominator": 9
+  },
+  {
+    "stage": "Frozen judge + assertions + synthesis",
+    "passing_designs": 2,
+    "denominator": 9
+  }
+]

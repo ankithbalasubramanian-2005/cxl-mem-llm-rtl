@@ -1,0 +1,16 @@
+[
+  {
+    "tag": "user_reference_baseline",
+    "module": "credit_tracker",
+    "rtl": "rtl/user_reference_baseline/credit_tracker.sv",
+    "sha256": "ad67edca47f13e6b602160a4c65d051f8baa1c63f9dc832967a1a3dd2a2bbd50",
+    "origin": "User-uploaded baseline RTL; byte-for-byte preserved"
+  },
+  {
+    "tag": "user_reference_baseline",
+    "module": "flit_packer",
+    "rtl": "rtl/user_reference_baseline/flit_packer.sv",
+    "sha256": "892a35b0f3c5b016b1f2a89c2aa2907e6bf89b8f000ea4eb20e0099bedbdeef6",
+    "origin": "User-uploaded baseline RTL; byte-for-byte preserved"
+  }
+]

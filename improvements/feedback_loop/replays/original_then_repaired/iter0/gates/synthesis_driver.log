@@ -1,0 +1,9 @@
+RUN candidate/flit_packer/D0
+STRUCTURAL_ERROR cells=  depth=  ERROR: Found 1 problems in 'check -assert'.
+RUN candidate/flit_packer/D1
+PASS cells= 12432 depth= 25 
+RUN candidate/credit_tracker/D0
+PASS cells= 390 depth= 23 
+RUN candidate/credit_tracker/D1
+PASS cells= 390 depth= 23 
+Completed 4 configurations; summary: /workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter0/gates/synthesis/summary.csv

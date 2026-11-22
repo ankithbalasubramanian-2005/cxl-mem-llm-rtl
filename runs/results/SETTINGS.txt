@@ -1,0 +1,16 @@
+model: nvidia/nemotron-3-ultra-550b-a55b:free
+temperature: 0.2
+reasoning: enabled=False
+max_output_tokens: 60000
+judge seed: 1234, judge timeout: 180s, max iterations: 10
+prompt rules: prompts/output_rules.md (shared by all strategies)
+repair prompts: reasoning effort=low; first prompt: reasoning off
+feedback v2: up to 3 distinct mismatches per block, hang names the test, X explained
+max iterations: 15
+loop v3: per-module freeze, best-so-far base, minimal-edit task; s1_run2 = pilot (loop v2)
+loop v3: per-module freeze, best-so-far base, minimal-edit task; s1_run2 = pilot (loop v2)
+feedback v3.2: union of differing fields across all failing tests (pilot runs before this are tuning only)
+S1 official run1 = s1_v32_run1 (2 iterations lost to provider cut-offs; fixed afterwards by retrying)
+Repeat run 2 started: identical settings, tags s1_final_run2, s2_final_run2, s3_final_run2
+Repeat run 3 started: identical settings, tags s1_final_run3, s2_final_run3, s3_final_run3
+Repeat run 3 restarted from scratch (previous attempt archived in results/old_run3)

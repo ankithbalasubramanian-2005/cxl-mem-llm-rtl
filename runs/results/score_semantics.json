@@ -1,0 +1,14 @@
+{
+  "source": "original_project/orchestrator/run_loop.py: module_scores",
+  "completed_simulations": "sum of failed-test names across both directions",
+  "timeout_penalty": 30,
+  "build_run_failure_penalty": 100,
+  "selected_timeout_score": {
+    "tag": "s3_final_run2",
+    "module": "flit_packer",
+    "iteration": 3,
+    "score": 30,
+    "interpretation": "block timeout penalty, not 30 observed failing tests"
+  },
+  "convergence_primary_endpoint": "both module scores zero under the official frozen judge"
+}

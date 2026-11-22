@@ -1,0 +1,151 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/workspace/work/tools-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /workspace/work/tools-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1234
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /workspace/work/tools-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b1_reset_values (1/10)
+    35.00ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b1_reset_values passed
+    35.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b2_return_and_consume (2/10)
+   130.00ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b2_return_and_consume passed
+   130.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b3_exhaustion_no_underflow (3/10)
+   235.00ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b3_exhaustion_no_underflow passed
+   235.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b4_saturation_no_overflow (4/10)
+   290.00ns ERROR    cocotb.credit_tracker              [credit_tracker[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)
+                                                          output tx_credits_0: expected 0x40  got 0x0
+                                                          output can_send: expected 0x3  got 0x2
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x1, rx_reqcrd=0x0, rx_datacrd=0xe, rx_rspcrd=0xf, buf_free=0x0, crd_taken=0x0
+   290.00ns WARNING  cocotb.regression                  tb.tests.test_credit_tracker.test_b4_saturation_no_overflow failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 125, in test_b4_saturation_no_overflow
+                                                            await env.cycle(rx_crd_valid=1, **{env.rx0: 0b1111, env.rx1: 0b1110})  # +64, +32
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+                                                            return await self.bench.cycle(dict(IDLE, **kw))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [credit_tracker[D1]] FIRST MISMATCH at cycle 5 (DIRECTION=1)
+                                                          output tx_credits_0: expected 0x40  got 0x0
+                                                          output can_send: expected 0x3  got 0x2
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x1, rx_reqcrd=0x0, rx_datacrd=0xe, rx_rspcrd=0xf, buf_free=0x0, crd_taken=0x0
+   290.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b5_greedy_drain (5/10)
+   335.00ns ERROR    cocotb.credit_tracker              [credit_tracker[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output crd_req_field: expected 0x8  got 0x0
+                                                          output crd_data_field: expected 0x8  got 0x0
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x3, crd_taken=0x0
+   335.00ns WARNING  cocotb.regression                  tb.tests.test_credit_tracker.test_b5_greedy_drain failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 142, in test_b5_greedy_drain
+                                                            await env.cycle(buf_free=0b11 if i < 3 else 0b10)
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+                                                            return await self.bench.cycle(dict(IDLE, **kw))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [credit_tracker[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output crd_req_field: expected 0x8  got 0x0
+                                                          output crd_data_field: expected 0x8  got 0x0
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x3, crd_taken=0x0
+   335.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b6_channel_mapping (6/10)
+   480.00ns ERROR    cocotb.credit_tracker              [credit_tracker[D1]] FIRST MISMATCH at cycle 14 (DIRECTION=1)
+                                                          output crd_req_field: expected 0x8  got 0x0
+                                                          output crd_data_field: expected 0x8  got 0x0
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x1, crd_taken=0x0
+   480.00ns WARNING  cocotb.regression                  tb.tests.test_credit_tracker.test_b6_channel_mapping failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 174, in test_b6_channel_mapping
+                                                            await env.cycle(buf_free=0b01)
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+                                                            return await self.bench.cycle(dict(IDLE, **kw))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [credit_tracker[D1]] FIRST MISMATCH at cycle 14 (DIRECTION=1)
+                                                          output crd_req_field: expected 0x8  got 0x0
+                                                          output crd_data_field: expected 0x8  got 0x0
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x1, crd_taken=0x0
+   480.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b7_ignore_cache_and_reserved (7/10)
+   545.01ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b7_ignore_cache_and_reserved passed
+   545.01ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b8_select_bit (8/10)
+   590.01ns ERROR    cocotb.credit_tracker              [credit_tracker[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output crd_req_field: expected 0x8  got 0x0
+                                                          output crd_data_field: expected 0x8  got 0x0
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x1
+   590.01ns WARNING  cocotb.regression                  tb.tests.test_credit_tracker.test_b8_select_bit failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 196, in test_b8_select_bit
+                                                            o = await env.cycle(crd_taken=1)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+                                                            return await self.bench.cycle(dict(IDLE, **kw))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [credit_tracker[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output crd_req_field: expected 0x8  got 0x0
+                                                          output crd_data_field: expected 0x8  got 0x0
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x1
+   590.01ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_e2_tracker_random (9/10)
+   615.01ns INFO     cocotb.credit_tracker              RANDOM SEED: run seed TB_SEED=1234, test seed=1234003904
+   615.01ns INFO     cocotb.credit_tracker              E2 iteration 0: sub-seed 298852866
+   635.01ns ERROR    cocotb.credit_tracker              [credit_tracker[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output crd_req_field: expected 0x8  got 0x0
+                                                          output crd_data_field: expected 0x8  got 0x0
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0xe, rx_datacrd=0xb, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x1
+   635.01ns WARNING  cocotb.regression                  tb.tests.test_credit_tracker.test_e2_tracker_random failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 212, in test_e2_tracker_random
+                                                            await env.cycle(
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 71, in cycle
+                                                            return await self.bench.cycle(dict(IDLE, **kw))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [credit_tracker[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output crd_req_field: expected 0x8  got 0x0
+                                                          output crd_data_field: expected 0x8  got 0x0
+                                                          inputs this cycle: rst_n=0x1, tx_send=0x0, rx_crd_valid=0x0, rx_reqcrd=0xe, rx_datacrd=0xb, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x1
+   635.01ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_zz_coverage (10/10)
+   660.01ns INFO     cocotb.credit_tracker              
+                                                        ===== FUNCTIONAL COVERAGE: credit_tracker =====
+                                                          sender_level                 0:46, 1-15:16, 16-63:1, 64:1
+                                                          pending_level                0:0, 1-15:0, 16-254:64, 255:0
+                                                          greedy_code                  1:0, 2:0, 3:0, 4:0, 5:8, 6:0, 7:0
+                                                          MISSING: [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ('greedy_code', '4'), ('greedy_code', '6'), ('greedy_code', '7')]
+   660.01ns WARNING  cocotb.regression                  tb.tests.test_credit_tracker.test_zz_coverage failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_credit_tracker.py", line 227, in test_zz_coverage
+                                                            assert not COV.missing(), f"coverage holes: {COV.missing()}"
+                                                        AssertionError: coverage holes: [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ('greedy_code', '4'), ('greedy_code', '6'), ('greedy_code', '7')]
+                                                        assert not [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ...]
+                                                         +  where [('pending_level', '0'), ('pending_level', '1-15'), ('pending_level', '255'), ('greedy_code', '1'), ('greedy_code', '2'), ('greedy_code', '3'), ...] = missing()
+                                                         +    where missing = <tb.harness.coverage.Coverage object at 0x7fb20213f140>.missing
+   660.01ns INFO     cocotb.regression                  ************************************************************************************************************************
+                                                        ** TEST                                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************************
+                                                        ** tb.tests.test_credit_tracker.test_b1_reset_values                PASS          35.00           0.00      45850.41  **
+                                                        ** tb.tests.test_credit_tracker.test_b2_return_and_consume          PASS          95.00           0.00     114004.83  **
+                                                        ** tb.tests.test_credit_tracker.test_b3_exhaustion_no_underflow     PASS         105.00           0.00     168623.50  **
+                                                        ** tb.tests.test_credit_tracker.test_b4_saturation_no_overflow      FAIL          55.00           0.00      92931.62  **
+                                                        ** tb.tests.test_credit_tracker.test_b5_greedy_drain                FAIL          45.00           0.00       9411.48  **
+                                                        ** tb.tests.test_credit_tracker.test_b6_channel_mapping             FAIL         145.00           0.00     159726.81  **
+                                                        ** tb.tests.test_credit_tracker.test_b7_ignore_cache_and_reserved   PASS          65.00           0.00     122588.31  **
+                                                        ** tb.tests.test_credit_tracker.test_b8_select_bit                  FAIL          45.00           0.00     140193.90  **
+                                                        ** tb.tests.test_credit_tracker.test_e2_tracker_random              FAIL          45.00           0.00     106744.85  **
+                                                        ** tb.tests.test_credit_tracker.test_zz_coverage                    FAIL          25.00           0.00      78942.30  **
+                                                        ************************************************************************************************************************
+                                                        ** TESTS=10 PASS=4 FAIL=6 SKIP=0                                                 660.01           0.01      48187.93  **
+                                                        ************************************************************************************************************************

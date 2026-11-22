@@ -1,0 +1,67 @@
+[
+  {
+    "iteration": 0,
+    "stage": "syntax",
+    "model": "cohere/north-mini-code:free",
+    "prompt_tokens": 13826,
+    "output_tokens": 7255,
+    "llm_seconds": 169.8,
+    "feedback_chars": 1700,
+    "rtl_dir": "llm_rtl/smoke4/iter0",
+    "feedback": "flit_packer.sv line 104: syntax error; error: Malformed statement\n     103 |         // We'll construct it manually.\n     104 |         logic [87:0] hdr;\nflit_packer.sv line 128: syntax error; error: Malformed statement\n     127 |         // Build header per spec (87 bits)\n     128 |         logic [87:0] hdr;\nflit_packer.sv line 168: syntax error; error: Malformed statement\n     167 |         // Build header per spec (30 bits)\n     168 |         logic [29:0] hdr;\nflit_packer.sv line 188: syntax error; error: Malformed statement\n     187 |         // Build header per spec (40 bits)\n     188 |         logic [39:0] hdr;\nflit_packer.sv line 211: warning: Static variable initialization requires explicit lifetime in this context.\n     210 |     // Compute natural chunk count\n     211 |     logic [3:0] natural_chunks = 4'b0;\nflit_packer.sv line 285: syntax error; error: Malformed statement\n     284 |     hdr_be = 1'b0;\n     285 |     hdr_slot = '{default: 4'b0};\nflit_packer.sv line 342: syntax error; error: Malformed statement\n     341 |       // Type=1, RV=0, Ak=0, RSVD[4:3]=0, CTL_FMT=000, RSVD[15:8]=0, RSVD[19:16]=0, RspCrd, ReqCrd, DataCrd, LLCTRL=0000, SubType=0000, payload=0\n     342 |       logic [31:0] llcr_header;\ncredit_tracker.sv line 39: syntax error; error: Malformed statement\n      38 |       3'b000: return 7'b1;\n      39 |       3'b001: return 7'b2;\ncredit_tracker.sv line 40: syntax error; error: Malformed statement\n      39 |       3'b001: return 7'b2;\n      40 |       3'b010: return 7'b4;\ncredit_tracker.sv line 41: syntax error; error: Malformed statement\n      40 |       3'b010: return 7'b4;\n      41 |       3'b011: return 7'b8;\n... and 4 more lines with errors",
+    "thought_tokens": 0,
+    "finish_reason": "STOP"
+  },
+  {
+    "iteration": 1,
+    "stage": "syntax",
+    "model": "cohere/north-mini-code:free",
+    "prompt_tokens": 21677,
+    "output_tokens": 6888,
+    "llm_seconds": 94.9,
+    "feedback_chars": 1703,
+    "rtl_dir": "llm_rtl/smoke4/iter1",
+    "feedback": "flit_packer.sv line 102: syntax error; error: Malformed statement\n     101 |         // Build header per spec (87 bits)\n     102 |         logic [87:0] hdr;\nflit_packer.sv line 126: syntax error; error: Malformed statement\n     125 |         // Build header per spec (87 bits)\n     126 |         logic [87:0] hdr;\nflit_packer.sv line 166: syntax error; error: Malformed statement\n     165 |         // Build header per spec (30 bits)\n     166 |         logic [29:0] hdr;\nflit_packer.sv line 186: syntax error; error: Malformed statement\n     185 |         // Build header per spec (40 bits)\n     186 |         logic [39:0] hdr;\nflit_packer.sv line 209: warning: Static variable initialization requires explicit lifetime in this context.\n     208 |     // Compute natural chunk count\n     209 |     logic [3:0] natural_chunks = 4'b0;\nflit_packer.sv line 283: syntax error; error: Malformed statement\n     282 |     hdr_be = 1'b0;\n     283 |     hdr_slot = '{default: 4'b0};\nflit_packer.sv line 340: syntax error; error: Malformed statement\n     339 |       // Type=1, RV=0, Ak=0, RSVD[4:3]=0, CTL_FMT=000, RSVD[15:8]=0, RSVD[19:16]=0, RspCrd, ReqCrd, DataCrd, LLCTRL=0000, SubType=0000, payload=0\n     340 |       logic [31:0] llcr_header;\ncredit_tracker.sv line 38: syntax error; error: Malformed statement\n      37 |       3'b000: return 7'b1;\n      38 |       3'b001: return 7'b2;\ncredit_tracker.sv line 39: syntax error; error: Malformed statement\n      38 |       3'b001: return 7'b2;\n      39 |       3'b010: return 7'b4;\ncredit_tracker.sv line 40: syntax error; error: Malformed statement\n      39 |       3'b010: return 7'b4;\n      40 |       3'b011: return 7'b8;\n... and 4 more lines with errors",
+    "thought_tokens": 0,
+    "finish_reason": "STOP"
+  },
+  {
+    "iteration": 2,
+    "stage": "extraction",
+    "model": "cohere/north-mini-code:free",
+    "prompt_tokens": 21307,
+    "output_tokens": 6887,
+    "llm_seconds": 164.7,
+    "feedback_chars": 109,
+    "rtl_dir": "llm_rtl/smoke4/iter2",
+    "feedback": "Your reply did not contain these modules inside code blocks: ['credit_tracker']. Return both modules in full.",
+    "thought_tokens": 0,
+    "finish_reason": "STOP"
+  },
+  {
+    "iteration": 3,
+    "stage": "syntax",
+    "model": "cohere/north-mini-code:free",
+    "prompt_tokens": 19248,
+    "output_tokens": 7093,
+    "llm_seconds": 126.6,
+    "feedback_chars": 1703,
+    "rtl_dir": "llm_rtl/smoke4/iter3",
+    "feedback": "flit_packer.sv line 102: syntax error; error: Malformed statement\n     101 |         // Build header per spec (87 bits)\n     102 |         logic [87:0] hdr;\nflit_packer.sv line 126: syntax error; error: Malformed statement\n     125 |         // Build header per spec (87 bits)\n     126 |         logic [87:0] hdr;\nflit_packer.sv line 166: syntax error; error: Malformed statement\n     165 |         // Build header per spec (30 bits)\n     166 |         logic [29:0] hdr;\nflit_packer.sv line 186: syntax error; error: Malformed statement\n     185 |         // Build header per spec (40 bits)\n     186 |         logic [39:0] hdr;\nflit_packer.sv line 209: warning: Static variable initialization requires explicit lifetime in this context.\n     208 |     // Compute natural chunk count\n     209 |     logic [3:0] natural_chunks = 4'b0;\nflit_packer.sv line 283: syntax error; error: Malformed statement\n     282 |     hdr_be = 1'b0;\n     283 |     hdr_slot = '{default: 4'b0};\nflit_packer.sv line 340: syntax error; error: Malformed statement\n     339 |       // Type=1, RV=0, Ak=0, RSVD[4:3]=0, CTL_FMT=000, RSVD[15:8]=0, RSVD[19:16]=0, RspCrd, ReqCrd, DataCrd, LLCTRL=0000, SubType=0000, payload=0\n     340 |       logic [31:0] llcr_header;\ncredit_tracker.sv line 39: syntax error; error: Malformed statement\n      38 |       3'b000: return 7'b1;\n      39 |       3'b001: return 7'b2;\ncredit_tracker.sv line 40: syntax error; error: Malformed statement\n      39 |       3'b001: return 7'b2;\n      40 |       3'b010: return 7'b4;\ncredit_tracker.sv line 41: syntax error; error: Malformed statement\n      40 |       3'b010: return 7'b4;\n      41 |       3'b011: return 7'b8;\n... and 3 more lines with errors",
+    "thought_tokens": 0,
+    "finish_reason": "STOP"
+  },
+  {
+    "iteration": 4,
+    "stage": "syntax",
+    "model": "cohere/north-mini-code:free",
+    "prompt_tokens": 21512,
+    "output_tokens": 7093,
+    "llm_seconds": 186.3,
+    "feedback_chars": 1703,
+    "rtl_dir": "llm_rtl/smoke4/iter4",
+    "feedback": "flit_packer.sv line 102: syntax error; error: Malformed statement\n     101 |         // Build header per spec (87 bits)\n     102 |         logic [87:0] hdr;\nflit_packer.sv line 126: syntax error; error: Malformed statement\n     125 |         // Build header per spec (87 bits)\n     126 |         logic [87:0] hdr;\nflit_packer.sv line 166: syntax error; error: Malformed statement\n     165 |         // Build header per spec (30 bits)\n     166 |         logic [29:0] hdr;\nflit_packer.sv line 186: syntax error; error: Malformed statement\n     185 |         // Build header per spec (40 bits)\n     186 |         logic [39:0] hdr;\nflit_packer.sv line 209: warning: Static variable initialization requires explicit lifetime in this context.\n     208 |     // Compute natural chunk count\n     209 |     logic [3:0] natural_chunks = 4'b0;\nflit_packer.sv line 283: syntax error; error: Malformed statement\n     282 |     hdr_be = 1'b0;\n     283 |     hdr_slot = '{default: 4'b0};\nflit_packer.sv line 340: syntax error; error: Malformed statement\n     339 |       // Type=1, RV=0, Ak=0, RSVD[4:3]=0, CTL_FMT=000, RSVD[15:8]=0, RSVD[19:16]=0, RspCrd, ReqCrd, DataCrd, LLCTRL=0000, SubType=0000, payload=0\n     340 |       logic [31:0] llcr_header;\ncredit_tracker.sv line 39: syntax error; error: Malformed statement\n      38 |       3'b000: return 7'b1;\n      39 |       3'b001: return 7'b2;\ncredit_tracker.sv line 40: syntax error; error: Malformed statement\n      39 |       3'b001: return 7'b2;\n      40 |       3'b010: return 7'b4;\ncredit_tracker.sv line 41: syntax error; error: Malformed statement\n      40 |       3'b010: return 7'b4;\n      41 |       3'b011: return 7'b8;\n... and 3 more lines with errors",
+    "thought_tokens": 0,
+    "finish_reason": "STOP"
+  }
+]

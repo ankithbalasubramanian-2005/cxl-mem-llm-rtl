@@ -1,0 +1,537 @@
+```systemverilog
+module flit_packer #(
+  parameter int DIRECTION  = 0,
+  parameter int MAX_CHUNKS = 8
+) (
+  input  logic                      clk,
+  input  logic                      rst_n,
+  input  logic                      msg_valid,
+  output logic                      msg_ready,
+  input  logic                      msg_kind,
+  input  logic [3:0]                msg_opcode,
+  input  logic [51:0]               msg_addr,
+  input  logic [15:0]               msg_tag,
+  input  logic                      msg_poison,
+  input  logic [63:0]               msg_byte_en,
+  input  logic [128*MAX_CHUNKS-1:0] msg_data,
+  input  logic                      chunks_ovr_en,
+  input  logic [3:0]                chunks_ovr,
+  input  logic [3:0]                crd_req_field,
+  input  logic [3:0]                crd_data_field,
+  input  logic [3:0]                crd_rsp_field,
+  output logic                      crd_taken,
+  input  logic                      force_llcrd,
+  output logic                      flit_valid,
+  input  logic                      flit_ready,
+  output logic [527:0]              flit_out,
+  output logic                      flit_is_control,
+  output logic                      flit_is_alldata
+);
+
+  typedef enum logic [1:0] {IDLE, ROLLOVER, LLCRD, NEW_MSG} flit_sel_e;
+
+  logic [3:0] rem;
+  logic       lat;
+  logic       slot_free;
+  logic       llcrd_eff;
+  flit_sel_e  next_sel;
+  logic [127:0] slot0, slot1, slot2, slot3;
+  logic [15:0]  crc16;
+  logic [3:0]   n_chunks;
+  logic [127:0] chunk_list [0:MAX_CHUNKS-1];
+  logic [2:0]   slot0_fmt, slot1_fmt, slot2_fmt, slot3_fmt;
+  logic         sz_bit, be_bit;
+  logic [31:0]  hdr32;
+
+  assign slot_free = !flit_valid || flit_ready;
+  assign llcrd_eff = lat || force_llcrd;
+  assign msg_ready = rst_n && slot_free && (rem == 0) && !llcrd_eff;
+
+  function automatic logic [2:0] enc_credit (input logic [6:0] cnt);
+    case (cnt)
+      7'd0   : enc_credit = 3'd0;
+      7'd1   : enc_credit = 3'd1;
+      7'd2   : enc_credit = 3'd2;
+      7'd3,
+      7'd4   : enc_credit = 3'd3;
+      7'd5,
+      7'd6,
+      7'd7,
+      7'd8   : enc_credit = 3'd4;
+      7'd9,
+      7'd10,
+      7'd11,
+      7'd12,
+      7'd13,
+      7'd14,
+      7'd15,
+      7'd16  : enc_credit = 3'd5;
+      7'd17,
+      7'd18,
+      7'd19,
+      7'd20,
+      7'd21,
+      7'd22,
+      7'd23,
+      7'd24,
+      7'd25,
+      7'd26,
+      7'd27,
+      7'd28,
+      7'd29,
+      7'd30,
+      7'd31,
+      7'd32  : enc_credit = 3'd6;
+      default: enc_credit = 3'd7;
+    endcase
+  endfunction
+
+  function automatic logic [31:0] build_header32 (
+    input logic [2:0] slot0_fmt,
+    input logic [2:0] slot1_fmt,
+    input logic [2:0] slot2_fmt,
+    input logic [2:0] slot3_fmt,
+    input logic       sz_bit,
+    input logic       be_bit,
+    input logic [3:0] crd_req,
+    input logic [3:0] crd_data,
+    input logic [3:0] crd_rsp
+  );
+    logic [31:0] hdr;
+    begin
+      hdr[0]     = 1'b0;          // Type = Protocol
+      hdr[1]     = 1'b0;          // RV
+      hdr[2]     = 1'b0;          // Ak
+      hdr[3]     = be_bit;        // BE
+      hdr[4]     = sz_bit;        // Sz
+      hdr[7:5]   = slot0_fmt;
+      hdr[10:8]  = slot1_fmt;
+      hdr[13:11] = slot2_fmt;
+      hdr[16:14] = slot3_fmt;
+      hdr[19:17] = 3'b0;          // RSVD
+      hdr[23:20] = crd_rsp;
+      hdr[27:24] = crd_req;
+      hdr[31:28] = crd_data;
+      build_header32 = hdr;
+    end
+  endfunction
+
+  function automatic logic [127:0] build_llcrd_slot0 (
+    input logic [3:0] crd_req,
+    input logic [3:0] crd_data,
+    input logic [3:0] crd_rsp
+  );
+    logic [127:0] s0;
+    begin
+      s0 = '0;
+      s0[0]     = 1'b1;          // Type = Control
+      s0[1]     = 1'b0;          // RV
+      s0[2]     = 1'b0;          // Ak
+      s0[4:3]   = 2'b0;          // RSVD
+      s0[7:5]   = 3'b000;        // CTL_FMT
+      s0[19:16] = 4'b0;          // RSVD
+      s0[23:20] = crd_rsp;
+      s0[27:24] = crd_req;
+      s0[31:28] = crd_data;
+      s0[35:32] = 4'b0000;       // LLCTRL = LLCRD
+      s0[39:36] = 4'b0000;       // SubType
+      s0[127:40] = '0;           // Payload / RSVD
+      build_llcrd_slot0 = s0;
+    end
+  endfunction
+
+  function automatic logic [127:0] build_m2s_req_slot0 (
+    input logic [3:0] opcode,
+    input logic [51:0] addr,
+    input logic [15:0] tag
+  );
+    logic [127:0] s0;
+    begin
+      s0 = '0;
+      s0[32]         = 1'b1;     // Valid
+      s0[36:33]      = opcode;   // MemOpcode
+      s0[39:37]      = 3'b000;   // SnpType
+      s0[41:40]      = 2'b11;    // MetaField
+      s0[43:42]      = 2'b00;    // MetaValue
+      s0[59:44]      = tag;      // Tag
+      s0[106:60]     = addr[51:5];
+      s0[108:107]    = 2'b00;    // TC
+      s0[112:109]    = 4'b0000;  // LD-ID
+      s0[118:113]    = 6'b0;     // RSVD
+      build_m2s_req_slot0 = s0;
+    end
+  endfunction
+
+  function automatic logic [127:0] build_m2s_rwd_slot0 (
+    input logic [3:0] opcode,
+    input logic [51:0] addr,
+    input logic [15:0] tag,
+    input logic       poison
+  );
+    logic [127:0] s0;
+    begin
+      s0 = '0;
+      s0[32]         = 1'b1;     // Valid
+      s0[36:33]      = opcode;   // MemOpcode
+      s0[39:37]      = 3'b000;   // SnpType
+      s0[41:40]      = 2'b11;    // MetaField
+      s0[43:42]      = 2'b00;    // MetaValue
+      s0[59:44]      = tag;      // Tag
+      s0[105:60]     = addr[51:6];
+      s0[106]        = poison;   // Poison
+      s0[108:107]    = 2'b00;    // TC
+      s0[112:109]    = 4'b0000;  // LD-ID
+      s0[118:113]    = 6'b0;     // RSVD
+      build_m2s_rwd_slot0 = s0;
+    end
+  endfunction
+
+  function automatic logic [127:0] build_s2m_drs_slot0 (
+    input logic [2:0] opcode,
+    input logic [15:0] tag,
+    input logic       poison
+  );
+    logic [127:0] s0;
+    begin
+      s0 = '0;
+      s0[32]         = 1'b1;     // Valid
+      s0[35:33]      = opcode;   // Opcode
+      s0[37:36]      = 2'b11;    // MetaField
+      s0[39:38]      = 2'b00;    // MetaValue
+      s0[55:40]      = tag;      // Tag
+      s0[56]         = poison;   // Poison
+      s0[60:57]      = 4'b0000;  // LD-ID
+      s0[62:61]      = 2'b00;    // DevLoad
+      s0[71:63]      = 9'b0;     // RSVD
+      build_s2m_drs_slot0 = s0;
+    end
+  endfunction
+
+  function automatic logic [127:0] build_s2m_ndr_slot0 (
+    input logic [2:0] opcode,
+    input logic [15:0] tag
+  );
+    logic [127:0] s0;
+    begin
+      s0 = '0;
+      s0[72]         = 1'b1;     // Valid
+      s0[75:73]      = opcode;   // Opcode
+      s0[77:76]      = 2'b11;    // MetaField
+      s0[79:78]      = 2'b00;    // MetaValue
+      s0[95:80]      = tag;      // Tag
+      s0[99:96]      = 4'b0000;  // LD-ID
+      s0[101:100]    = 2'b00;    // DevLoad
+      build_s2m_ndr_slot0 = s0;
+    end
+  endfunction
+
+  function automatic logic [127:0] build_be_chunk (
+    input logic [63:0] byte_en
+  );
+    logic [127:0] be;
+    begin
+      be[63:0]   = byte_en;
+      be[127:64] = 64'b0;
+      build_be_chunk = be;
+    end
+  endfunction
+
+  always_comb begin
+    n_chunks = 0;
+    for (int i = 0; i < MAX_CHUNKS; i++) chunk_list[i] = '0;
+    sz_bit = 1'b0;
+    be_bit = 1'b0;
+
+    if (chunks_ovr_en) begin
+      n_chunks = chunks_ovr;
+      for (int i = 0; i < MAX_CHUNKS; i++)
+        if (i < chunks_ovr) chunk_list[i] = msg_data[128*i +: 128];
+    end else begin
+      if (DIRECTION == 0) begin // M2S
+        if (msg_kind == 1'b0) begin // Req
+          n_chunks = 0;
+        end else begin // RwD
+          if (msg_opcode == 4'h1) begin // MemWr
+            n_chunks = 4;
+            sz_bit = 1'b1;
+            for (int i = 0; i < 4; i++) chunk_list[i] = msg_data[128*i +: 128];
+          end else begin // MemWrPtl
+            n_chunks = 5;
+            sz_bit = 1'b1;
+            be_bit = 1'b1;
+            for (int i = 0; i < 4; i++) chunk_list[i] = msg_data[128*i +: 128];
+            chunk_list[4] = build_be_chunk(msg_byte_en);
+          end
+        end
+      end else begin // S2M
+        if (msg_kind == 1'b1) begin // DRS
+          n_chunks = 4;
+          sz_bit = 1'b1;
+          for (int i = 0; i < 4; i++) chunk_list[i] = msg_data[128*i +: 128];
+        end else begin // NDR
+          n_chunks = 0;
+        end
+      end
+    end
+  end
+
+  always_comb begin
+    logic [127:0] msg_slot0;
+    logic [95:0]  msg_payload;
+    logic [2:0]   fmt0, fmt1, fmt2, fmt3;
+
+    slot0 = '0; slot1 = '0; slot2 = '0; slot3 = '0;
+    slot0_fmt = 3'd0; slot1_fmt = 3'd0; slot2_fmt = 3'd0; slot3_fmt = 3'd0;
+    hdr32 = '0;
+    crc16 = 16'h0000;
+    flit_is_control = 1'b0;
+    flit_is_alldata = 1'b0;
+    crd_taken = 1'b0;
+    next_sel = IDLE;
+
+    if (rst_n && slot_free) begin
+      if (rem > 0) begin
+        next_sel = ROLLOVER;
+        if (rem > 3) begin
+          flit_is_alldata = 1'b1;
+          slot0 = chunk_list[0];
+          slot1 = chunk_list[1];
+          slot2 = chunk_list[2];
+          slot3 = chunk_list[3];
+          slot0_fmt = 3'd0; slot1_fmt = 3'd0; slot2_fmt = 3'd0; slot3_fmt = 3'd0;
+        end else begin
+          if (DIRECTION == 0) begin
+            hdr32 = build_header32(3'd5, 3'd4, 3'd4, 3'd4, 1'b0, 1'b0,
+                                   crd_req_field, crd_data_field, crd_rsp_field);
+            slot0_fmt = 3'd5; slot1_fmt = 3'd4; slot2_fmt = 3'd4; slot3_fmt = 3'd4;
+          end else begin
+            hdr32 = build_header32(3'd3, 3'd5, 3'd5, 3'd5, 1'b0, 1'b0,
+                                   crd_req_field, crd_data_field, crd_rsp_field);
+            slot0_fmt = 3'd3; slot1_fmt = 3'd5; slot2_fmt = 3'd5; slot3_fmt = 3'd5;
+          end
+          slot0 = {96'b0, hdr32};
+          if (rem >= 1) slot1 = chunk_list[0];
+          if (rem >= 2) slot2 = chunk_list[1];
+          if (rem >= 3) slot3 = chunk_list[2];
+          slot1_fmt = 3'd0; slot2_fmt = 3'd0; slot3_fmt = 3'd0;
+        end
+        crd_taken = (rem <= 3);
+      end else if (llcrd_eff) begin
+        next_sel = LLCRD;
+        flit_is_control = 1'b1;
+        slot0 = build_llcrd_slot0(crd_req_field, crd_data_field, crd_rsp_field);
+        slot0_fmt = 3'd0; slot1_fmt = 3'd0; slot2_fmt = 3'd0; slot3_fmt = 3'd0;
+        crd_taken = 1'b1;
+      end else if (msg_valid) begin
+        next_sel = NEW_MSG;
+
+        if (DIRECTION == 0) begin
+          if (msg_kind == 1'b0) begin // Req
+            msg_slot0 = build_m2s_req_slot0(msg_opcode, msg_addr, msg_tag);
+            fmt0 = 3'd5; // H5
+          end else begin // RwD
+            msg_slot0 = build_m2s_rwd_slot0(msg_opcode, msg_addr, msg_tag, msg_poison);
+            fmt0 = 3'd4; // H4
+          end
+          fmt1 = (n_chunks >= 1) ? 3'd0 : 3'd4; // G0 or G4
+          fmt2 = (n_chunks >= 2) ? 3'd0 : 3'd4;
+          fmt3 = (n_chunks >= 3) ? 3'd0 : 3'd4;
+        end else begin
+          if (msg_kind == 1'b1) begin // DRS
+            msg_slot0 = build_s2m_drs_slot0(msg_opcode[2:0], msg_tag, msg_poison);
+            fmt0 = 3'd3; // H3
+          end else begin // NDR
+            msg_slot0 = build_s2m_ndr_slot0(msg_opcode[2:0], msg_tag);
+            fmt0 = 3'd3; // H3 (NDR in second position)
+          end
+          fmt1 = (n_chunks >= 1) ? 3'd0 : 3'd5; // G0 or G5
+          fmt2 = (n_chunks >= 2) ? 3'd0 : 3'd5;
+          fmt3 = (n_chunks >= 3) ? 3'd0 : 3'd5;
+        end
+
+        msg_payload = msg_slot0[127:32];
+        hdr32 = build_header32(fmt0, fmt1, fmt2, fmt3, sz_bit, be_bit,
+                               crd_req_field, crd_data_field, crd_rsp_field);
+        slot0 = {msg_payload, hdr32};
+        slot0_fmt = fmt0; slot1_fmt = fmt1; slot2_fmt = fmt2; slot3_fmt = fmt3;
+
+        if (n_chunks >= 1) slot1 = chunk_list[0];
+        if (n_chunks >= 2) slot2 = chunk_list[1];
+        if (n_chunks >= 3) slot3 = chunk_list[2];
+        crd_taken = 1'b1;
+      end
+    end
+  end
+
+  always_ff @(posedge clk) begin
+    if (!rst_n) begin
+      flit_valid      <= 1'b0;
+      flit_out        <= '0;
+      flit_is_control <= 1'b0;
+      flit_is_alldata <= 1'b0;
+      rem             <= 4'd0;
+      lat             <= 1'b0;
+    end else begin
+      if (slot_free) begin
+        flit_valid      <= (next_sel != IDLE);
+        flit_is_control <= (next_sel == LLCRD);
+        flit_is_alldata <= (next_sel == ROLLOVER && rem > 3);
+        if (next_sel != IDLE) begin
+          flit_out <= {crc16, slot3, slot2, slot1, slot0};
+        end
+        case (next_sel)
+          ROLLOVER: begin
+            if (rem > 3) rem <= rem - 4;
+            else         rem <= 4'd0;
+          end
+          LLCRD: begin
+            rem <= 4'd0;
+          end
+          NEW_MSG: begin
+            rem <= (n_chunks > 3) ? n_chunks - 3 : 4'd0;
+          end
+          default: rem <= 4'd0;
+        endcase
+        lat <= (next_sel == LLCRD) ? 1'b0 : llcrd_eff;
+      end else begin
+        lat <= llcrd_eff;
+      end
+    end
+  end
+
+endmodule
+```
+
+```systemverilog
+module credit_tracker #(
+  parameter int DIRECTION  = 0,
+  parameter int RX_DEPTH   = 16,
+  parameter int CREDIT_MAX = 64,
+  parameter int PEND_MAX   = 255
+) (
+  input  logic       clk,
+  input  logic       rst_n,
+  input  logic [1:0] tx_send,
+  output logic [6:0] tx_credits_0,
+  output logic [6:0] tx_credits_1,
+  output logic [1:0] can_send,
+  input  logic       rx_crd_valid,
+  input  logic [3:0] rx_reqcrd,
+  input  logic [3:0] rx_datacrd,
+  input  logic [3:0] rx_rspcrd,
+  input  logic [1:0] buf_free,
+  output logic [3:0] crd_req_field,
+  output logic [3:0] crd_data_field,
+  output logic [3:0] crd_rsp_field,
+  input  logic       crd_taken,
+  output logic       crd_pending,
+  output logic [7:0] pend_0,
+  output logic [7:0] pend_1
+);
+
+  logic [6:0] snd [0:1];
+  logic [7:0] pend [0:1];
+
+  function automatic logic [6:0] dec_credit (input logic [2:0] code);
+    case (code)
+      3'd0: dec_credit = 7'd0;
+      3'd1: dec_credit = 7'd1;
+      3'd2: dec_credit = 7'd2;
+      3'd3: dec_credit = 7'd4;
+      3'd4: dec_credit = 7'd8;
+      3'd5: dec_credit = 7'd16;
+      3'd6: dec_credit = 7'd32;
+      3'd7: dec_credit = 7'd64;
+    endcase
+  endfunction
+
+  function automatic logic [2:0] enc_credit (input logic [7:0] cnt);
+    if (cnt == 0) enc_credit = 3'd0;
+    else if (cnt >= 64) enc_credit = 3'd7;
+    else if (cnt >= 32) enc_credit = 3'd6;
+    else if (cnt >= 16) enc_credit = 3'd5;
+    else if (cnt >= 8)  enc_credit = 3'd4;
+    else if (cnt >= 4)  enc_credit = 3'd3;
+    else if (cnt >= 2)  enc_credit = 3'd2;
+    else                enc_credit = 3'd1;
+  endfunction
+
+  function automatic logic [3:0] make_field (input logic [7:0] pend_cnt);
+    logic [2:0] code;
+    code = enc_credit(pend_cnt);
+    make_field = {1'b1, code};
+  endfunction
+
+  always_comb begin
+    tx_credits_0 = snd[0];
+    tx_credits_1 = snd[1];
+    can_send[0]  = (snd[0] != 0);
+    can_send[1]  = (snd[1] != 0);
+    pend_0       = pend[0];
+    pend_1       = pend[1];
+    crd_pending  = (pend[0] != 0) || (pend[1] != 0);
+
+    if (DIRECTION == 0) begin
+      crd_req_field  = 4'b0000;
+      crd_data_field = make_field(pend[1]);
+      crd_rsp_field  = make_field(pend[0]);
+    end else begin
+      crd_req_field  = make_field(pend[0]);
+      crd_data_field = make_field(pend[1]);
+      crd_rsp_field  = 4'b0000;
+    end
+  end
+
+  always_ff @(posedge clk) begin
+    if (!rst_n) begin
+      snd[0]  <= 7'd0;
+      snd[1]  <= 7'd0;
+      pend[0] <= RX_DEPTH;
+      pend[1] <= RX_DEPTH;
+    end else begin
+      logic [7:0] snd_nxt [0:1];
+      logic [8:0] pend_nxt [0:1];
+
+      for (int i = 0; i < 2; i++) begin
+        snd_nxt[i]  = snd[i];
+        pend_nxt[i] = pend[i];
+      end
+
+      // Add returned credits
+      if (DIRECTION == 0) begin
+        if (rx_crd_valid && rx_reqcrd[3])  snd_nxt[0] = snd_nxt[0] + dec_credit(rx_reqcrd[2:0]);
+        if (rx_crd_valid && rx_datacrd[3]) snd_nxt[1] = snd_nxt[1] + dec_credit(rx_datacrd[2:0]);
+      end else begin
+        if (rx_crd_valid && rx_rspcrd[3])  snd_nxt[0] = snd_nxt[0] + dec_credit(rx_rspcrd[2:0]);
+        if (rx_crd_valid && rx_datacrd[3]) snd_nxt[1] = snd_nxt[1] + dec_credit(rx_datacrd[2:0]);
+      end
+
+      // Subtract sent messages (use updated credits)
+      if (tx_send[0] && snd_nxt[0] != 0) snd_nxt[0] = snd_nxt[0] - 1;
+      if (tx_send[1] && snd_nxt[1] != 0) snd_nxt[1] = snd_nxt[1] - 1;
+
+      // Update pending credits
+      pend_nxt[0] = pend[0] + buf_free[0];
+      pend_nxt[1] = pend[1] + buf_free[1];
+
+      if (crd_taken) begin
+        if (DIRECTION == 0) begin
+          pend_nxt[0] = pend_nxt[0] - dec_credit(crd_rsp_field[2:0]);
+          pend_nxt[1] = pend_nxt[1] - dec_credit(crd_data_field[2:0]);
+        end else begin
+          pend_nxt[0] = pend_nxt[0] - dec_credit(crd_req_field[2:0]);
+          pend_nxt[1] = pend_nxt[1] - dec_credit(crd_data_field[2:0]);
+        end
+      end
+
+      for (int i = 0; i < 2; i++) begin
+        if (snd_nxt[i] > CREDIT_MAX) snd[i] <= CREDIT_MAX;
+        else                         snd[i] <= snd_nxt[i][6:0];
+        if (pend_nxt[i] > PEND_MAX)  pend[i] <= PEND_MAX;
+        else                         pend[i] <= pend_nxt[i][7:0];
+      end
+    end
+  end
+
+endmodule
+```

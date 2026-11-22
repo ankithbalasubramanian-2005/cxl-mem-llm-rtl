@@ -1,0 +1,2 @@
+FATAL: /workspace/output/cxl-mem-llm-rtl/verification/flit_packer_assertions.sv:48: A_FLIT_VALID
+       Time: 26000  Scope: packer_assert_tb.monitor

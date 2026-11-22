@@ -1,0 +1,22 @@
+11. Executing LTP pass (find longest path).
+
+Longest topological path in flit_packer (length=17):
+    0: \force_llcrd
+    1: \llcrd_eff (via $abc$14794$blif$14794$0)
+    2: $14y (via $abc$14798$blif$14798$1)
+    3: $abc$14795$new_n30 (via $abc$14795$blif$14795$1)
+    4: $abc$14795$new_n31 (via $abc$14795$blif$14795$2)
+    5: \load_new_msg (via $abc$14795$blif$14795$3)
+    6: $abc$14799$new_n784 (via $abc$14799$blif$14799$2)
+    7: $abc$14799$new_n785 (via $abc$14799$blif$14799$3)
+    8: $276 (via $abc$14799$blif$14799$4)
+    9: $abc$14800$new_n282 (via $abc$14800$blif$14800$6)
+   10: $abc$14800$auto$rtlil.cc:3246:Or$1443 (via $abc$14800$blif$14800$7)
+   11: $abc$14802$new_n281 (via $abc$14802$blif$14802$7)
+   12: $abc$14802$new_n282 (via $abc$14802$blif$14802$8)
+   13: $abc$14799$auto$rtlil.cc:3201:ReduceOr$1453 (via $abc$14802$blif$14802$9)
+   14: $abc$14799$new_n782 (via $abc$14799$blif$14799$0)
+   15: $abc$14799$new_n789 (via $abc$14799$blif$14799$7)
+   16: $abc$14799$new_n790 (via $abc$14799$blif$14799$8)
+   17: $abc$14799$auto$simple.cc:213:make_patterns_logic$1724 (via $abc$14799$blif$14799$9)
+   ff: \chunk_buf_reg[0] [36] (via $auto$ff.cc:337:slice$8628)

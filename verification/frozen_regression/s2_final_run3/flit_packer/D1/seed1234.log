@@ -1,0 +1,607 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/workspace/work/tools-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /workspace/work/tools-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1234
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /workspace/work/tools-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a1_m2s_req_opcodes (1/21)
+    25.00ns INFO     cocotb.flit_packer                 A1 is M2S-only: skipped for DIRECTION=1
+    25.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a1_m2s_req_opcodes passed
+    25.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a2_m2s_rwd_opcodes (2/21)
+    50.00ns INFO     cocotb.flit_packer                 A2 is M2S-only: skipped for DIRECTION=1
+    50.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a2_m2s_rwd_opcodes passed
+    50.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a3_req_vs_rwd_addr_bit5 (3/21)
+    75.00ns INFO     cocotb.flit_packer                 A3 is M2S-only: skipped for DIRECTION=1
+    75.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a3_req_vs_rwd_addr_bit5 passed
+    75.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a4_s2m_ndr_drs (4/21)
+   120.00ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0xc0de31000000000000016d60  got 0xc0de31000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0xffff, tag=0xc0de, poison=0), 0))
+   120.00ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_a4_s2m_ndr_drs failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 157, in test_a4_s2m_ndr_drs
+                                                            await env.send([fm.Msg(kind=0, opcode=fm.OP_CMP, tag=0xC0DE, addr=0xFFFF)])
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0xc0de31000000000000016d60  got 0xc0de31000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0xffff, tag=0xc0de, poison=0), 0))
+   120.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a5_worked_example_memrd (5/21)
+                                                            Design spec v2 §6, reproduced field by field.
+   165.00ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0xd2000000000000000000000000000000d1000000000000000000000000000000d000000000000000000000a53109000070  got 0xd2000000000000000000000000000000d1000000000000000000000000000000d000000000000000000000a53100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.ReqCrd             expected 9  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x9, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x00a5, poison=0), 4))
+   165.00ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_a5_worked_example_memrd failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 196, in test_a5_worked_example_memrd
+                                                            await env.send([fm.Msg(kind=1, opcode=fm.OP_MEMDATA, tag=tid, data=chunks_data(vals))])
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0xd2000000000000000000000000000000d1000000000000000000000000000000d000000000000000000000a53109000070  got 0xd2000000000000000000000000000000d1000000000000000000000000000000d000000000000000000000a53100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.ReqCrd             expected 9  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x9, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x00a5, poison=0), 4))
+   165.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a6_back_to_back (6/21)
+   190.00ns INFO     cocotb.flit_packer                 RANDOM SEED: run seed TB_SEED=1234, test seed=1234003708
+   210.00ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3ab831000000000000016d60  got 0x3ab831000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x8d917c569cba5, msg_tag=0xb43e, msg_poison=0x1, msg_byte_en=0x37739c7e4784ccdd, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0x7d15b2e7fcf4e, tag=0x3ab8, poison=0), 0))
+   210.00ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_a6_back_to_back failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 214, in test_a6_back_to_back
+                                                            await env.drain()
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3ab831000000000000016d60  got 0x3ab831000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x8d917c569cba5, msg_tag=0xb43e, msg_poison=0x1, msg_byte_en=0x37739c7e4784ccdd, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0x7d15b2e7fcf4e, tag=0x3ab8, poison=0), 0))
+   210.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a7_backpressure (7/21)
+   235.01ns INFO     cocotb.flit_packer                 RANDOM SEED: run seed TB_SEED=1234, test seed=1234003709
+   255.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x2b0a1ec0411d53ee9f0804215941a7134b4509f3127af4726317ccbb7c92767921d8f86e6d1e23e2c0c3f4f3a04b8634000000000000000000a79c3100000070  got 0x2b0a1ec0411d53ee9f0804215941a7134b4509f3127af4726317ccbb7c92767921d8f86e6d1e23e2c0c3f4f3a04b8634000000000000000000a79c3100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x6684ac04f180c, msg_tag=0x1756, msg_poison=0x1, msg_byte_en=0x4e532b5be458e0bd, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x0
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0xefaf6906b0a8b, tag=0xa79c, poison=0), 4))
+   255.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_a7_backpressure failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 229, in test_a7_backpressure
+                                                            await env.send(msgs, ready_fn=lambda n: rng.random() < 0.4)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x2b0a1ec0411d53ee9f0804215941a7134b4509f3127af4726317ccbb7c92767921d8f86e6d1e23e2c0c3f4f3a04b8634000000000000000000a79c3100000070  got 0x2b0a1ec0411d53ee9f0804215941a7134b4509f3127af4726317ccbb7c92767921d8f86e6d1e23e2c0c3f4f3a04b8634000000000000000000a79c3100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x6684ac04f180c, msg_tag=0x1756, msg_poison=0x1, msg_byte_en=0x4e532b5be458e0bd, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x0
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0xefaf6906b0a8b, tag=0xa79c, poison=0), 4))
+   255.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a8_reset_mid_traffic (8/21)
+   300.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3000000000000000000000000000000020000000000000000000000000000000100000000000000000000053100000070  got 0x3000000000000000000000000000000020000000000000000000000000000000100000000000000000000053100000000
+                                                          output flit_is_alldata: expected 0x0  got 0x1
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0005, poison=0, chunks_ovr=8), 8))
+   300.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_a8_reset_mid_traffic failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 243, in test_a8_reset_mid_traffic
+                                                            await env.cycle()          # all-data flit
+                                                            ^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3000000000000000000000000000000020000000000000000000000000000000100000000000000000000053100000070  got 0x3000000000000000000000000000000020000000000000000000000000000000100000000000000000000053100000000
+                                                          output flit_is_alldata: expected 0x0  got 0x1
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0005, poison=0, chunks_ovr=8), 8))
+   300.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a9_header_fields_and_credits (9/21)
+   325.01ns INFO     cocotb.flit_packer                 RANDOM SEED: run seed TB_SEED=1234, test seed=1234003711
+   345.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x4240310000000000e3f16d60  got 0x424031000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                            hdr.RspCrd             expected 15  got 0
+                                                            hdr.ReqCrd             expected 3  got 0
+                                                            hdr.DataCrd            expected 14  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x3, crd_data_field=0xe, crd_rsp_field=0xf, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0x59b7463e2ed1c, tag=0x4240, poison=1), 0))
+   345.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_a9_header_fields_and_credits failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 262, in test_a9_header_fields_and_credits
+                                                            await env.send([m])
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x4240310000000000e3f16d60  got 0x424031000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                            hdr.RspCrd             expected 15  got 0
+                                                            hdr.ReqCrd             expected 3  got 0
+                                                            hdr.DataCrd            expected 14  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x3, crd_data_field=0xe, crd_rsp_field=0xf, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0x59b7463e2ed1c, tag=0x4240, poison=1), 0))
+   345.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c1_rollover_0 (10/21)
+   390.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3100016d70  got 0x3100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0, chunks_ovr=0), 0))
+   390.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_c1_rollover_0 failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 288, in test_c1_rollover_0
+                                                            await _rollover_case(dut, [0, 1, 2, 3])
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+                                                            await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3100016d70  got 0x3100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0, chunks_ovr=0), 0))
+   390.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c2_rollover_1 (11/21)
+   435.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000043100000070  got 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000043100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0004, poison=0, chunks_ovr=4), 4))
+   435.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_c2_rollover_1 failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 293, in test_c2_rollover_1
+                                                            await _rollover_case(dut, [4])
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+                                                            await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000043100000070  got 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000043100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0004, poison=0, chunks_ovr=4), 4))
+   435.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c3_rollover_2 (12/21)
+   480.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000053100000070  got 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000053100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0005, poison=0, chunks_ovr=5), 5))
+   480.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_c3_rollover_2 failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 298, in test_c3_rollover_2
+                                                            await _rollover_case(dut, [5])
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+                                                            await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000053100000070  got 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000053100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0005, poison=0, chunks_ovr=5), 5))
+   480.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c4_rollover_3 (13/21)
+   525.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000063100000070  got 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000063100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0006, poison=0, chunks_ovr=6), 6))
+   525.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_c4_rollover_3 failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 303, in test_c4_rollover_3
+                                                            await _rollover_case(dut, [6])
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+                                                            await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000063100000070  got 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000063100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0006, poison=0, chunks_ovr=6), 6))
+   525.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c5_rollover_gt3 (14/21)
+   570.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000073100000070  got 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000073100000000
+                                                          output flit_is_alldata: expected 0x0  got 0x1
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0007, poison=0, chunks_ovr=7), 7))
+   570.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_c5_rollover_gt3 failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 308, in test_c5_rollover_gt3
+                                                            await _rollover_case(dut, [7, 8])
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+                                                            await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000073100000070  got 0x202000000000000000000000000000002010000000000000000000000000000020000000000000000000000073100000000
+                                                          output flit_is_alldata: expected 0x0  got 0x1
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0007, poison=0, chunks_ovr=7), 7))
+   570.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c6_chunks_sweep (15/21)
+   615.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3100016d70  got 0x3100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0, chunks_ovr=0), 0))
+   615.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_c6_chunks_sweep failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 313, in test_c6_chunks_sweep
+                                                            await _rollover_case(dut, list(range(0, fm.MAX_CHUNKS + 1)))
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 281, in _rollover_case
+                                                            await env.send([fm.Msg(kind=kind, opcode=op, tag=n, data=chunks_data(vals),
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 118, in send
+                                                            await self.drain(ready_fn=ready_fn)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 111, in drain
+                                                            await self.cycle(flit_ready=ready_fn(n) if ready_fn else 1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3100016d70  got 0x3100000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0, chunks_ovr=0), 0))
+   615.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_d1_llcrd_idle_format (16/21)
+   650.01ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 3 (DIRECTION=1)
+                                                          output flit_is_control: expected 0x0  got 0x1
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0xb, crd_data_field=0xe, crd_rsp_field=0x9, force_llcrd=0x1, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset')
+   650.01ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_d1_llcrd_idle_format failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 336, in test_d1_llcrd_idle_format
+                                                            await env.cycle(force_llcrd=1)
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 3 (DIRECTION=1)
+                                                          output flit_is_control: expected 0x0  got 0x1
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0xb, crd_data_field=0xe, crd_rsp_field=0x9, force_llcrd=0x1, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset')
+   650.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_d2_llcrd_not_mid_rollover (17/21)
+   695.02ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3000000000000000000000000000000020000000000000000000000000000000100000000000000000000003100000070  got 0x3000000000000000000000000000000020000000000000000000000000000000100000000000000000000003100000000
+                                                          output flit_is_alldata: expected 0x0  got 0x1
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x1, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0, chunks_ovr=8), 8))
+   695.02ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_d2_llcrd_not_mid_rollover failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 350, in test_d2_llcrd_not_mid_rollover
+                                                            await env.cycle(force_llcrd=1)    # request during rollover (one-cycle pulse)
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x3000000000000000000000000000000020000000000000000000000000000000100000000000000000000003100000070  got 0x3000000000000000000000000000000020000000000000000000000000000000100000000000000000000003100000000
+                                                          output flit_is_alldata: expected 0x0  got 0x1
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Sz                 expected 1  got 0
+                                                            hdr.Slot0              expected 3  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x1, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=1, op=0x0, addr=0x0, tag=0x0000, poison=0, chunks_ovr=8), 8))
+   695.02ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_d3_llcrd_priority_over_msg (18/21)
+   730.02ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 3 (DIRECTION=1)
+                                                          output flit_is_control: expected 0x0  got 0x1
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x33, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x1, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset')
+   730.02ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_d3_llcrd_priority_over_msg failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 362, in test_d3_llcrd_priority_over_msg
+                                                            out = await env.cycle(force_llcrd=1)       # message and LLCRD both pending
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 3 (DIRECTION=1)
+                                                          output flit_is_control: expected 0x0  got 0x1
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x1, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x33, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x1, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset')
+   730.02ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_d4_llcrd_latched_under_backpressure (19/21)
+   775.02ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x5531000000000000016d60  got 0x5531000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x1, flit_ready=0x0
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0055, poison=0), 0))
+   775.02ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_d4_llcrd_latched_under_backpressure failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 386, in test_d4_llcrd_latched_under_backpressure
+                                                            await env.cycle(flit_ready=0, force_llcrd=1)   # stalled + one-cycle LLCRD pulse
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 4 (DIRECTION=1)
+                                                          output flit_out: expected 0x5531000000000000016d60  got 0x5531000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0x0, crd_data_field=0x0, crd_rsp_field=0x0, force_llcrd=0x1, flit_ready=0x0
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (3, ('msg', Msg(kind=0, op=0x0, addr=0x0, tag=0x0055, poison=0), 0))
+   775.02ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_e1_packer_random (20/21)
+   800.02ns INFO     cocotb.flit_packer                 RANDOM SEED: run seed TB_SEED=1234, test seed=1234003803
+   800.02ns INFO     cocotb.flit_packer                 E1 iteration 0: sub-seed 957080061
+   850.02ns ERROR    cocotb.flit_packer                 [flit_packer[D1]] FIRST MISMATCH at cycle 7 (DIRECTION=1)
+                                                          output flit_out: expected 0x58a8310000000000b6f16d60  got 0x58a831000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                            hdr.RspCrd             expected 15  got 0
+                                                            hdr.ReqCrd             expected 6  got 0
+                                                            hdr.DataCrd            expected 11  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0xd, crd_data_field=0x3, crd_rsp_field=0x7, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (6, ('msg', Msg(kind=0, op=0x0, addr=0xce408e33e4018, tag=0x58a8, poison=0), 0))
+   850.02ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_e1_packer_random failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 411, in test_e1_packer_random
+                                                            await env.cycle(force_llcrd=int(r.random() < 0.04),
+                                                          File "/workspace/work/submission/original_project/tb/tests/packer_env.py", line 98, in cycle
+                                                            out = await self.bench.cycle(inp)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/work/submission/original_project/tb/harness/lockstep.py", line 36, in cycle
+                                                            self.sb.compare(self.cycle_no, inputs, expected, actual, self.history)
+                                                          File "/workspace/work/submission/original_project/tb/harness/scoreboard.py", line 44, in compare
+                                                            raise Mismatch(msg)
+                                                        tb.harness.scoreboard.Mismatch: [flit_packer[D1]] FIRST MISMATCH at cycle 7 (DIRECTION=1)
+                                                          output flit_out: expected 0x58a8310000000000b6f16d60  got 0x58a831000000000000000000
+                                                          flit_out field differences (decoded with the EXPECTED flit type):
+                                                            hdr.Slot0              expected 3  got 0
+                                                            hdr.Slot1              expected 5  got 0
+                                                            hdr.Slot2              expected 5  got 0
+                                                            hdr.Slot3              expected 5  got 0
+                                                            hdr.RspCrd             expected 15  got 0
+                                                            hdr.ReqCrd             expected 6  got 0
+                                                            hdr.DataCrd            expected 11  got 0
+                                                          inputs this cycle: rst_n=0x1, msg_valid=0x0, msg_kind=0x0, msg_opcode=0x0, msg_addr=0x0, msg_tag=0x0, msg_poison=0x0, msg_byte_en=0x0, chunks_ovr_en=0x0, chunks_ovr=0x0, crd_req_field=0xd, crd_data_field=0x3, crd_rsp_field=0x7, force_llcrd=0x0, flit_ready=0x1
+                                                          recent model events: (0, 'reset'); (1, 'reset'); (2, 'reset'); (6, ('msg', Msg(kind=0, op=0x0, addr=0xce408e33e4018, tag=0x58a8, poison=0), 0))
+   850.02ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_zz_coverage (21/21)
+                                                            Prints the functional coverage of this run and fails if a goal was missed.
+   875.02ns INFO     cocotb.flit_packer                 
+                                                        ===== FUNCTIONAL COVERAGE: flit_packer =====
+                                                          opcode                       Cmp:5, MemData:10
+                                                          rollover_len                 0:7, 1:3, 2:1, 3:1, >3:3
+                                                          llcrd_event                  idle:0, deferred_by_rollover:1, priority_over_msg:0, latched_under_backpressure:1
+                                                          backpressure                 stall_cycle:2
+                                                          MISSING: [('llcrd_event', 'idle'), ('llcrd_event', 'priority_over_msg')]
+   875.02ns WARNING  cocotb.regression                  tb.tests.test_flit_packer.test_zz_coverage failed
+                                                        Traceback (most recent call last):
+                                                          File "/workspace/work/submission/original_project/tb/tests/test_flit_packer.py", line 422, in test_zz_coverage
+                                                            assert not COV.missing(), f"coverage holes: {COV.missing()}"
+                                                        AssertionError: coverage holes: [('llcrd_event', 'idle'), ('llcrd_event', 'priority_over_msg')]
+                                                        assert not [('llcrd_event', 'idle'), ('llcrd_event', 'priority_over_msg')]
+                                                         +  where [('llcrd_event', 'idle'), ('llcrd_event', 'priority_over_msg')] = missing()
+                                                         +    where missing = <tb.harness.coverage.Coverage object at 0x7f2599521f70>.missing
+   875.02ns INFO     cocotb.regression                  ****************************************************************************************************************************
+                                                        ** TEST                                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************************************
+                                                        ** tb.tests.test_flit_packer.test_a1_m2s_req_opcodes                    PASS          25.00           0.00      19772.72  **
+                                                        ** tb.tests.test_flit_packer.test_a2_m2s_rwd_opcodes                    PASS          25.00           0.00      64872.55  **
+                                                        ** tb.tests.test_flit_packer.test_a3_req_vs_rwd_addr_bit5               PASS          25.00           0.00      69692.04  **
+                                                        ** tb.tests.test_flit_packer.test_a4_s2m_ndr_drs                        FAIL          45.00           0.00      86260.27  **
+                                                        ** tb.tests.test_flit_packer.test_a5_worked_example_memrd               FAIL          45.00           0.00      83281.67  **
+                                                        ** tb.tests.test_flit_packer.test_a6_back_to_back                       FAIL          45.00           0.00      71257.55  **
+                                                        ** tb.tests.test_flit_packer.test_a7_backpressure                       FAIL          45.00           0.00      59789.86  **
+                                                        ** tb.tests.test_flit_packer.test_a8_reset_mid_traffic                  FAIL          45.00           0.00      64319.25  **
+                                                        ** tb.tests.test_flit_packer.test_a9_header_fields_and_credits          FAIL          45.00           0.00      79617.55  **
+                                                        ** tb.tests.test_flit_packer.test_c1_rollover_0                         FAIL          45.00           0.00      79361.58  **
+                                                        ** tb.tests.test_flit_packer.test_c2_rollover_1                         FAIL          45.00           0.00      83625.71  **
+                                                        ** tb.tests.test_flit_packer.test_c3_rollover_2                         FAIL          45.00           0.00      75404.67  **
+                                                        ** tb.tests.test_flit_packer.test_c4_rollover_3                         FAIL          45.00           0.00      75461.70  **
+                                                        ** tb.tests.test_flit_packer.test_c5_rollover_gt3                       FAIL          45.00           0.00      92940.64  **
+                                                        ** tb.tests.test_flit_packer.test_c6_chunks_sweep                       FAIL          45.00           0.00      97661.55  **
+                                                        ** tb.tests.test_flit_packer.test_d1_llcrd_idle_format                  FAIL          35.00           0.00     107978.37  **
+                                                        ** tb.tests.test_flit_packer.test_d2_llcrd_not_mid_rollover             FAIL          45.00           0.00      93571.63  **
+                                                        ** tb.tests.test_flit_packer.test_d3_llcrd_priority_over_msg            FAIL          35.00           0.00     106199.95  **
+                                                        ** tb.tests.test_flit_packer.test_d4_llcrd_latched_under_backpressure   FAIL          45.00           0.00      93959.06  **
+                                                        ** tb.tests.test_flit_packer.test_e1_packer_random                      FAIL          75.00           0.00     111669.79  **
+                                                        ** tb.tests.test_flit_packer.test_zz_coverage                           FAIL          25.00           0.00      58878.81  **
+                                                        ****************************************************************************************************************************
+                                                        ** TESTS=21 PASS=3 FAIL=18 SKIP=0                                                    875.02           0.02      42412.64  **
+                                                        ****************************************************************************************************************************

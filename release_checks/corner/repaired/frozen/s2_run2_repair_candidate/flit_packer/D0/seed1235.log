@@ -1,0 +1,98 @@
+Skipping compilation of /workspace/work/public_build/checks/corner/repaired/frozen/s2_run2_repair_candidate/flit_packer/D0/build/sim.vvp
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/workspace/work/tools-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /workspace/work/tools-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1235
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /workspace/work/tools-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a1_m2s_req_opcodes (1/21)
+    85.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a1_m2s_req_opcodes passed
+    85.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a2_m2s_rwd_opcodes (2/21)
+   190.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a2_m2s_rwd_opcodes passed
+   190.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a3_req_vs_rwd_addr_bit5 (3/21)
+   385.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a3_req_vs_rwd_addr_bit5 passed
+   385.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a4_s2m_ndr_drs (4/21)
+   410.00ns INFO     cocotb.flit_packer                 A4 is S2M-only: skipped for DIRECTION=0
+   410.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a4_s2m_ndr_drs passed
+   410.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a5_worked_example_memrd (5/21)
+                                                            Design spec v2 §6, reproduced field by field.
+   465.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a5_worked_example_memrd passed
+   465.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a6_back_to_back (6/21)
+   490.00ns INFO     cocotb.flit_packer                 RANDOM SEED: run seed TB_SEED=1235, test seed=1235003711
+   960.00ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a6_back_to_back passed
+   960.00ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a7_backpressure (7/21)
+   985.01ns INFO     cocotb.flit_packer                 RANDOM SEED: run seed TB_SEED=1235, test seed=1235003712
+  2405.01ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a7_backpressure passed
+  2405.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a8_reset_mid_traffic (8/21)
+  2510.01ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a8_reset_mid_traffic passed
+  2510.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_a9_header_fields_and_credits (9/21)
+  2535.01ns INFO     cocotb.flit_packer                 RANDOM SEED: run seed TB_SEED=1235, test seed=1235003714
+  3415.01ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_a9_header_fields_and_credits passed
+  3415.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c1_rollover_0 (10/21)
+  3680.01ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_c1_rollover_0 passed
+  3680.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c2_rollover_1 (11/21)
+  3785.01ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_c2_rollover_1 passed
+  3785.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c3_rollover_2 (12/21)
+  3890.01ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_c3_rollover_2 passed
+  3890.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c4_rollover_3 (13/21)
+  3995.01ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_c4_rollover_3 passed
+  3995.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c5_rollover_gt3 (14/21)
+  4200.01ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_c5_rollover_gt3 passed
+  4200.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_c6_chunks_sweep (15/21)
+  4885.01ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_c6_chunks_sweep passed
+  4885.01ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_d1_llcrd_idle_format (16/21)
+  4940.02ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_d1_llcrd_idle_format passed
+  4940.02ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_d2_llcrd_not_mid_rollover (17/21)
+  5025.02ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_d2_llcrd_not_mid_rollover passed
+  5025.02ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_d3_llcrd_priority_over_msg (18/21)
+  5150.02ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_d3_llcrd_priority_over_msg passed
+  5150.02ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_d4_llcrd_latched_under_backpressure (19/21)
+  5235.02ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_d4_llcrd_latched_under_backpressure passed
+  5235.02ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_e1_packer_random (20/21)
+  5260.02ns INFO     cocotb.flit_packer                 RANDOM SEED: run seed TB_SEED=1235, test seed=1235003806
+  5260.02ns INFO     cocotb.flit_packer                 E1 iteration 0: sub-seed 4152427980
+  9270.02ns INFO     cocotb.flit_packer                 E1 iteration 1: sub-seed 1928729142
+ 13280.02ns INFO     cocotb.flit_packer                 E1 iteration 2: sub-seed 2965225481
+ 17320.02ns INFO     cocotb.flit_packer                 E1 iteration 3: sub-seed 1559654286
+ 21330.02ns INFO     cocotb.flit_packer                 E1 iteration 4: sub-seed 3648193085
+ 25360.02ns INFO     cocotb.flit_packer                 E1 iteration 5: sub-seed 136303034
+ 29410.02ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_e1_packer_random passed
+ 29410.02ns INFO     cocotb.regression                  running tb.tests.test_flit_packer.test_zz_coverage (21/21)
+                                                            Prints the functional coverage of this run and fails if a goal was missed.
+ 29435.02ns INFO     cocotb.flit_packer                 
+                                                        ===== FUNCTIONAL COVERAGE: flit_packer =====
+                                                          opcode                       MemRd:138, MemRdData:113, MemWr:117, MemWrPtl:97
+                                                          rollover_len                 0:247, 1:82, 2:88, 3:19, >3:29
+                                                          llcrd_event                  idle:69, deferred_by_rollover:14, priority_over_msg:39, latched_under_backpressure:22
+                                                          backpressure                 stall_cycle:658
+                                                          ALL GOALS HIT
+ 29435.02ns INFO     cocotb.regression                  tb.tests.test_flit_packer.test_zz_coverage passed
+ 29435.02ns INFO     cocotb.regression                  ****************************************************************************************************************************
+                                                        ** TEST                                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************************************
+                                                        ** tb.tests.test_flit_packer.test_a1_m2s_req_opcodes                    PASS          85.00           0.00      26597.63  **
+                                                        ** tb.tests.test_flit_packer.test_a2_m2s_rwd_opcodes                    PASS         105.00           0.00      48334.73  **
+                                                        ** tb.tests.test_flit_packer.test_a3_req_vs_rwd_addr_bit5               PASS         195.00           0.00      51110.30  **
+                                                        ** tb.tests.test_flit_packer.test_a4_s2m_ndr_drs                        PASS          25.00           0.00      56434.05  **
+                                                        ** tb.tests.test_flit_packer.test_a5_worked_example_memrd               PASS          55.00           0.03       2022.57  **
+                                                        ** tb.tests.test_flit_packer.test_a6_back_to_back                       PASS         495.00           0.01      43002.20  **
+                                                        ** tb.tests.test_flit_packer.test_a7_backpressure                       PASS        1445.00           0.03      52816.33  **
+                                                        ** tb.tests.test_flit_packer.test_a8_reset_mid_traffic                  PASS         105.00           0.00      49350.80  **
+                                                        ** tb.tests.test_flit_packer.test_a9_header_fields_and_credits          PASS         905.00           0.02      52904.02  **
+                                                        ** tb.tests.test_flit_packer.test_c1_rollover_0                         PASS         265.00           0.01      47356.52  **
+                                                        ** tb.tests.test_flit_packer.test_c2_rollover_1                         PASS         105.00           0.04       2855.44  **
+                                                        ** tb.tests.test_flit_packer.test_c3_rollover_2                         PASS         105.00           0.00      46585.28  **
+                                                        ** tb.tests.test_flit_packer.test_c4_rollover_3                         PASS         105.00           0.00      44197.85  **
+                                                        ** tb.tests.test_flit_packer.test_c5_rollover_gt3                       PASS         205.00           0.00      44321.21  **
+                                                        ** tb.tests.test_flit_packer.test_c6_chunks_sweep                       PASS         685.00           0.01      49196.81  **
+                                                        ** tb.tests.test_flit_packer.test_d1_llcrd_idle_format                  PASS          55.00           0.00      45005.38  **
+                                                        ** tb.tests.test_flit_packer.test_d2_llcrd_not_mid_rollover             PASS          85.00           0.00      39429.14  **
+                                                        ** tb.tests.test_flit_packer.test_d3_llcrd_priority_over_msg            PASS         125.00           0.00      50767.44  **
+                                                        ** tb.tests.test_flit_packer.test_d4_llcrd_latched_under_backpressure   PASS          85.00           0.00      49905.27  **
+                                                        ** tb.tests.test_flit_packer.test_e1_packer_random                      PASS       24175.00           0.67      36224.77  **
+                                                        ** tb.tests.test_flit_packer.test_zz_coverage                           PASS          25.00           0.00      37642.61  **
+                                                        ****************************************************************************************************************************
+                                                        ** TESTS=21 PASS=21 FAIL=0 SKIP=0                                                  29435.02           0.84      34981.64  **
+                                                        ****************************************************************************************************************************

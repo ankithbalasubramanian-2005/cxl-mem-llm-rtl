@@ -1,0 +1,5 @@
+tag,module,rtl,sha256,direction,status,phase,cells,flipflops,latches,logic_depth,seconds,peak_rss_mb,log,error
+candidate,flit_packer,rtl/candidate/flit_packer.sv,d3ebbb20016c1515e6eb5f5bcf418f9da9cc49e62f8cf194c35c1f106bbe6111,0,PASS,synthesis,13499,1544,0,25,5.07,230.3,candidate/flit_packer/D0/yosys.log,
+candidate,flit_packer,rtl/candidate/flit_packer.sv,d3ebbb20016c1515e6eb5f5bcf418f9da9cc49e62f8cf194c35c1f106bbe6111,1,PASS,synthesis,12430,1544,0,25,4.56,229.5,candidate/flit_packer/D1/yosys.log,
+candidate,credit_tracker,rtl/candidate/credit_tracker.sv,12a86f859688fdc0f1943c63e0983bf87dfde9e32cf2f8790905727fefea4803,0,PASS,synthesis,450,30,0,28,0.51,168.6,candidate/credit_tracker/D0/yosys.log,
+candidate,credit_tracker,rtl/candidate/credit_tracker.sv,12a86f859688fdc0f1943c63e0983bf87dfde9e32cf2f8790905727fefea4803,1,PASS,synthesis,450,30,0,28,0.76,177.2,candidate/credit_tracker/D1/yosys.log,

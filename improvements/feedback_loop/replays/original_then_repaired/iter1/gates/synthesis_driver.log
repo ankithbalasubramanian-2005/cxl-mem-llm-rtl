@@ -1,0 +1,9 @@
+RUN candidate/flit_packer/D0
+PASS cells= 13499 depth= 25 
+RUN candidate/flit_packer/D1
+PASS cells= 12430 depth= 25 
+RUN candidate/credit_tracker/D0
+PASS cells= 450 depth= 28 
+RUN candidate/credit_tracker/D1
+PASS cells= 450 depth= 28 
+Completed 4 configurations; summary: /workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/synthesis/summary.csv

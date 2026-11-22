@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED_BY_TOOL",
+  "mode": "offline_fixture_replay",
+  "iterations": 1,
+  "strategy": 2,
+  "seed": 1234,
+  "gates": [
+    "syntax/interface",
+    "functional D0/D1",
+    "assertions D0/D1",
+    "synthesis D0/D1"
+  ],
+  "live_model_calls": 0,
+  "loop_source_sha256": "e6177485533ee98b68f541b2e94bb48bce9207bfb7a7e3e10623f4c1ac9310c7",
+  "note": "Fixture replay checks the orchestration only. It does not demonstrate LLM repair ability or improve the nine-run convergence statistics."
+}

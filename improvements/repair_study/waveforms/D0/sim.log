@@ -1,0 +1,4 @@
+VCD info: dumpfile credit_repair.vcd opened for output.
+DIRECTION=0 BEFORE=191 AFTER=192 EXPECTED=192
+PASS: original counterexample and repaired result captured together
+/workspace/work/submission/improvements/repair_study/waveforms/credit_repair_wave_tb.sv:64: $finish called at 2440000 (1ps)

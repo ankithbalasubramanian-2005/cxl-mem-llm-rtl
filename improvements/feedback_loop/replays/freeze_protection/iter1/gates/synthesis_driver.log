@@ -1,0 +1,5 @@
+RUN candidate/credit_tracker/D0
+PASS cells= 450 depth= 28 
+RUN candidate/credit_tracker/D1
+PASS cells= 450 depth= 28 
+Completed 2 configurations; summary: /workspace/work/submission/improvements/feedback_loop/replays/freeze_protection/iter1/gates/synthesis/summary.csv

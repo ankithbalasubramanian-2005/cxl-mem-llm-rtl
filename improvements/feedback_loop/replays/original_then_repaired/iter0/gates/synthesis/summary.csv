@@ -1,0 +1,5 @@
+tag,module,rtl,sha256,direction,status,phase,cells,flipflops,latches,logic_depth,seconds,peak_rss_mb,log,error
+candidate,flit_packer,rtl/candidate/flit_packer.sv,7a16bba29a5c2436911f1a49c502a4041c7f9af79eec39549bcbb119b76baa7d,0,STRUCTURAL_ERROR,elaboration,,,,,0.76,175.1,candidate/flit_packer/D0/yosys.log,ERROR: Found 1 problems in 'check -assert'.
+candidate,flit_packer,rtl/candidate/flit_packer.sv,7a16bba29a5c2436911f1a49c502a4041c7f9af79eec39549bcbb119b76baa7d,1,PASS,synthesis,12432,1544,0,25,4.56,229.8,candidate/flit_packer/D1/yosys.log,
+candidate,credit_tracker,rtl/candidate/credit_tracker.sv,c9abe4ee44f139fc6856fb3bf859731fa2edf21e9537c74edf6e1373e3e9f815,0,PASS,synthesis,390,30,0,23,0.51,169.2,candidate/credit_tracker/D0/yosys.log,
+candidate,credit_tracker,rtl/candidate/credit_tracker.sv,c9abe4ee44f139fc6856fb3bf859731fa2edf21e9537c74edf6e1373e3e9f815,1,PASS,synthesis,390,30,0,23,0.51,160.1,candidate/credit_tracker/D1/yosys.log,

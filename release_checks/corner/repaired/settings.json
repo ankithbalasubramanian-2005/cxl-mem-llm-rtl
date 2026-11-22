@@ -1,0 +1,19 @@
+{
+  "study": "post-experiment manual repair, not a tenth official generation run",
+  "seeds": [
+    1234,
+    1235,
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243
+  ],
+  "frozen_tests": "uploaded test modules and Python golden models unchanged",
+  "assertions": "same supplemental monitors and deterministic seeds as original validation",
+  "timeout_seconds": 180,
+  "sources": "rtl/s2_run2_repair_candidate"
+}

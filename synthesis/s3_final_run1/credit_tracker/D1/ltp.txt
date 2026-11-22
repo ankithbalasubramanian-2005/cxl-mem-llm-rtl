@@ -1,0 +1,26 @@
+11. Executing LTP pass (find longest path).
+
+Longest topological path in credit_tracker (length=21):
+    0: \snd[0] [12]
+    1: $abc$3292$auto$simplemap.cc:148:simplemap_reduce$1007[2] (via $abc$3294$blif$3294$56)
+    2: $abc$3292$auto$simplemap.cc:148:simplemap_reduce$1011[1] (via $abc$3292$blif$3292$68)
+    3: \can_send [1] (via $abc$3294$blif$3294$14)
+    4: $119y (via $abc$3294$blif$3294$15)
+    5: $abc$3294$new_n53 (via $abc$3294$blif$3294$16)
+    6: $abc$3294$new_n76 (via $abc$3294$blif$3294$39)
+    7: $abc$3294$new_n81 (via $abc$3294$blif$3294$44)
+    8: $abc$3294$new_n82 (via $abc$3294$blif$3294$45)
+    9: $abc$3294$new_n83 (via $abc$3294$blif$3294$46)
+   10: $abc$3294$new_n85 (via $abc$3294$blif$3294$48)
+   11: $abc$3294$new_n86 (via $abc$3294$blif$3294$49)
+   12: $abc$3294$new_n87 (via $abc$3294$blif$3294$50)
+   13: $auto$alumacc.cc:578:replace_alu$598.CO [3] (via $abc$3294$blif$3294$51)
+   14: $abc$3292$new_n152 (via $abc$3292$blif$3292$56)
+   15: $abc$3292$new_n153 (via $abc$3292$blif$3292$57)
+   16: $abc$3292$new_n154 (via $abc$3292$blif$3292$58)
+   17: $abc$3292$new_n155 (via $abc$3292$blif$3292$59)
+   18: $abc$3292$new_n156 (via $abc$3292$blif$3292$60)
+   19: $abc$3292$ns$124[6] (via $abc$3292$blif$3292$61)
+   20: $abc$3292$auto$rtlil.cc:3246:Or$579 (via $abc$3292$blif$3292$67)
+   21: $abc$3294$auto$simple.cc:254:combine_resets$872 (via $abc$3294$blif$3294$6)
+   ff: \snd[0] [8] (via $auto$ff.cc:337:slice$1442)

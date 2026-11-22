@@ -1,0 +1,2 @@
+FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:23: A_CREDIT_TAKEN
+       Time: 15000  Scope: packer_assert_tb.monitor

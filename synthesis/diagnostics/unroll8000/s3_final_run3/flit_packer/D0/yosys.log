@@ -1,0 +1,59 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `synth.ys' --
+
+1. Executing SLANG frontend.
+Traceback (most recent call last):
+  File "/workspace/work/tools-venv/bin/yowasp-yosys", line 8, in <module>
+    sys.exit(_run_yosys_argv())
+             ^^^^^^^^^^^^^^^^^
+  File "/workspace/work/tools-venv/lib/python3.12/site-packages/yowasp_yosys/__init__.py", line 12, in _run_yosys_argv
+    sys.exit(run_yosys(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/tools-venv/lib/python3.12/site-packages/yowasp_yosys/__init__.py", line 7, in run_yosys
+    return yowasp_runtime.run_wasm(__package__, "yosys.wasm", resources=["share"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/tools-venv/lib/python3.12/site-packages/yowasp_runtime/__init__.py", line 151, in run_wasm
+    raise exception # re-raise to preserve backtrace
+    ^^^^^^^^^^^^^^^
+  File "/workspace/work/tools-venv/lib/python3.12/site-packages/yowasp_runtime/__init__.py", line 138, in run
+    app.exports(store)["_start"](store)
+  File "/workspace/work/tools-venv/lib/python3.12/site-packages/wasmtime/_func.py", line 93, in __call__
+    with enter_wasm(store) as trap:
+         ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/workspace/work/tools-venv/lib/python3.12/site-packages/wasmtime/_func.py", line 238, in enter_wasm
+    raise trap_obj
+wasmtime._trap.Trap: error while executing at wasm backtrace:
+    0: yosys.wasm!Yosys::format_emit_long_long(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>&, std::__2::basic_string_view<char, std::__2::char_traits<char>>, int*, Yosys::DynamicIntCount, long long)
+    1:  0x55b22 - yosys.wasm!void Yosys::format_emit_one<int>(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>&, std::__2::basic_string_view<char, std::__2::char_traits<char>>, Yosys::FoundFormatSpec const&, int*, int const&)
+    2:  0x508a7 - yosys.wasm!void Yosys::format_emit<int>(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>&, std::__2::basic_string_view<char, std::__2::char_traits<char>>, int, bool, Yosys::FoundFormatSpec const*, int*, Yosys::DynamicIntCount, int const&)
+    3:  0x65d30 - yosys.wasm!void Yosys::format_emit<int, int>(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>&, std::__2::basic_string_view<char, std::__2::char_traits<char>>, int, bool, Yosys::FoundFormatSpec const*, int*, Yosys::DynamicIntCount, int const&, int const&)
+    4:  0x65bd9 - yosys.wasm!void Yosys::format_emit<int, int, int>(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>&, std::__2::basic_string_view<char, std::__2::char_traits<char>>, int, bool, Yosys::FoundFormatSpec const*, int*, Yosys::DynamicIntCount, int const&, int const&, int const&)
+    5:  0x61cde - yosys.wasm!void Yosys::format_emit<int, int, int, int>(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>&, std::__2::basic_string_view<char, std::__2::char_traits<char>>, int, bool, Yosys::FoundFormatSpec const*, int*, Yosys::DynamicIntCount, int const&, int const&, int const&, int const&)
+    6: 0x2a4a07 - yosys.wasm!void Yosys::format_emit<char const*, int, int, int, int>(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>&, std::__2::basic_string_view<char, std::__2::char_traits<char>>, int, bool, Yosys::FoundFormatSpec const*, int*, Yosys::DynamicIntCount, char const* const&, int const&, int const&, int const&, int const&)
+    7: 0x101ea62 - yosys.wasm!slang_frontend::format_src(slang::SourceManager const*, slang::SourceRange)
+    8: 0x102029b - yosys.wasm!void slang_frontend::transfer_attrs1<slang::ast::Statement const>(slang_frontend::NetlistContext&, slang::ast::Statement const&, Yosys::RTLIL::AttrObject*)
+    9: 0x102024d - yosys.wasm!slang_frontend::transfer_attrs(slang_frontend::NetlistContext&, slang::ast::Statement const&, Yosys::RTLIL::AttrObject*)
+   10: 0x101d522 - yosys.wasm!slang_frontend::Case::copy_into(slang_frontend::NetlistContext&, Yosys::RTLIL::CaseRule*)
+   11: 0x101d469 - yosys.wasm!slang_frontend::Switch::lower(slang_frontend::NetlistContext&)
+   12: 0x101d9c3 - yosys.wasm!slang_frontend::Case::copy_into(slang_frontend::NetlistContext&, Yosys::RTLIL::CaseRule*)
+   13: 0x101d469 - yosys.wasm!slang_frontend::Switch::lower(slang_frontend::NetlistContext&)
+   14: 0x101d9c3 - yosys.wasm!slang_frontend::Case::copy_into(slang_frontend::NetlistContext&, Yosys::RTLIL::CaseRule*)
+   15: 0x101d469 - yosys.wasm!slang_frontend::Switch::lower(slang_frontend::NetlistContext&)
+   16: 0x101d9c3 - yosys.wasm!slang_frontend::Case::copy_into(slang_frontend::NetlistContext&, Yosys::RTLIL::CaseRule*)
+   17: 0x101d469 - yosys.wasm!slang_frontend::Switch::lower(slang_frontend::NetlistContext&)
+   18: 0x101d9c3 - yosys.wasm!slang_frontend::Case::copy_into(slang_frontend::NetlistContext&, Yosys::RTLIL::CaseRule*)
+   19: 0x101d469 - yosys.wasm!slang_frontend::Switch::lower(slang_frontend::NetlistContext&)
+note: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information
+
+Caused by:
+    wasm trap: call stack exhausted
+

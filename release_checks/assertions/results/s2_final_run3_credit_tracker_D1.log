@@ -1,0 +1,2 @@
+PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles
+/workspace/output/cxl-mem-llm-rtl/verification/credit_assert_tb.sv:33: $finish called at 22540000 (1ps)

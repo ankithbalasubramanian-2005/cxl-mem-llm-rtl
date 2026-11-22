@@ -1,0 +1,17 @@
+design,tag,origin,module,direction,cells,flipflops,latches,logic_depth,cell_delta_vs_baseline_pct,depth_delta_levels
+User reference,user_reference_baseline,User-provided baseline,flit_packer,0,9717,1547,0,14,0.0,0
+User reference,user_reference_baseline,User-provided baseline,flit_packer,1,8877,1547,0,11,0.0,0
+User reference,user_reference_baseline,User-provided baseline,credit_tracker,0,539,30,0,36,0.0,0
+User reference,user_reference_baseline,User-provided baseline,credit_tracker,1,539,30,0,36,0.0,0
+S1 run 3,s1_final_run3,Original generated design,flit_packer,0,9674,1547,0,20,-0.4425,6
+S1 run 3,s1_final_run3,Original generated design,flit_packer,1,9319,1547,0,17,4.9792,6
+S1 run 3,s1_final_run3,Original generated design,credit_tracker,0,547,30,0,35,1.4842,-1
+S1 run 3,s1_final_run3,Original generated design,credit_tracker,1,547,30,0,35,1.4842,-1
+S2 run 1,s2_final_run1,Original generated design,flit_packer,0,8538,1547,0,15,-12.1334,1
+S2 run 1,s2_final_run1,Original generated design,flit_packer,1,8508,1547,0,16,-4.1568,5
+S2 run 1,s2_final_run1,Original generated design,credit_tracker,0,617,30,0,31,14.4712,-5
+S2 run 1,s2_final_run1,Original generated design,credit_tracker,1,617,30,0,31,14.4712,-5
+S2 run 2 repaired,s2_run2_repair_candidate,Separate manual repair,flit_packer,0,13499,1544,0,25,38.9215,11
+S2 run 2 repaired,s2_run2_repair_candidate,Separate manual repair,flit_packer,1,12430,1544,0,25,40.0248,14
+S2 run 2 repaired,s2_run2_repair_candidate,Separate manual repair,credit_tracker,0,450,30,0,28,-16.5121,-8
+S2 run 2 repaired,s2_run2_repair_candidate,Separate manual repair,credit_tracker,1,450,30,0,28,-16.5121,-8

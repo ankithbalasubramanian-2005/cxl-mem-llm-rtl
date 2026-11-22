@@ -1,0 +1,2 @@
+FATAL: /workspace/work/submission/verification/flit_packer_assertions.sv:61: A_HEADER_CREDIT_CAPTURE
+       Time: 16000  Scope: packer_assert_tb.monitor

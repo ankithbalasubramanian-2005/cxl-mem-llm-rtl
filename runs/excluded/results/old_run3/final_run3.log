@@ -1,0 +1,41 @@
+nohup: ignoring input
+Free requests left today: 50
+[s2_final_run3] iter 0: judge:mismatch  scores={'flit_packer': 35, 'credit_tracker': 0}  (feedback 4527 chars)
+[s2_final_run3] iter 1: judge:mismatch  scores={'flit_packer': 35, 'credit_tracker': 0}  (feedback 4684 chars)
+[s2_final_run3] iter 2: syntax  scores=None  (feedback 598 chars)
+[s2_final_run3] iter 3: judge:mismatch  scores={'flit_packer': 35, 'credit_tracker': 0}  (feedback 2605 chars)
+[s2_final_run3] iter 4: judge:mismatch  scores={'flit_packer': 35, 'credit_tracker': 0}  (feedback 2715 chars)
+[s2_final_run3] iter 5: judge:mismatch  scores={'flit_packer': 35, 'credit_tracker': 0}  (feedback 4684 chars)
+[s2_final_run3] iter 6: judge:mismatch  scores={'flit_packer': 33, 'credit_tracker': 0}  (feedback 3103 chars)
+[s2_final_run3] iter 7: judge:mismatch  scores={'flit_packer': 5, 'credit_tracker': 0}  (feedback 1994 chars)
+[s2_final_run3] iter 8: judge:mismatch  scores={'flit_packer': 2, 'credit_tracker': 0}  (feedback 1182 chars)
+[s2_final_run3] iter 9: judge:mismatch  scores={'flit_packer': 2, 'credit_tracker': 0}  (feedback 1182 chars)
+[s2_final_run3] iter 10: judge:mismatch  scores={'flit_packer': 2, 'credit_tracker': 0}  (feedback 1182 chars)
+[s2_final_run3] RESULT: stuck after 11 iteration(s); best scores: {'flit_packer': 2, 'credit_tracker': 0}
+Free requests left today: 39
+[s1_final_run3] iter 0: judge:mismatch  scores={'flit_packer': 37, 'credit_tracker': 14}  (feedback 7658 chars)
+[s1_final_run3] iter 1: syntax  scores=None  (feedback 987 chars)
+[s1_final_run3] iter 2: judge:mismatch  scores={'flit_packer': 38, 'credit_tracker': 8}  (feedback 3987 chars)
+[s1_final_run3] iter 3: judge:mismatch  scores={'flit_packer': 36, 'credit_tracker': 8}  (feedback 6343 chars)
+[s1_final_run3] iter 4: judge:mismatch  scores={'flit_packer': 37, 'credit_tracker': 12}  (feedback 6020 chars)
+[LLM] retry 1/8 in 6s (provider ended the reply early (error))
+[s1_final_run3] iter 5: judge:mismatch  scores={'flit_packer': 42, 'credit_tracker': 8}  (feedback 3023 chars)
+[s1_final_run3] iter 6: judge:mismatch  scores={'flit_packer': 36, 'credit_tracker': 0}  (feedback 4489 chars)
+[s1_final_run3] iter 7: judge:mismatch  scores={'flit_packer': 35, 'credit_tracker': 0}  (feedback 4469 chars)
+[s1_final_run3] iter 8: judge:mismatch  scores={'flit_packer': 28, 'credit_tracker': 0}  (feedback 3752 chars)
+[s1_final_run3] iter 9: judge:mismatch  scores={'flit_packer': 8, 'credit_tracker': 0}  (feedback 1956 chars)
+[s1_final_run3] iter 10: judge:mismatch  scores={'flit_packer': 2, 'credit_tracker': 0}  (feedback 2006 chars)
+[s1_final_run3] iter 11: judge:mismatch  scores={'flit_packer': 2, 'credit_tracker': 0}  (feedback 2006 chars)
+[s1_final_run3] iter 12: judge:mismatch  scores={'flit_packer': 2, 'credit_tracker': 0}  (feedback 2006 chars)
+[s1_final_run3] RESULT: stuck after 13 iteration(s); best scores: {'flit_packer': 2, 'credit_tracker': 0}
+Free requests left today: 25
+[s3_final_run3] iter 0: syntax  scores=None  (feedback 335 chars)
+[s3_final_run3] iter 1: syntax  scores=None  (feedback 389 chars)
+[s3_final_run3] iter 2: judge:mismatch  scores={'flit_packer': 35, 'credit_tracker': 12}  (feedback 6720 chars)
+[s3_final_run3] iter 3: judge:mismatch  scores={'flit_packer': 34, 'credit_tracker': 10}  (feedback 4392 chars)
+[s3_final_run3] iter 4: syntax  scores=None  (feedback 395 chars)
+[s3_final_run3] iter 5: judge:mismatch  scores={'flit_packer': 26, 'credit_tracker': 0}  (feedback 3340 chars)
+[s3_final_run3] iter 6: judge:mismatch  scores={'flit_packer': 33, 'credit_tracker': 0}  (feedback 3103 chars)
+[s3_final_run3] iter 7: judge:mismatch  scores={'flit_packer': 33, 'credit_tracker': 0}  (feedback 3103 chars)
+[s3_final_run3] iter 8: judge:mismatch  scores={'flit_packer': 33, 'credit_tracker': 0}  (feedback 3103 chars)
+[s3_final_run3] RESULT: stuck after 9 iteration(s); best scores: {'flit_packer': 26, 'credit_tracker': 0}

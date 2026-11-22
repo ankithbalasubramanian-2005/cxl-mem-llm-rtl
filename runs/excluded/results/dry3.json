@@ -1,0 +1,36 @@
+[
+  {
+    "iteration": 0,
+    "stage": "judge:mismatch",
+    "scores": {
+      "flit_packer": 0,
+      "credit_tracker": 4
+    },
+    "model": "fake",
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thought_tokens": 0,
+    "finish_reason": "STOP",
+    "llm_seconds": 0.0,
+    "feedback_chars": 1009,
+    "rtl_dir": "llm_rtl/dry3/iter0",
+    "feedback": "Failing test groups:\nFAIL  tracker  DIRECTION=0  seed=1234  tests=10  failed=['test_b3_exhaustion_no_underflow', 'test_e2_tracker_random']\nFAIL  tracker  DIRECTION=1  seed=1234  tests=10  failed=['test_b3_exhaustion_no_underflow', 'test_e2_tracker_random']\n\nDifferent mismatches from different tests (each test stops at its first difference; they are usually separate bugs, fix all of them):\n[credit_tracker[D0]] FIRST MISMATCH at cycle 8 (DIRECTION=0)\n  output tx_credits_0: expected 0x0  got 0x40\n  output tx_credits_1: expected 0x0  got 0x40\n  output can_send: expected 0x0  got 0x3\n  inputs this cycle: rst_n=0x1, tx_send=0x3, rx_crd_valid=0x0, rx_reqcrd=0x0, rx_datacrd=0x0, rx_rspcrd=0x0, buf_free=0x0, crd_taken=0x0\n\n[credit_tracker[D0]] FIRST MISMATCH at cycle 11 (DIRECTION=0)\n  output tx_credits_1: expected 0x0  got 0x40\n  output can_send: expected 0x1  got 0x3\n  inputs this cycle: rst_n=0x1, tx_send=0x1, rx_crd_valid=0x0, rx_reqcrd=0xa, rx_datacrd=0x3, rx_rspcrd=0xb, buf_free=0x0, crd_taken=0x0"
+  },
+  {
+    "iteration": 1,
+    "stage": "pass",
+    "scores": {
+      "flit_packer": 0,
+      "credit_tracker": 0
+    },
+    "model": "fake",
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thought_tokens": 0,
+    "finish_reason": "STOP",
+    "llm_seconds": 0.0,
+    "feedback_chars": 0,
+    "rtl_dir": "llm_rtl/dry3/iter1",
+    "feedback": ""
+  }
+]

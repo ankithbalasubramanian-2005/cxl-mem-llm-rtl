@@ -1,0 +1,11 @@
+[
+  {
+    "iteration": 0,
+    "mode": "offline_fixture_replay",
+    "model": "offline fixture; not an LLM-generated repair",
+    "accepted": false,
+    "blocked": true,
+    "ignored_changes_to_frozen_modules": [],
+    "module_states": {}
+  }
+]

@@ -1,0 +1,16 @@
+11. Executing LTP pass (find longest path).
+
+Longest topological path in flit_packer (length=11):
+    0: \chunks_ovr_en
+    1: \total [2] (via $abc$88043$blif$88043$14)
+    2: $auto$alumacc.cc:578:replace_alu$891.BB [1] (via $abc$88043$blif$88043$15)
+    3: $abc$88042$auto$simplemap.cc:148:simplemap_reduce$2928[1] (via $abc$88042$blif$88042$11)
+    4: $abc$88042$auto$rtlil.cc:3200:ReduceAnd$930 (via $abc$88042$blif$88042$12)
+    5: $abc$88045$new_n2253 (via $abc$88045$blif$88045$6)
+    6: $abc$88045$new_n2271 (via $abc$88045$blif$88045$24)
+    7: $abc$88045$new_n2272 (via $abc$88045$blif$88045$25)
+    8: $abc$88045$new_n2273 (via $abc$88045$blif$88045$26)
+    9: $abc$88045$new_n2274 (via $abc$88045$blif$88045$27)
+   10: $abc$88045$new_n2280 (via $abc$88045$blif$88045$33)
+   11: \nxt_flit [511] (via $abc$88045$blif$88045$34)
+   ff: \flit_out [511] (via $auto$ff.cc:337:slice$7637)

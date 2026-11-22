@@ -1,0 +1,57 @@
+Skipping compilation of /workspace/work/public_build/checks/frozen/results/s3_final_run3/credit_tracker/D0/build/sim.vvp
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/workspace/work/tools-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /workspace/work/tools-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1242
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /workspace/work/tools-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b1_reset_values (1/10)
+    35.00ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b1_reset_values passed
+    35.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b2_return_and_consume (2/10)
+   130.00ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b2_return_and_consume passed
+   130.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b3_exhaustion_no_underflow (3/10)
+   235.00ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b3_exhaustion_no_underflow passed
+   235.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b4_saturation_no_overflow (4/10)
+  3310.00ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b4_saturation_no_overflow passed
+  3310.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b5_greedy_drain (5/10)
+  4585.00ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b5_greedy_drain passed
+  4585.00ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b6_channel_mapping (6/10)
+  4740.01ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b6_channel_mapping passed
+  4740.01ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b7_ignore_cache_and_reserved (7/10)
+  4805.01ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b7_ignore_cache_and_reserved passed
+  4805.01ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_b8_select_bit (8/10)
+  5230.01ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_b8_select_bit passed
+  5230.01ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_e2_tracker_random (9/10)
+  5255.01ns INFO     cocotb.credit_tracker              RANDOM SEED: run seed TB_SEED=1242, test seed=1242003928
+  5255.01ns INFO     cocotb.credit_tracker              E2 iteration 0: sub-seed 1067776243
+ 11255.01ns INFO     cocotb.credit_tracker              E2 iteration 1: sub-seed 3258655234
+ 17255.01ns INFO     cocotb.credit_tracker              E2 iteration 2: sub-seed 2762365367
+ 23255.01ns INFO     cocotb.credit_tracker              E2 iteration 3: sub-seed 4227970973
+ 29255.01ns INFO     cocotb.credit_tracker              E2 iteration 4: sub-seed 1238798182
+ 35255.01ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_e2_tracker_random passed
+ 35255.01ns INFO     cocotb.regression                  running tb.tests.test_credit_tracker.test_zz_coverage (10/10)
+ 35280.01ns INFO     cocotb.credit_tracker              
+                                                        ===== FUNCTIONAL COVERAGE: credit_tracker =====
+                                                          sender_level                 0:539, 1-15:141, 16-63:3893, 64:2407
+                                                          pending_level                0:1374, 1-15:4620, 16-254:862, 255:124
+                                                          greedy_code                  1:210, 2:273, 3:337, 4:127, 5:56, 6:1, 7:1
+                                                          ALL GOALS HIT
+ 35280.01ns INFO     cocotb.regression                  tb.tests.test_credit_tracker.test_zz_coverage passed
+ 35280.01ns INFO     cocotb.regression                  ************************************************************************************************************************
+                                                        ** TEST                                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************************
+                                                        ** tb.tests.test_credit_tracker.test_b1_reset_values                PASS          35.00           0.00      32681.81  **
+                                                        ** tb.tests.test_credit_tracker.test_b2_return_and_consume          PASS          95.00           0.00     104852.00  **
+                                                        ** tb.tests.test_credit_tracker.test_b3_exhaustion_no_underflow     PASS         105.00           0.00     123897.90  **
+                                                        ** tb.tests.test_credit_tracker.test_b4_saturation_no_overflow      PASS        3075.00           0.02     145991.51  **
+                                                        ** tb.tests.test_credit_tracker.test_b5_greedy_drain                PASS        1275.00           0.01     137605.57  **
+                                                        ** tb.tests.test_credit_tracker.test_b6_channel_mapping             PASS         155.00           0.00     127938.35  **
+                                                        ** tb.tests.test_credit_tracker.test_b7_ignore_cache_and_reserved   PASS          65.00           0.00     105493.62  **
+                                                        ** tb.tests.test_credit_tracker.test_b8_select_bit                  PASS         425.00           0.00     151609.04  **
+                                                        ** tb.tests.test_credit_tracker.test_e2_tracker_random              PASS       30025.00           0.25     119476.98  **
+                                                        ** tb.tests.test_credit_tracker.test_zz_coverage                    PASS          25.00           0.00      56754.85  **
+                                                        ************************************************************************************************************************
+                                                        ** TESTS=10 PASS=10 FAIL=0 SKIP=0                                              35280.01           0.29     120717.39  **
+                                                        ************************************************************************************************************************

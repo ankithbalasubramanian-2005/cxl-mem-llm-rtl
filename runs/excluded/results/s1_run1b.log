@@ -1,0 +1,12 @@
+nohup: ignoring input
+[s1_run1b] iter 0: judge:mismatch  (feedback 1843 chars)
+[s1_run1b] iter 1: judge:mismatch  (feedback 1551 chars)
+[s1_run1b] iter 2: judge:mismatch  (feedback 2345 chars)
+[s1_run1b] iter 3: judge:mismatch  (feedback 2519 chars)
+[s1_run1b] iter 4: syntax  (feedback 1735 chars)
+[s1_run1b] iter 5: judge:mismatch  (feedback 1676 chars)
+[s1_run1b] iter 6: judge:mismatch  (feedback 2118 chars)
+[s1_run1b] iter 7: judge:mismatch  (feedback 1676 chars)
+[s1_run1b] iter 8: judge:mismatch  (feedback 1676 chars)
+[s1_run1b] iter 9: judge:mismatch  (feedback 2400 chars)
+[s1_run1b] RESULT: max_iter after 10 iteration(s)

@@ -1,0 +1,52 @@
+--- original/flit_packer.sv
++++ repair_candidate/flit_packer.sv
+@@ -284,6 +284,8 @@
+     next_crd_taken = 1'b0;
+     next_rem = rem;
+     next_lat = llcrd_eff;
++    // Every combinational path must define this temporary, including M2S Req.
++    is_memwrptl = 1'b0;
+     for (int i = 0; i < MAX_CHUNKS; i++) begin
+       next_chunk_reg[i] = chunk_reg[i];
+       temp_chunks[i] = chunk_reg[i];
+--- original/credit_tracker.sv
++++ repair_candidate/credit_tracker.sv
+@@ -115,24 +115,22 @@
+     snd_n[0] = (snd_next_0 > CREDIT_MAX) ? CREDIT_MAX : snd_next_0[6:0];
+     snd_n[1] = (snd_next_1 > CREDIT_MAX) ? CREDIT_MAX : snd_next_1[6:0];
+ 
+-    pend_add_0 = pend[0] + buf_free[0];
+-    pend_add_1 = pend[1] + buf_free[1];
++    // Return fields encode the OLD pending state. Keep all arithmetic wide,
++    // subtract that returned amount, add a freed buffer, then saturate once.
++    pend_add_0 = {1'b0, pend[0]};
++    pend_add_1 = {1'b0, pend[1]};
++    if (crd_taken) begin
++      if (DIRECTION == 0) begin
++        pend_add_0 = pend_add_0 - dec_credit(rsp_field_c[2:0]);
++      end else begin
++        pend_add_0 = pend_add_0 - dec_credit(req_field_c[2:0]);
++      end
++      pend_add_1 = pend_add_1 - dec_credit(data_field_c[2:0]);
++    end
++    pend_add_0 = pend_add_0 + {8'b0, buf_free[0]};
++    pend_add_1 = pend_add_1 + {8'b0, buf_free[1]};
+     pend_n[0] = (pend_add_0 > PEND_MAX) ? PEND_MAX : pend_add_0[7:0];
+     pend_n[1] = (pend_add_1 > PEND_MAX) ? PEND_MAX : pend_add_1[7:0];
+-
+-    if (crd_taken) begin
+-      if (DIRECTION == 0) begin
+-        if (pend_n[0] >= dec_credit(rsp_field_c[2:0])) pend_n[0] = pend_n[0] - dec_credit(rsp_field_c[2:0]);
+-        else pend_n[0] = 0;
+-        if (pend_n[1] >= dec_credit(data_field_c[2:0])) pend_n[1] = pend_n[1] - dec_credit(data_field_c[2:0]);
+-        else pend_n[1] = 0;
+-      end else begin
+-        if (pend_n[0] >= dec_credit(req_field_c[2:0])) pend_n[0] = pend_n[0] - dec_credit(req_field_c[2:0]);
+-        else pend_n[0] = 0;
+-        if (pend_n[1] >= dec_credit(data_field_c[2:0])) pend_n[1] = pend_n[1] - dec_credit(data_field_c[2:0]);
+-        else pend_n[1] = 0;
+-      end
+-    end
+   end
+ 
+   always_ff @(posedge clk) begin

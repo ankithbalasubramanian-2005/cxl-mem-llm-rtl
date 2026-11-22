@@ -1,0 +1,8 @@
+{
+  "directed_tests": "saturation/drain, simultaneous credit/send, rollover 0..8, stalls, LLCRD, reset",
+  "random_cycles_per_configuration": 2000,
+  "credit_rng_seed": "0x1badf00d",
+  "packer_rng_seed": "0xc001cafe",
+  "monitor_type": "simulation-only SystemVerilog immediate assertions",
+  "formal_proof": false
+}

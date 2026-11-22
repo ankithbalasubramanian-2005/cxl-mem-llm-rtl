@@ -1,0 +1,99 @@
+```systemverilog
+module flit_packer #(
+  parameter int DIRECTION  = 0,
+  parameter int MAX_CHUNKS = 8
+) (
+  input  logic                      clk,
+  input  logic                      rst_n,
+  input  logic                      msg_valid,
+  output logic                      msg_ready,
+  input  logic                      msg_kind,
+  input  logic [3:0]                msg_opcode,
+  input  logic [51:0]               msg_addr,
+  input  logic [15:0]               msg_tag,
+  input  logic                      msg_poison,
+  input  logic [63:0]               msg_byte_en,
+  input  logic [128*MAX_CHUNKS-1:0] msg_data,
+  input  logic                      chunks_ovr_en,
+  input  logic [3:0]                chunks_ovr,
+  input  logic [3:0]                crd_req_field,
+  input  logic [3:0]                crd_data_field,
+  input  logic [3:0]                crd_rsp_field,
+  output logic                      crd_taken,
+  input  logic                      force_llcrd,
+  output logic                      flit_valid,
+  input  logic                      flit_ready,
+  output logic [527:0]              flit_out,
+  output logic                      flit_is_control,
+  output logic                      flit_is_alldata
+);
+
+  localparam int SLOT_BITS = 128;
+  localparam int FLIT_BITS = 528;
+
+  typedef enum logic [1:0] {
+    S_IDLE,
+    S_ROLLOVER,
+    S_LLCRD,
+    S_MSG
+  } state_e;
+
+  state_e state, nxt_state;
+
+  logic [3:0] rem, nxt_rem;
+  logic       lat, nxt_lat;
+  logic       slot_free;
+  logic       llcrd_eff;
+  logic       msg_accepted;
+
+  logic [FLIT_BITS-1:0] nxt_flit;
+  logic                 nxt_flit_valid;
+  logic                 nxt_flit_is_control;
+  logic                 nxt_flit_is_alldata;
+
+  logic [127:0] slot0_hdr;
+  logic [127:0] slot0_msg;
+  logic [127:0] slot0_combined;
+  logic [127:0] empty_slot0_hdr;
+  logic [127:0] chunk_list [0:MAX_CHUNKS-1];
+  logic [127:0] chunk_reg   [0:MAX_CHUNKS-1];
+  logic [3:0]   data_chunks_total;
+  logic [3:0]   data_chunks_total_reg;
+  logic         hdr_sz, hdr_be;
+  logic [15:0]  crc_val;
+
+  logic         msg_buffer_valid;
+  logic         msg_kind_buf;
+  logic [3:0]   msg_opcode_buf;
+  logic [51:0]  msg_addr_buf;
+  logic [15:0]  msg_tag_buf;
+  logic         msg_poison_buf;
+  logic [63:0]  msg_byte_en_buf;
+  logic         chunks_ovr_en_buf;
+  logic [3:0]   chunks_ovr_buf;
+  logic [127:0] msg_data_buf [0:MAX_CHUNKS-1];
+
+  function automatic logic [3:0] enc_credit(input logic [7:0] cnt);
+    logic [2:0] e;
+    begin
+      if (cnt == 0)       e = 3'b000;
+      else if (cnt == 1)  e = 3'b001;
+      else if (cnt == 2)  e = 3'b010;
+      else if (cnt == 4)  e = 3'b011;
+      else if (cnt == 8)  e = 3'b100;
+      else if (cnt == 16) e = 3'b101;
+      else if (cnt == 32) e = 3'b110;
+      else                e = 3'b111;
+      return {1'b1, e};
+    end
+  endfunction
+
+  function automatic logic [127:0] build_slot0_header(
+    input logic        is_control,
+    input logic [2:0]  slot0_fmt,
+    input logic [2:0]  slot1_fmt,
+    input logic [2:0]  slot2_fmt,
+    input logic [2:0]  slot3_fmt,
+    input logic        sz_bit,
+    input logic        be_bit,
+   

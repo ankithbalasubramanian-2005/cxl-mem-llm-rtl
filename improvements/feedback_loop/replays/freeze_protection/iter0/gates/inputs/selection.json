@@ -1,0 +1,14 @@
+[
+  {
+    "tag": "candidate",
+    "module": "flit_packer",
+    "rtl": "rtl/candidate/flit_packer.sv",
+    "sha256": "e53e04845913eee57086f2f4d496a8425522460e6861cf44f24143da8bd90ef6"
+  },
+  {
+    "tag": "candidate",
+    "module": "credit_tracker",
+    "rtl": "rtl/candidate/credit_tracker.sv",
+    "sha256": "c9abe4ee44f139fc6856fb3bf859731fa2edf21e9537c74edf6e1373e3e9f815"
+  }
+]

@@ -1,0 +1,19 @@
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:294: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:295: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:296: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:297: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:268: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'be[63:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:269: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'be[63:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:301: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:302: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:303: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:304: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:313: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:314: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:315: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:316: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_data[1023:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:350: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_opcode[3:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:355: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_opcode[3:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:275: warning: always_comb process has no sensitivities.
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:287: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s1_v32_run1/flit_packer.sv:386: vvp.tgt sorry: Case unique/unique0 qualities are ignored.

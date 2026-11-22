@@ -1,0 +1,186 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./report.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(./IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1ptm.fd))
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/mathptmx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/cite/cite.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+No file report.aux.
+-- Lines per column: 58 (exact).
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+Underfull \hbox (badness 2237) in paragraph at lines 16--18
+[]\T1/ptm/b/it/9 Abstract\T1/ptm/b/n/9 ---Large lan-guage mod-els can gen-er-at
+e register-
+
+Underfull \hbox (badness 1490) in paragraph at lines 24--25
+[]\T1/ptm/m/n/10 Large lan-guage mod-els (LLMs) can pro-duce register-
+
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
+dist/fonts/enc/dvips/base/8r.enc}]
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ztmcm.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlztmcm.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/omsztmcm.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxztmcm.fd)
+[2] (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd)
+Underfull \hbox (badness 10000) in paragraph at lines 88--89
+[]\T1/ptm/m/n/10 The recorded model route is
+
+Underfull \hbox (badness 10000) in paragraph at lines 88--89
+\T1/pcr/m/n/10 nvidia/nemotron-3-ultra-550b-a55b:free
+
+
+[3 <./assets/workflow.pdf>]
+Underfull \hbox (badness 2828) in paragraph at lines 116--117
+\T1/ptm/m/n/10 in-de-pen-dent shadow-counter equa-tions, greedy en-cod-ing,
+
+
+[4]
+Underfull \vbox (badness 10000) has occurred while \output is active
+
+[5 <./assets/outcomes.pdf>]
+
+LaTeX Warning: Citation `r1' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r15' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r2' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r13' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r3' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r6' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r8' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r4' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r5' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r14' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r10' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r16' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r11' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Citation `r12' on page 6 undefined on input line 319.
+
+
+[6 <./assets/credit_waveform.pdf>]
+
+[7 <./assets/baseline_tradeoff.pdf>]
+Underfull \hbox (badness 2426) in paragraph at lines 343--344
+[]\T1/ptm/m/n/8 M. Liu, N. Pinck-ney, B. Khailany, and H. Ren, ^^PVer-ilo-gEval
+:
+
+Underfull \hbox (badness 1648) in paragraph at lines 346--347
+\T1/ptm/m/n/8 ^^PAu-toChip: Au-tomat-ing HDL Gen-er-a-tion Us-ing LLM Feed-back
+,^^Q
+
+Underfull \hbox (badness 5133) in paragraph at lines 359--360
+\T1/ptm/m/n/8 i-fi-ca-tion, Re-vi-sion 2.0, Ver-sion 1.0, Oct. 26, 2020. [On-li
+ne].
+
+Underfull \hbox (badness 1917) in paragraph at lines 359--360
+\T1/ptm/m/n/8 Avail-able: []$https : / / computeexpresslink . org / wp-[]conten
+t / uploads / 2024 / 02 /
+
+
+[8] (./report.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `report.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
+/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on report.pdf (8 pages, 181029 bytes).
+Transcript written on report.log.

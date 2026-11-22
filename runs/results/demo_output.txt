@@ -1,0 +1,87 @@
+[1m[36m
+  LLM-assisted CXL.mem link-layer RTL: comparing three prompting strategies[0m
+
+[1m[36m====================================================================================================
+  1. What differs between the strategies (only the prompt)
+====================================================================================================[0m
+  Same for all three: model, temperature, specification, interface contract,
+  exact module headers, output rules, judge, repair loop, 15-iteration limit.
+
+  [1mStrategy 1: spec only (baseline)[0m
+    full prompt: 42,621 characters (about 10,655 tokens); added block: 0 characters
+    [2m(nothing added: this is the baseline)[0m
+
+  [1mStrategy 2: + state-machine guide[0m
+    full prompt: 44,577 characters (about 11,144 tokens); added block: 1,954 characters
+    [2m| # IMPLEMENTATION GUIDE (state-machine view of section 8.12)[0m
+    [2m| ## flit_packer[0m
+    [2m| Registers: flit_valid, flit_out, flit_is_control, flit_is_alldata (the output[0m
+
+  [1mStrategy 3: + worked examples[0m
+    full prompt: 44,292 characters (about 11,073 tokens); added block: 1,669 characters
+    [2m| # WORKED EXAMPLES (illustration only; the specification above is the authority)[0m
+    [2m| ## Example 1: one M2S MemRd, DIRECTION 0[0m
+    [2m| Inputs in the handshake cycle: msg_valid=1, msg_kind=0 (Req), msg_opcode=4'b0001,[0m
+
+
+[1m[36m====================================================================================================
+  2. Classification by outcome
+====================================================================================================[0m
+  CONVERGED = all tests pass | PARTIAL = one module passes | NOT CONVERGED = neither
+
+[1m  Strategy                            Class                              Iter  Packer  Tracker    J/C/N  LLM min  Tok out[0m
+  -----------------------------------------------------------------------------------------------------------------------
+  Strategy 1: spec only (baseline)    [33mPARTIAL (credit_tracker passes)   [0m   15      20        0   11/2/2      116     199k
+  Strategy 2: + state-machine guide   [32mCONVERGED                         [0m    6       0        0    4/1/0       18      95k
+  Strategy 3: + worked examples       [31mNOT CONVERGED                     [0m   15      26       12   14/1/0       96     413k
+
+  [2mPacker / Tracker = fewest failing tests reached (both directions summed, 0 = passes).
+  J/C/N = iterations that reached the judge / compile errors / no usable code.[0m
+
+[1m[36m====================================================================================================
+  3. Convergence: fewest failing tests so far, per iteration
+====================================================================================================[0m
+
+  [1mflit_packer[0m   [2miteration:      012345678901234[0m
+    Strategy 1: spec only (baseline)    ███▇▇▇▅▅▅▅▅▅▅▅▅   [31mfinal best: 20[0m
+    Strategy 2: + state-machine guide   [2m·[0m█▄▄▂[32m✓[0m            [32mfinal best: 0[0m
+    Strategy 3: + worked examples       [2m·[0m█▇▇▆▆▆▆▆▆▆▆▆▆▆   [31mfinal best: 26[0m
+
+  [1mcredit_tracker[0m   [2miteration:      012345678901234[0m
+    Strategy 1: spec only (baseline)    ▃▃▃[32m✓[0m[32m✓[0m[32m✓[0m[32m✓[0m[32m✓[0m[32m✓[0m[32m✓[0m[32m✓[0m[32m✓[0m[32m✓[0m[32m✓[0m[32m✓[0m   [32mfinal best: 0[0m
+    Strategy 2: + state-machine guide   [2m·[0m▅▃▁[32m✓[0m[32m✓[0m            [32mfinal best: 0[0m
+    Strategy 3: + worked examples       [2m·[0m▃▃▃▃▃▃▃▃▃▃▃▃▃▃   [31mfinal best: 12[0m
+
+  [2mtaller bar = more failing tests, [32m✓[0m[2m = module passes, · = no judged result yet[0m
+
+[1m[36m====================================================================================================
+  4. Classification of what went wrong (iterations affected)
+====================================================================================================[0m
+                                                                   S1       S2       S3
+  [2mjudged iterations                                                11        4       14[0m
+  [1mProtocol-semantic[0m
+                        slot selector (hdr.Slot*)           [31m       10[0m[31m        2[0m[31m        3[0m
+                        size / byte-enable flags            [31m        5[0m[2m        0[0m[31m        3[0m
+                        message not packed (Valid=0)        [31m        6[0m[31m        1[0m[31m        1[0m
+                        credit fields / counters            [31m        5[0m[31m        3[0m[31m       14[0m
+  [1mFunctional / timing[0m
+                        handshake (msg_ready, crd_taken)    [31m        6[0m[31m        3[0m[31m        7[0m
+                        unknown outputs (X)                 [31m        1[0m[2m        0[0m[31m       10[0m
+                        simulation hang                     [2m        0[0m[2m        0[0m[31m        9[0m
+  [1mToolchain[0m
+                        compile / interface error           [31m        2[0m[31m        1[0m[31m        1[0m
+                        no usable code (provider cut-off)   [31m        2[0m[2m        0[0m[2m        0[0m
+
+  [2mEach iteration counts once per category. Categories come from the judge's own
+  field and output names; no manual labelling.[0m
+
+[1m[36m====================================================================================================
+  5. Takeaway
+====================================================================================================[0m
+  Strategy 1: spec only (baseline)    [33mPARTIAL (credit_tracker passes)[0m
+  Strategy 2: + state-machine guide   [32mCONVERGED[0m
+  Strategy 3: + worked examples       [31mNOT CONVERGED[0m
+
+  [1mCaveat:[0m one run per strategy so far. Repeat runs are planned; treat the
+  ranking as preliminary until the medians and ranges are in.
+

@@ -1,0 +1,28 @@
+11. Executing LTP pass (find longest path).
+
+Longest topological path in credit_tracker (length=23):
+    0: \rx_reqcrd [0]
+    1: $abc$3830$new_n38 (via $abc$3830$blif$3830$1)
+    2: $abc$3830$new_n50 (via $abc$3830$blif$3830$13)
+    3: $abc$3830$new_n51 (via $abc$3830$blif$3830$14)
+    4: $abc$3830$new_n56 (via $abc$3830$blif$3830$19)
+    5: $abc$3830$new_n57 (via $abc$3830$blif$3830$20)
+    6: $abc$3830$new_n58 (via $abc$3830$blif$3830$21)
+    7: $abc$3830$new_n60 (via $abc$3830$blif$3830$23)
+    8: $abc$3830$new_n61 (via $abc$3830$blif$3830$24)
+    9: $abc$3830$new_n63 (via $abc$3830$blif$3830$26)
+   10: $auto$opt_expr.cc:1969:replace_const_cells$704.CO [3] (via $abc$3830$blif$3830$27)
+   11: $abc$3830$new_n65 (via $abc$3830$blif$3830$28)
+   12: $abc$3830$new_n66 (via $abc$3830$blif$3830$29)
+   13: $abc$3830$new_n71 (via $abc$3830$blif$3830$34)
+   14: $auto$alumacc.cc:578:replace_alu$635.A [5] (via $abc$3830$blif$3830$35)
+   15: $auto$alumacc.cc:578:replace_alu$635.P [5] (via $abc$3830$blif$3830$36)
+   16: $abc$3832$new_n162 (via $abc$3832$blif$3832$64)
+   17: $abc$3832$new_n163 (via $abc$3832$blif$3832$65)
+   18: $abc$3832$new_n164 (via $abc$3832$blif$3832$66)
+   19: $abc$3832$new_n167 (via $abc$3832$blif$3832$69)
+   20: $abc$3832$new_n169 (via $abc$3832$blif$3832$71)
+   21: $abc$3832$new_n175 (via $abc$3832$blif$3832$77)
+   22: $abc$3830$auto$rtlil.cc:3246:Or$558 (via $abc$3832$blif$3832$80)
+   23: $abc$3830$auto$simple.cc:254:combine_resets$940 (via $abc$3830$blif$3830$2)
+   ff: \snd[0] [5] (via $auto$ff.cc:337:slice$1555)

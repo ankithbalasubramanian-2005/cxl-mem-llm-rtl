@@ -1,0 +1,2 @@
+PASS packer assertions D0: chunk sweep 0..8, stalls, LLCRD, resets, 2000 deterministic-random cycles
+/workspace/output/cxl-mem-llm-rtl/verification/packer_assert_tb.sv:39: $finish called at 20910000 (1ps)

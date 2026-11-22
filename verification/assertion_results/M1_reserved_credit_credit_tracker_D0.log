@@ -1,0 +1,2 @@
+FATAL: /workspace/work/submission/verification/credit_tracker_assertions.sv:39: A_RESERVED_REQ_FIELD
+       Time: 6000  Scope: credit_assert_tb.monitor.check_outputs

@@ -1,0 +1,131 @@
+{
+  "accepted": true,
+  "blocked": false,
+  "precheck": {
+    "ok": true,
+    "stage": "ok",
+    "message": ""
+  },
+  "modules": {
+    "flit_packer": {
+      "sha256": "d3ebbb20016c1515e6eb5f5bcf418f9da9cc49e62f8cf194c35c1f106bbe6111",
+      "reused": false,
+      "checks": [
+        {
+          "gate": "functional",
+          "direction": 0,
+          "status": "PASS",
+          "tests": 21,
+          "failed_tests": 0,
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/functional/candidate/flit_packer/D0/sim.log",
+          "diagnostic": ""
+        },
+        {
+          "gate": "assertions",
+          "direction": 0,
+          "status": "PASS",
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/assertions/flit_packer/D0",
+          "diagnostic": ""
+        },
+        {
+          "gate": "functional",
+          "direction": 1,
+          "status": "PASS",
+          "tests": 21,
+          "failed_tests": 0,
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/functional/candidate/flit_packer/D1/sim.log",
+          "diagnostic": ""
+        },
+        {
+          "gate": "assertions",
+          "direction": 1,
+          "status": "PASS",
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/assertions/flit_packer/D1",
+          "diagnostic": ""
+        },
+        {
+          "gate": "synthesis",
+          "direction": 0,
+          "status": "PASS",
+          "raw_status": "PASS",
+          "cells": 13499,
+          "depth": 25,
+          "diagnostic": "",
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/synthesis"
+        },
+        {
+          "gate": "synthesis",
+          "direction": 1,
+          "status": "PASS",
+          "raw_status": "PASS",
+          "cells": 12430,
+          "depth": 25,
+          "diagnostic": "",
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/synthesis"
+        }
+      ],
+      "passed": true,
+      "failed_checks": 0
+    },
+    "credit_tracker": {
+      "sha256": "12a86f859688fdc0f1943c63e0983bf87dfde9e32cf2f8790905727fefea4803",
+      "reused": false,
+      "checks": [
+        {
+          "gate": "functional",
+          "direction": 0,
+          "status": "PASS",
+          "tests": 10,
+          "failed_tests": 0,
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/functional/candidate/credit_tracker/D0/sim.log",
+          "diagnostic": ""
+        },
+        {
+          "gate": "assertions",
+          "direction": 0,
+          "status": "PASS",
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/assertions/credit_tracker/D0",
+          "diagnostic": ""
+        },
+        {
+          "gate": "functional",
+          "direction": 1,
+          "status": "PASS",
+          "tests": 10,
+          "failed_tests": 0,
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/functional/candidate/credit_tracker/D1/sim.log",
+          "diagnostic": ""
+        },
+        {
+          "gate": "assertions",
+          "direction": 1,
+          "status": "PASS",
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/assertions/credit_tracker/D1",
+          "diagnostic": ""
+        },
+        {
+          "gate": "synthesis",
+          "direction": 0,
+          "status": "PASS",
+          "raw_status": "PASS",
+          "cells": 450,
+          "depth": 28,
+          "diagnostic": "",
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/synthesis"
+        },
+        {
+          "gate": "synthesis",
+          "direction": 1,
+          "status": "PASS",
+          "raw_status": "PASS",
+          "cells": 450,
+          "depth": 28,
+          "diagnostic": "",
+          "evidence": "/workspace/work/submission/improvements/feedback_loop/replays/original_then_repaired/iter1/gates/synthesis"
+        }
+      ],
+      "passed": true,
+      "failed_checks": 0
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "direction": 0,
+    "status": "PASS",
+    "output": "PASS credit assertions D0: directed saturation, simultaneous events, 2000 deterministic-random cycles\n/workspace/work/submission/verification/credit_assert_tb.sv:33: $finish called at 22540000 (1ps)\n"
+  },
+  {
+    "direction": 1,
+    "status": "PASS",
+    "output": "PASS credit assertions D1: directed saturation, simultaneous events, 2000 deterministic-random cycles\n/workspace/work/submission/verification/credit_assert_tb.sv:33: $finish called at 22540000 (1ps)\n"
+  }
+]

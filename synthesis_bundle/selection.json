@@ -1,0 +1,200 @@
+[
+  {
+    "strategy": 1,
+    "run": 1,
+    "tag": "s1_v32_run1",
+    "module": "flit_packer",
+    "iteration": 6,
+    "failing_tests": 20,
+    "source": "llm_rtl/s1_v32_run1/iter6/flit_packer.sv",
+    "rtl": "rtl/s1_v32_run1/flit_packer.sv",
+    "sha256": "e4e92820e44843b096806ecd3fb0f22f1af32300bf9a0f17c0dc41c759684839"
+  },
+  {
+    "strategy": 1,
+    "run": 1,
+    "tag": "s1_v32_run1",
+    "module": "credit_tracker",
+    "iteration": 3,
+    "failing_tests": 0,
+    "source": "llm_rtl/s1_v32_run1/iter3/credit_tracker.sv",
+    "rtl": "rtl/s1_v32_run1/credit_tracker.sv",
+    "sha256": "1bc4e183456a940391f8557c048b37e1155e6cd55a106757d7a80008e304fbb1"
+  },
+  {
+    "strategy": 1,
+    "run": 2,
+    "tag": "s1_final_run2",
+    "module": "flit_packer",
+    "iteration": 2,
+    "failing_tests": 36,
+    "source": "llm_rtl/s1_final_run2/iter2/flit_packer.sv",
+    "rtl": "rtl/s1_final_run2/flit_packer.sv",
+    "sha256": "8bb984a9e1aeb31a257590d3c0acad65b14070b964003c16a8337d65910a1364"
+  },
+  {
+    "strategy": 1,
+    "run": 2,
+    "tag": "s1_final_run2",
+    "module": "credit_tracker",
+    "iteration": 5,
+    "failing_tests": 0,
+    "source": "llm_rtl/s1_final_run2/iter5/credit_tracker.sv",
+    "rtl": "rtl/s1_final_run2/credit_tracker.sv",
+    "sha256": "5157dd97fc1294b423777166e0d29d88f122678945ee669688fe29f969295878"
+  },
+  {
+    "strategy": 1,
+    "run": 3,
+    "tag": "s1_final_run3",
+    "module": "flit_packer",
+    "iteration": 10,
+    "failing_tests": 0,
+    "source": "llm_rtl/s1_final_run3/iter10/flit_packer.sv",
+    "rtl": "rtl/s1_final_run3/flit_packer.sv",
+    "sha256": "fe95666c2f5531bc09742b5a39e0ac60f5f5b8ae3851467513d1a8d3d11e8e90"
+  },
+  {
+    "strategy": 1,
+    "run": 3,
+    "tag": "s1_final_run3",
+    "module": "credit_tracker",
+    "iteration": 2,
+    "failing_tests": 0,
+    "source": "llm_rtl/s1_final_run3/iter2/credit_tracker.sv",
+    "rtl": "rtl/s1_final_run3/credit_tracker.sv",
+    "sha256": "4fba3801b4b3a4ce07c5151c922e88246eaf65d997868270df62b30008675a84"
+  },
+  {
+    "strategy": 2,
+    "run": 1,
+    "tag": "s2_final_run1",
+    "module": "flit_packer",
+    "iteration": 5,
+    "failing_tests": 0,
+    "source": "llm_rtl/s2_final_run1/iter5/flit_packer.sv",
+    "rtl": "rtl/s2_final_run1/flit_packer.sv",
+    "sha256": "e53e04845913eee57086f2f4d496a8425522460e6861cf44f24143da8bd90ef6"
+  },
+  {
+    "strategy": 2,
+    "run": 1,
+    "tag": "s2_final_run1",
+    "module": "credit_tracker",
+    "iteration": 4,
+    "failing_tests": 0,
+    "source": "llm_rtl/s2_final_run1/iter4/credit_tracker.sv",
+    "rtl": "rtl/s2_final_run1/credit_tracker.sv",
+    "sha256": "56919a438caaaa456738312c9fcbeeffcc6bdd347e7ded685be9d34393a2e628"
+  },
+  {
+    "strategy": 2,
+    "run": 2,
+    "tag": "s2_final_run2",
+    "module": "flit_packer",
+    "iteration": 7,
+    "failing_tests": 0,
+    "source": "llm_rtl/s2_final_run2/iter7/flit_packer.sv",
+    "rtl": "rtl/s2_final_run2/flit_packer.sv",
+    "sha256": "7a16bba29a5c2436911f1a49c502a4041c7f9af79eec39549bcbb119b76baa7d"
+  },
+  {
+    "strategy": 2,
+    "run": 2,
+    "tag": "s2_final_run2",
+    "module": "credit_tracker",
+    "iteration": 12,
+    "failing_tests": 0,
+    "source": "llm_rtl/s2_final_run2/iter12/credit_tracker.sv",
+    "rtl": "rtl/s2_final_run2/credit_tracker.sv",
+    "sha256": "c9abe4ee44f139fc6856fb3bf859731fa2edf21e9537c74edf6e1373e3e9f815"
+  },
+  {
+    "strategy": 2,
+    "run": 3,
+    "tag": "s2_final_run3",
+    "module": "flit_packer",
+    "iteration": 0,
+    "failing_tests": 38,
+    "source": "llm_rtl/s2_final_run3/iter0/flit_packer.sv",
+    "rtl": "rtl/s2_final_run3/flit_packer.sv",
+    "sha256": "6c26b3e6866169b61f7c0cd73d7a09dc1482d8a86383c98cb2f1ec95158dbf07"
+  },
+  {
+    "strategy": 2,
+    "run": 3,
+    "tag": "s2_final_run3",
+    "module": "credit_tracker",
+    "iteration": 9,
+    "failing_tests": 0,
+    "source": "llm_rtl/s2_final_run3/iter9/credit_tracker.sv",
+    "rtl": "rtl/s2_final_run3/credit_tracker.sv",
+    "sha256": "b85fa9e8ec0daa40521bdb18b05fa85213e5db0245feb13f2d42a2bca7b7794a"
+  },
+  {
+    "strategy": 3,
+    "run": 1,
+    "tag": "s3_final_run1",
+    "module": "flit_packer",
+    "iteration": 9,
+    "failing_tests": 26,
+    "source": "llm_rtl/s3_final_run1/iter9/flit_packer.sv",
+    "rtl": "rtl/s3_final_run1/flit_packer.sv",
+    "sha256": "bfae63c69f24389f2ca286e8710708eea6e8ad3d8e8fe2246a223635127782b0"
+  },
+  {
+    "strategy": 3,
+    "run": 1,
+    "tag": "s3_final_run1",
+    "module": "credit_tracker",
+    "iteration": 1,
+    "failing_tests": 12,
+    "source": "llm_rtl/s3_final_run1/iter1/credit_tracker.sv",
+    "rtl": "rtl/s3_final_run1/credit_tracker.sv",
+    "sha256": "9d9587cadf22de34bc59dfa1d3b0ba4dfbfe3524827eae93ca9d70020a508feb"
+  },
+  {
+    "strategy": 3,
+    "run": 2,
+    "tag": "s3_final_run2",
+    "module": "flit_packer",
+    "iteration": 3,
+    "failing_tests": 30,
+    "source": "llm_rtl/s3_final_run2/iter3/flit_packer.sv",
+    "rtl": "rtl/s3_final_run2/flit_packer.sv",
+    "sha256": "951eb28879c9a8fbdc0d4fde481bc8f196fbde22bdde4d8053a9a24f49a462f8"
+  },
+  {
+    "strategy": 3,
+    "run": 2,
+    "tag": "s3_final_run2",
+    "module": "credit_tracker",
+    "iteration": 9,
+    "failing_tests": 0,
+    "source": "llm_rtl/s3_final_run2/iter9/credit_tracker.sv",
+    "rtl": "rtl/s3_final_run2/credit_tracker.sv",
+    "sha256": "9f02f5ccaf4878ccedc73b6d475a13fa3248dd82271cc06161fcb1e3a2b1b301"
+  },
+  {
+    "strategy": 3,
+    "run": 3,
+    "tag": "s3_final_run3",
+    "module": "flit_packer",
+    "iteration": 3,
+    "failing_tests": 0,
+    "source": "llm_rtl/s3_final_run3/iter3/flit_packer.sv",
+    "rtl": "rtl/s3_final_run3/flit_packer.sv",
+    "sha256": "58963af2b2c310ff302ec23e01c7f945ff34b886be60876cd86f6c2ca76a3923"
+  },
+  {
+    "strategy": 3,
+    "run": 3,
+    "tag": "s3_final_run3",
+    "module": "credit_tracker",
+    "iteration": 13,
+    "failing_tests": 0,
+    "source": "llm_rtl/s3_final_run3/iter13/credit_tracker.sv",
+    "rtl": "rtl/s3_final_run3/credit_tracker.sv",
+    "sha256": "fcc42eb3d9056b1d7603c48fa79f461cad92dc9d2e9bff0b514980fe100b35aa"
+  }
+]

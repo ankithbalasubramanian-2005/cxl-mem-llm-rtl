@@ -1,0 +1,1 @@
+Pilot, smoke, dry-run, strategy, and interrupted old_run3 artifacts are NOT part of the reported results. The nine official histories belong in the named sibling directories. Original collection-level logs live in ../results/.

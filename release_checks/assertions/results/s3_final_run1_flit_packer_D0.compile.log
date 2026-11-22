@@ -1,0 +1,6 @@
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s3_final_run1/flit_packer.sv:175: warning: Static variable initialization requires explicit lifetime in this context.
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s3_final_run1/flit_packer.sv:221: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_addr[51:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s3_final_run1/flit_packer.sv:231: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_addr[51:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s3_final_run1/flit_packer.sv:239: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_opcode[3:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s3_final_run1/flit_packer.sv:248: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'msg_opcode[3:0]').
+/workspace/output/cxl-mem-llm-rtl/selected_rtl/rtl/s3_final_run1/flit_packer.sv:263: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'hdr[127:0]').
