@@ -1,10 +1,16 @@
 # LLM-Assisted Design and Verification of a CXL.mem Link-Layer Subsystem
 
-ECE416, SASTRA Deemed to be University. Ankith, Jaigan S, and Uday Balaji.
+
 
 We evaluated nine LLM-generated implementations of a simplified CXL.mem flit packer and credit tracker. Four passed the original simulation judge. Adding assertions reduced the accepted set to three, and synthesis reduced it to two. A directed test exposed an off-by-one credit error in a design that passed ten simulation seeds. The archive preserves that design alongside its corrected copy and the supplied reference RTL so readers can compare behavior, cell count, and logic depth.
 
 The supplied paper is [report.pdf](docs/paper/report.pdf). Its title is *Verification-Guided Evaluation of LLM-Generated CXL.mem Link-Layer RTL*. The design uses [CXL Specification 2.0](https://computeexpresslink.org/wp-content/uploads/2024/02/CXL-2.0-Specification.pdf).
+
+## Contributors
+- [Ankith](https://github.com/ankithbalasubramanian-2005)
+- [Jaigan](https://github.com/jaigan-s)
+- Uday Balaji
+
 
 ## Repository map
 
